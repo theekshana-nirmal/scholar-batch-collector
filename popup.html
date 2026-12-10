@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scholar Batch Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Scholar Batch Collector</h1>
+
+  <section>
+    <h2>1. Queries</h2>
+    <input type="file" id="file" accept=".csv,.txt,text/plain,text/csv">
+    <textarea id="queries" rows="5" placeholder="One query per line, or upload a file above"></textarea>
+    <div id="count" class="muted"></div>
+    <ol id="preview"></ol>
+  </section>
+
+  <section>
+    <h2>2. Options</h2>
+    <label>Results per query
+      <select id="perQuery"><option value="10">10</option><option value="20">20</option></select>
+    </label>
+    <label>Year from <input type="number" id="yearFrom" min="1900" max="2100"></label>
+    <label>Wait between searches (seconds)
+      <span><input type="number" id="waitMin" min="5"> to <input type="number" id="waitMax" min="5"></span>
+    </label>
+  </section>
+
+  <section>
+    <h2>3. Run</h2>
+    <div class="buttons">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="resume">Resume</button>
+      <button id="skip" title="Give up on the page that has a problem and go on">Skip page</button>
+      <button id="stop">Stop</button>
+    </div>
+    <div id="status">Idle</div>
+    <div id="problem"></div>
+    <ul id="failed"></ul>
+  </section>
+
+  <section>
+    <h2>4. Export</h2>
+    <div class="buttons">
+      <button id="exportJson">JSON</button>
+      <button id="exportCsv">CSV</button>
+      <button id="exportXlsx">XLSX</button>
+    </div>
+    <div id="exportInfo" class="muted"></div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="dedupe.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

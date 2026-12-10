@@ -1,0 +1,19 @@
+"fine-tuned" "github.com" "dataset" "mobile application" OR "web application" -survey -review
+"we trained" OR "we fine-tuned" "code is available" "deployed" -survey -"systematic review"
+intitle:"deep learning" "prototype" "github" "real-world" -survey -review
+"transfer learning" "MobileNet" OR "EfficientNet" OR "YOLOv8" "android app" "dataset"
+"BERT" OR "XLM-RoBERTa" "fine-tuning" "low-resource" "dataset" "github" -survey
+"LoRA" OR "QLoRA" "fine-tuned" "LLaMA" OR "Mistral" "application" "github" -survey
+"retrieval-augmented generation" "chatbot" "evaluation" "github" -survey -review
+"machine learning" "agriculture" OR "healthcare" OR "education" "mobile app" "dataset" "github" -review
+"time series" "forecasting" "LSTM" OR "Transformer" "dashboard" "dataset" -survey
+"Sinhala" OR "Singlish" OR "Sri Lanka" "fine-tuned" OR "trained" "dataset" -survey
+"LoRA" OR "QLoRA" "consumer GPU" OR "single GPU" OR "Colab" fine-tuning -survey
+"parameter-efficient fine-tuning" "low-resource" "limited compute" "github" -survey
+"fine-tuning" "retrieval-augmented generation" "compared" OR "hybrid" "domain-specific" -survey
+"RAFT" OR "retrieval-augmented fine-tuning" "small language model" "evaluation"
+"data pruning" OR "coreset selection" "fine-tuning" "10%" OR "subset" accuracy -survey
+"data selection" "instruction tuning" "small subset" "outperforms" "full dataset"
+"WebGPU" OR "WebAssembly" "inference" "language model" OR "neural network" "browser"
+"ONNX Runtime Web" OR "Transformers.js" OR "WebLLM" "client-side" OR "in-browser"
+"on-device" "quantized" "browser" "privacy" "deep learning" -survey
