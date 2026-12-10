@@ -1,109 +1,139 @@
 # Scholar Batch Collector
 
-A small Chrome extension (Manifest V3) for personal study. You give it a short list of your own
-search queries. It opens **one** Google Scholar tab, loads each query slowly (random 20-40 s gap),
-reads the first 10 or 20 results, removes duplicates, and lets you download JSON, CSV or XLSX.
+A Chrome and Edge extension that runs a list of Google Scholar searches for you, one at a time, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-It runs in your normal Chrome session, only reads pages, and **never tries to solve or bypass a
-CAPTCHA**. If Scholar shows a check, the run pauses and waits for you.
+![Importing a sheet of queries](docs/screenshots/popup-import.png)
 
-> Please note: Google Scholar's terms of use do not allow automated access. Keep lists short,
-> keep the waits long, and stop if Google asks for a check repeatedly.
+## What it does
 
-## Folder structure
+- Takes a list of searches from a CSV, Excel or TXT file, or from text you paste in.
+- Opens one Scholar tab and loads each search with a random 20 to 40 second gap, like someone searching by hand.
+- Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
+- Removes duplicates across searches and records which queries found each paper.
+- Exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
 
-~~~
-scholar-batch-collector/
-  manifest.json        Extension settings and permissions
-  config.js            ALL selectors and defaults (edit here if Scholar changes its HTML)
-  utils.js             Helpers: text cleaning, year splitting, CSV parsing
-  dedupe.js            Duplicate removal + is_survey / has_pdf flags
-  background.js        Service worker: runs the queue, alarms, pause/resume, notifications
-  content.js           Runs on Scholar pages: detects CAPTCHA / empty page, reads results
-  popup.html/.css/.js  The window you click: queries, options, controls, export
-  lib/xlsx.full.min.js SheetJS 0.20.3 (bundled locally, no CDN)
-  icons/               Toolbar icons
-~~~
+The sample screenshots use made-up data. They show the real popup, not a live run.
 
-## Install (load unpacked)
+## Install
 
-1. Open Chrome and go to `chrome://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `scholar-batch-collector` folder (the one with `manifest.json`).
-4. Pin the extension from the puzzle-piece menu so the icon is easy to reach.
-5. After editing any file, click the circular **reload** arrow on the extension card.
+You need Chrome or Microsoft Edge. Nothing is published to a store, so you load the folder yourself.
 
-## Test with 2 queries first
+1. Download or clone this repository.
+2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
+3. Turn on Developer mode.
+4. Click Load unpacked and choose the folder that contains `manifest.json`.
+5. Pin the extension from the puzzle-piece menu so the icon stays visible.
 
-1. Click the extension icon. In the text box type two queries, one per line, for example:
-   ~~~
+After you edit any file, press the reload arrow on the extension's card.
+
+## Your first run: test with two queries
+
+1. Click the extension icon and type two searches, one per line:
+   ```
    sinhala sentiment analysis
    low resource language machine translation
-   ~~~
-2. Leave **Results per query = 10**, **Year from = 2023**, and set the wait to `20` to `30`.
-3. Press **Start**. A Scholar tab opens. About 20-30 seconds later the second query loads.
-   You can close the popup; the run continues.
-4. When the status says **DONE** (badge shows OK), open the popup and press **JSON**, **CSV** and **XLSX**.
-   Check the file has about 20 rows and your Sinhala text looks right.
-5. Try **Pause**, **Resume** and **Stop** on a second test run.
+   ```
+2. Keep results per search at 10 and published since at 2023. Set the wait to 20 and 30 seconds.
+3. Press Start collecting. A Scholar tab opens, and the second search loads about 20 to 30 seconds later. You can close the popup while it runs.
+4. When the badge says OK and the status shows Finished, export JSON, CSV and XLSX.
+5. Check that you have about 20 rows and that any Sinhala text looks right.
+6. On a second test run, try Pause, Resume and Stop.
 
-Only after this works, try a longer list or 20 results per query.
+Only try a longer list or 20 results per search once this works.
 
-## Input
+## Importing a sheet of queries
 
-- Easiest: click **Download Excel template** (or CSV) in the popup, fill the `query` column, then drop the file onto the import box. A ready-made `import-template.csv` is also in this folder. Excel (.xlsx/.xls) files can be imported directly.
-- Paste queries into the box, or choose a `.txt` file (one query per line).
-- For a `.csv` file, a column named `query` is used. If there is no such header, the first column is used.
-- The list is shown before you press Start. You can edit the text box after loading a file.
+The easiest route is the template. In the popup, click Download Excel template (or Download CSV template), fill in the `query` column, then drop the file onto the import box.
 
-## CAPTCHA, errors and Resume
+- Excel files (.xlsx, .xls) use the sheet named Queries, or the first sheet if there is no such name.
+- CSV files use the column headed `query`. Without that header, the first column is used.
+- TXT files take one query per line.
+- The `topic` column in the template is for your own notes and is ignored.
 
-- A CAPTCHA, an "unusual traffic" page, or a page with no results pauses the run at once.
-  You get a red `!` badge and a notification: *Please solve the check in the tab, then press Resume*.
-- Solve the check yourself in the Scholar tab, then press **Resume** in the popup. It retries the same page.
-- **Skip page** gives up on the problem page (for example a query that really has fewer than 10 results).
-- Every problem is listed under the buttons (query, page, reason).
-- Closing the Scholar tab pauses the run. Restarting Chrome also pauses it.
+Two ready-made files are in this repository. `queries.txt` and `queries.csv` hold 19 example searches about fine-tuning, retrieval, small-GPU training and in-browser AI. `import-template.csv` is the blank template.
 
-## What is saved
+### Writing good Scholar queries
 
-Progress is written to `chrome.storage.local` after every page, so closing the popup, a sleeping
-service worker, or a crash does not lose results. Starting a new run replaces the old results
-(you are asked first). Export before starting again.
+- A space means AND.
+- Write OR in capitals to allow either word.
+- Use "quotes" for an exact phrase.
+- Use -word to leave a word out. Scholar has no NOT.
+- Use intitle: to search titles only.
+- Keep queries short, because Scholar cuts off long ones.
 
-## Cleaning and duplicates
+The "published since" year is added to every search for you, so you do not need to set it in Scholar's left menu.
 
-- Text is trimmed, extra spaces and invisible characters removed.
-- The year is taken from the grey author/venue line.
-- When the run finishes (or you press Stop), duplicates are removed by normalised title
-  (lowercase, no punctuation; Sinhala letters are kept). The first copy is kept and
-  `matched_queries` lists every query that found it.
-- `is_survey` is true when the title contains *survey*, *review* or *systematic*.
-  `has_pdf` is true when a PDF link exists (only in the JSON file).
+## While it runs
+
+![A run in progress](docs/screenshots/popup-running.png)
+
+The queue shows each search with a coloured edge: grey is waiting, yellow is the one in progress, green is finished with its result count, and red needs you.
+
+Progress is saved to the browser's local storage after every page. Closing the popup, a sleeping background worker or a crash does not lose results.
+
+### CAPTCHA, empty pages and errors
+
+If Scholar shows a CAPTCHA, an "unusual traffic" page, or a page with no results, the run pauses straight away. You get a red ! badge and a notification that says "Please solve the check in the tab, then press Resume".
+
+The extension never tries to solve or get around a check. Solve it yourself in the Scholar tab, then press Resume. It retries the same page. Press Skip page to give up on a page, for example when a search really has fewer than 10 results. Every problem is listed with its query, page and reason.
+
+Closing the Scholar tab pauses the run, and so does restarting the browser.
+
+## Duplicates and flags
+
+When the run finishes, or when you press Stop, papers are de-duplicated by normalised title: lowercase, punctuation removed. Sinhala letters are kept. The first copy stays, and `matched_queries` lists every query that found it.
+
+- `is_survey` is true when the title contains survey, review or systematic.
+- `has_pdf` is true when a PDF link exists. This flag appears in the JSON file only.
 
 ## Export columns
 
 `title, authors, venue, year, cited_by, link, pdf_link, snippet, matched_queries, rank, is_survey`
 
-CSV is UTF-8 with a BOM so Excel shows Sinhala correctly. XLSX is built with the bundled SheetJS.
-You can export while a run is still going; the file then holds what has been collected so far.
+The CSV starts with a UTF-8 byte order mark so Excel reads Sinhala correctly. You can export during a run, and the file then holds what has been collected so far.
+
+## Project layout
+
+~~~
+manifest.json           Extension settings and permissions
+config.js               Every selector and default (edit this when Scholar changes)
+utils.js                Text cleaning, year splitting, CSV parsing
+dedupe.js               Duplicate removal and the survey / PDF flags
+background.js           Service worker: queue, alarms, pause and resume, notifications
+content.js              Runs on Scholar pages and reads the results
+popup.html / .css / .js The popup window
+lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
+icons/                  Toolbar icons
+queries.txt / .csv      Example query lists
+import-template.csv     Blank import sheet
+docs/screenshots/       Images used in this README
+~~~
 
 ## If Scholar changes its HTML
 
-Open `config.js`, find `SELECTORS`, and fix the CSS selector that stopped working
-(right-click a result on Scholar -> Inspect to see its class names). Reload the extension.
+Open `config.js`, find `SELECTORS`, and fix the CSS selector that stopped working. Right-click a result on Scholar and choose Inspect to see its class names. Reload the extension afterwards.
 
 ## Permissions
 
-- `storage` keep progress and results
-- `alarms` wake the background worker for the next page
-- `notifications` tell you when a check is needed or the run is done
-- `tabs` open/reload the Scholar tab and read its URL
-- host `https://scholar.google.com/*` run the content script there
+- `storage`: keeps progress and results.
+- `alarms`: wakes the background worker for the next page. Chrome shuts the worker down after about 30 seconds idle, so timers would not survive.
+- `notifications`: tells you when a check is needed or the run is done.
+- `tabs`: opens and reloads the Scholar tab and reads its address.
+- Host access to `https://scholar.google.com/*`: lets the content script read result pages.
+
+Nothing leaves your browser. The only site it talks to is Google Scholar.
 
 ## Troubleshooting
 
-- **Pauses with "No results found"** - the selector changed, or the query really has no results.
-- **Pauses with "Could not read the page"** - reload the extension and try again.
-- **Next page loads later than your wait time** - Chrome can fire alarms a little late. That is fine.
-- Background errors: `chrome://extensions` -> the extension card -> **service worker** link.
+- Pauses with "No results found": the query may have no results, or a selector in `config.js` is out of date.
+- Pauses with "Could not read the page": reload the extension and try again.
+- The next page loads later than your wait: Chrome can fire alarms a little late. This is harmless.
+- Other errors: open the extension's card in the extensions page and click the service worker link to see its console.
+
+## Please use it gently
+
+Google Scholar's terms do not allow automated access. This tool keeps lists short, waits long between pages and stops at the first check. If Google keeps asking for checks, stop for the day. It is meant for personal study, not bulk collection.
+
+## Credits
+
+Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0.
