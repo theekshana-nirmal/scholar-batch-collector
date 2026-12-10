@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <title>Scholar Batch Collector</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1><img src="icons/icon48.png" alt="" width="24" height="24"> Scholar Batch Collector</h1>
+      <span id="pill" class="pill" data-state="idle">Ready</span>
+    </div>
+
+    <!-- Status strip: always visible, whichever tab is open -->
+    <div id="status" hidden>
+      <div class="status-line">
+        <span id="statusText"></span>
+        <span id="statusEta" class="muted"></span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
+      <div id="problem" class="banner" role="alert" hidden></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-search" aria-controls="panel-search" aria-selected="true">Searches <span class="count" id="cnt-search"></span></button>
+    <button role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1">Progress <span class="count" id="cnt-progress"></span></button>
+    <button role="tab" id="tab-results" aria-controls="panel-results" aria-selected="false" tabindex="-1">Results <span class="count" id="cnt-results"></span></button>
+  </nav>
+
+  <main>
+    <!-- Tab 1: searches and settings -->
+    <div id="panel-search" role="tabpanel" aria-labelledby="tab-search">
+      <div id="lockNote" class="note" hidden>A run is in progress. Stop it to change your searches.</div>
+
+      <div class="section-head">
+        <h2>Your searches</h2>
+        <span id="count" class="muted">0 queries</span>
+      </div>
+      <label for="queries" class="sr">Search queries, one per line</label>
+      <textarea id="queries" rows="7" spellcheck="false"
+        placeholder="Type or paste one search per line, for example:&#10;&quot;LoRA&quot; OR &quot;QLoRA&quot; &quot;single GPU&quot; -survey&#10;intitle:&quot;retrieval-augmented generation&quot; evaluation"></textarea>
+
+      <div class="import-row">
+        <label id="drop" class="drop" tabindex="0">
+          <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" hidden>
+          <span class="drop-title">Import a sheet</span>
+          <span class="drop-hint">CSV, Excel or TXT. Drop it here or click.</span>
+        </label>
+        <div class="links">
+          <button type="button" class="link" id="tplXlsx">Excel template</button>
+          <button type="button" class="link" id="tplCsv">CSV template</button>
+        </div>
+      </div>
+      <div id="fileInfo" class="muted" role="status"></div>
+
+      <details>
+        <summary>Search tips</summary>
+        <ul class="tips">
+          <li>A space means AND.</li>
+          <li>Write <code>OR</code> in capitals to allow either word.</li>
+          <li>Use <code>"quotes"</code> for an exact phrase.</li>
+          <li>Use <code>-word</code> to leave a word out.</li>
+          <li>Use <code>intitle:</code> to search titles only.</li>
+          <li>Keep queries short. Long ones get cut off.</li>
+        </ul>
+      </details>
+
+      <div class="section-head settings-head"><h2>Settings</h2></div>
+      <div class="field">
+        <span id="perLabel">Results per search</span>
+        <div class="seg" role="radiogroup" aria-labelledby="perLabel">
+          <input type="radio" name="perQuery" id="per10" value="10" checked><label for="per10">10</label>
+          <input type="radio" name="perQuery" id="per20" value="20"><label for="per20">20</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="yearFrom">Published since</label>
+        <input type="number" id="yearFrom" min="1900" max="2100">
+      </div>
+      <div class="field">
+        <label for="waitMin">Wait between pages (seconds)</label>
+        <span class="pair"><input type="number" id="waitMin" min="5" aria-label="Shortest wait"> to
+        <input type="number" id="waitMax" min="5" aria-label="Longest wait"></span>
+      </div>
+    </div>
+
+    <!-- Tab 2: the queue -->
+    <div id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+      <div id="queueEmpty" class="empty">
+        <strong>No run yet</strong>
+        <span>Add your searches, then press Start collecting. The queue appears here.</span>
+      </div>
+      <div id="queueBody" hidden>
+        <div class="section-head"><h2>Queue</h2></div>
+        <ol id="queue" class="queue"></ol>
+        <ul id="failedList" class="failed"></ul>
+      </div>
+    </div>
+
+    <!-- Tab 3: results -->
+    <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+      <div id="resultsEmpty" class="empty">
+        <strong>No results yet</strong>
+        <span>Papers appear here as soon as the first page is collected.</span>
+      </div>
+      <div id="resultsBody" hidden>
+        <div class="section-head">
+          <h2 id="resultCount">Results</h2>
+          <button id="clear" class="quiet">Clear results</button>
+        </div>
+        <div class="export">
+          <span class="muted">Export</span>
+          <span class="export-btns">
+            <button id="exportJson">JSON</button>
+            <button id="exportCsv">CSV</button>
+            <button id="exportXlsx">XLSX</button>
+          </span>
+        </div>
+        <ol id="results" class="refs"></ol>
+        <p id="resultsNote" class="muted"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <button id="primary" class="primary">Start collecting</button>
+      <button id="skip" title="Give up on the page with the problem and carry on">Skip page</button>
+      <button id="stop">Stop</button>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="dedupe.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

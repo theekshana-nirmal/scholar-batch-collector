@@ -1,18 +1,32 @@
+<p align="center">
+  <img src="docs/branding/logo-banner.webp" alt="Scholar Batch Collector" width="640">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1a73e8"></a>
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-188038">
+  <img alt="Chrome and Edge" src="https://img.shields.io/badge/Chrome%20%7C%20Edge-side%20panel-5f6368">
+  <img alt="Educational use" src="https://img.shields.io/badge/use-educational%20only-f9ab00">
+</p>
+
 # Scholar Batch Collector
 
-A Chrome and Edge extension that runs a list of Google Scholar searches for you, one at a time, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
+> **For education and personal study only.** This is a learning project, not a product. It is not affiliated with Google, and it is not meant for commercial use or bulk data collection. See [Intended use and disclaimer](#intended-use-and-disclaimer) before you run it.
 
-![Importing a sheet of queries](docs/screenshots/popup-import.png)
+A Chrome and Edge side panel extension that runs a list of Google Scholar searches for you, one at a time, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
+
+![The Searches tab: type or import queries](docs/screenshots/panel-searches.png)
 
 ## What it does
 
-- Takes a list of searches from a CSV, Excel or TXT file, or from text you paste in.
+- Takes searches you type or paste, one per line, or imports them from a CSV, Excel or TXT file. Typing alone is fine; the import is optional.
 - Opens one Scholar tab and loads each search with a random 20 to 40 second gap, like someone searching by hand.
 - Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
 - Removes duplicates across searches and records which queries found each paper.
-- Exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
+- Shows the papers it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
+- Keeps your results until you clear them with the Clear results button.
 
-The sample screenshots use made-up data. They show the real popup, not a live run.
+It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The screenshots show the real panel with sample data, not a live run.
 
 ## Install
 
@@ -22,19 +36,19 @@ You need Chrome or Microsoft Edge. Nothing is published to a store, so you load 
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
 3. Turn on Developer mode.
 4. Click Load unpacked and choose the folder that contains `manifest.json`.
-5. Pin the extension from the puzzle-piece menu so the icon stays visible.
+5. Pin the extension from the puzzle-piece menu, then click its icon. The panel opens on the right side of the window and stays open as you change tabs.
 
 After you edit any file, press the reload arrow on the extension's card.
 
 ## Your first run: test with two queries
 
-1. Click the extension icon and type two searches, one per line:
+1. Click the extension icon to open the side panel and type two searches, one per line:
    ```
    sinhala sentiment analysis
    low resource language machine translation
    ```
 2. Keep results per search at 10 and published since at 2023. Set the wait to 20 and 30 seconds.
-3. Press Start collecting. A Scholar tab opens, and the second search loads about 20 to 30 seconds later. You can close the popup while it runs.
+3. Press Start collecting. A Scholar tab opens, and the second search loads about 20 to 30 seconds later. You can close the panel while it runs.
 4. When the badge says OK and the status shows Finished, export JSON, CSV and XLSX.
 5. Check that you have about 20 rows and that any Sinhala text looks right.
 6. On a second test run, try Pause, Resume and Stop.
@@ -43,7 +57,7 @@ Only try a longer list or 20 results per search once this works.
 
 ## Importing a sheet of queries
 
-The easiest route is the template. In the popup, click Download Excel template (or Download CSV template), fill in the `query` column, then drop the file onto the import box.
+You do not need a file at all, because you can type searches straight into the text box. To import a list, the easiest route is the template. In the panel, click Excel template (or CSV template), fill in the `query` column, then drop the file onto the import box.
 
 - Excel files (.xlsx, .xls) use the sheet named Queries, or the first sheet if there is no such name.
 - CSV files use the column headed `query`. Without that header, the first column is used.
@@ -65,11 +79,17 @@ The "published since" year is added to every search for you, so you do not need 
 
 ## While it runs
 
-![A run in progress](docs/screenshots/popup-running.png)
+The panel switches to the Progress tab when you start, and again if Scholar asks for a check.
 
-The queue shows each search with a coloured edge: grey is waiting, yellow is the one in progress, green is finished with its result count, and red needs you.
+![The Progress tab during a run](docs/screenshots/panel-progress.png)
 
-Progress is saved to the browser's local storage after every page. Closing the popup, a sleeping background worker or a crash does not lose results.
+The queue shows each search with a coloured edge: grey is waiting, orange is the one in progress, green is finished with its result count, and red needs you. The status bar at the top stays visible on every tab, and the Progress tab shows a red dot if the run needs you.
+
+Progress is saved to the browser's local storage after every page. Closing the panel, a sleeping background worker or a crash does not lose results. The text you typed and your settings are saved too.
+
+### Clearing results
+
+Open the Results tab to see the papers, export them, or clear them. Results stay in the panel after a run finishes, so you can export them later. When you want a fresh start, press Clear results above the list, then press it again to confirm. The button is disabled while a run is active, so stop the run first. Starting a new run also replaces old results, and asks you first.
 
 ### CAPTCHA, empty pages and errors
 
@@ -92,6 +112,8 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 The CSV starts with a UTF-8 byte order mark so Excel reads Sinhala correctly. You can export during a run, and the file then holds what has been collected so far.
 
+![The Results tab](docs/screenshots/panel-results.png)
+
 ## Project layout
 
 ~~~
@@ -101,12 +123,14 @@ utils.js                Text cleaning, year splitting, CSV parsing
 dedupe.js               Duplicate removal and the survey / PDF flags
 background.js           Service worker: queue, alarms, pause and resume, notifications
 content.js              Runs on Scholar pages and reads the results
-popup.html / .css / .js The popup window
+sidepanel.html/.css/.js The side panel UI
 lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
-icons/                  Toolbar icons
+icons/                  Toolbar icons (16, 48 and 128 px)
 queries.txt / .csv      Example query lists
 import-template.csv     Blank import sheet
 docs/screenshots/       Images used in this README
+docs/branding/          Logo files (icon, banner, social preview)
+LICENSE, SECURITY.md, CONTRIBUTING.md, THIRD_PARTY_NOTICES.md
 ~~~
 
 ## If Scholar changes its HTML
@@ -118,6 +142,7 @@ Open `config.js`, find `SELECTORS`, and fix the CSS selector that stopped workin
 - `storage`: keeps progress and results.
 - `alarms`: wakes the background worker for the next page. Chrome shuts the worker down after about 30 seconds idle, so timers would not survive.
 - `notifications`: tells you when a check is needed or the run is done.
+- `sidePanel`: shows the interface in the browser side panel.
 - `tabs`: opens and reloads the Scholar tab and reads its address.
 - Host access to `https://scholar.google.com/*`: lets the content script read result pages.
 
@@ -130,10 +155,32 @@ Nothing leaves your browser. The only site it talks to is Google Scholar.
 - The next page loads later than your wait: Chrome can fire alarms a little late. This is harmless.
 - Other errors: open the extension's card in the extensions page and click the service worker link to see its console.
 
-## Please use it gently
+## Intended use and disclaimer
 
-Google Scholar's terms do not allow automated access. This tool keeps lists short, waits long between pages and stops at the first check. If Google keeps asking for checks, stop for the day. It is meant for personal study, not bulk collection.
+This project exists to show how a Manifest V3 extension, a side panel, alarms and local storage fit together, and to help with small, personal literature searches for study. That is the only use it is built and shared for.
+
+- It is for education and personal study. Please do not use it commercially, resell its output, or collect data in bulk.
+- Google Scholar's terms of service do not allow automated access. Whether and how you use this tool is your decision and your responsibility. Read [Google's terms](https://policies.google.com/terms) first.
+- The extension is deliberately slow, keeps lists short, never tries to solve or bypass a CAPTCHA, and stops at the first check. Do not change it to do otherwise. If Google keeps asking for checks, stop for the day.
+- Google and Google Scholar are trademarks of Google LLC. This project is independent and is not affiliated with, endorsed by or sponsored by Google.
+- The software comes with no warranty. The author is not liable for blocked accounts, lost data or any other consequence of using it. The full wording is in the [license](LICENSE).
+
+## Privacy
+
+Everything stays in your browser. The extension talks only to Google Scholar, has no server and no analytics, and stores queries and results in the browser's local storage until you clear them. It asks for no account and no API key.
+
+## Security
+
+The code loads no remote scripts, keeps its permissions small, and treats scraped text as untrusted (for example, spreadsheet cells that start with `=` are neutralised on export). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Issues and pull requests are welcome if they fit the educational goal. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The logo files in `docs/branding/` and `icons/` belong to the author and are not covered by that license, so please replace them if you publish your own fork.
 
 ## Credits
 
-Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0.
+Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

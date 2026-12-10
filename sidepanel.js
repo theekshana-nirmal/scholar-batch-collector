@@ -1,9 +1,11 @@
-// popup.js
-// The popup collects input, shows progress and builds export files.
-// The real work happens in background.js, which keeps going when the popup is closed.
+// sidepanel.js
+// The side panel collects input, shows progress and results, and builds export files.
+// The real work happens in background.js, which keeps going when the panel is closed.
 
 const $ = function (id) { return document.getElementById(id); };
-let currentRun = null;   // latest copy of the run state from chrome.storage.local
+const MAX_SHOWN = 50;     // how many papers to list in the panel (exports always have everything)
+let currentRun = null;    // latest copy of the run state from chrome.storage.local
+let shownKey = '';        // remembers what the results list currently shows
 
 function isActive() {
   return !!currentRun && (currentRun.status === 'running' || currentRun.status === 'paused');
@@ -18,9 +20,25 @@ function getQueries() {
 function renderCount() {
   const n = getQueries().length;
   $('count').textContent = n + (n === 1 ? ' query' : ' queries');
+  $('cnt-search').textContent = n ? String(n) : '';
   updateControls();
 }
-$('queries').addEventListener('input', renderCount);
+
+// Keep what you typed, so closing the panel never loses it.
+function saveDraft() {
+  chrome.storage.local.set({ draft: {
+    text: $('queries').value,
+    perQuery: getOptions().perQuery,
+    yearFrom: $('yearFrom').value,
+    waitMin: $('waitMin').value,
+    waitMax: $('waitMax').value
+  } });
+}
+
+$('queries').addEventListener('input', function () { renderCount(); saveDraft(); });
+['yearFrom', 'waitMin', 'waitMax', 'per10', 'per20'].forEach(function (id) {
+  $(id).addEventListener('change', saveDraft);
+});
 
 // Read an uploaded file (CSV, TXT or Excel) and put its queries in the text box.
 async function importFile(file) {
@@ -40,8 +58,9 @@ async function importFile(file) {
       return;
     }
     $('queries').value = queries.join('\n');
-    $('fileInfo').textContent = 'Imported ' + queries.length + ' queries from ' + file.name + '. You can still edit them below.';
+    $('fileInfo').textContent = 'Imported ' + queries.length + ' queries from ' + file.name + '. You can still edit them above.';
     renderCount();
+    saveDraft();
   } catch (e) {
     $('fileInfo').textContent = 'Could not read ' + file.name + '. Try saving it as CSV.';
   }
@@ -62,7 +81,7 @@ $('drop').addEventListener('drop', function (e) {
   importFile(e.dataTransfer.files[0]);
 });
 
-// The template people fill in. Column "query" is the one that matters.
+// The template people fill in. The "query" column is the one that matters.
 const TEMPLATE_ROWS = [
   ['topic', 'query'],
   ['Example: small GPU', '"LoRA" OR "QLoRA" "single GPU" fine-tuning -survey'],
@@ -95,13 +114,24 @@ $('tplCsv').addEventListener('click', function () {
            'scholar-queries-template.csv');
 });
 
-// ---------- options ----------
+// ---------- settings ----------
 
 function loadDefaults() {
   $('per' + CONFIG.DEFAULTS.perQuery).checked = true;
   $('yearFrom').value = CONFIG.DEFAULTS.yearFrom;
   $('waitMin').value = CONFIG.DEFAULTS.waitMin;
   $('waitMax').value = CONFIG.DEFAULTS.waitMax;
+}
+
+async function loadDraft() {
+  const data = await chrome.storage.local.get('draft');
+  const d = data.draft;
+  if (!d) return;
+  $('queries').value = d.text || '';
+  if (d.perQuery === 10 || d.perQuery === 20) $('per' + d.perQuery).checked = true;
+  if (d.yearFrom !== undefined) $('yearFrom').value = d.yearFrom;
+  if (d.waitMin) $('waitMin').value = d.waitMin;
+  if (d.waitMax) $('waitMax').value = d.waitMax;
 }
 
 function getOptions() {
@@ -128,11 +158,47 @@ async function startRun() {
     return;
   }
   if (currentRun && currentRun.results && currentRun.results.length > 0 &&
-      !confirm('Starting again replaces the previous results. Export them first if you need them. Continue?')) {
+      !confirm('Starting again replaces the results you have now. Export them first if you need them. Continue?')) {
     return;
   }
   await send('START', { queries: queries, options: options });
+  showTab('progress');
 }
+
+// While a run is active the inputs are locked (read-only), not hidden.
+function setLocked(locked) {
+  ['queries', 'file', 'yearFrom', 'waitMin', 'waitMax', 'per10', 'per20'].forEach(function (id) { $(id).disabled = locked; });
+  $('drop').classList.toggle('disabled', locked);
+  $('lockNote').hidden = !locked;
+}
+
+// ---------- tabs ----------
+
+const TABS = ['search', 'progress', 'results'];
+let lastProblem = null;
+
+function showTab(name, focus) {
+  TABS.forEach(function (t) {
+    const on = t === name;
+    $('tab-' + t).setAttribute('aria-selected', String(on));
+    $('tab-' + t).tabIndex = on ? 0 : -1;
+    $('panel-' + t).hidden = !on;
+  });
+  if (focus) $('tab-' + name).focus();
+}
+
+TABS.forEach(function (t, i) {
+  $('tab-' + t).addEventListener('click', function () { showTab(t); });
+  // Arrow keys, Home and End move between tabs, as people expect from tab bars.
+  $('tab-' + t).addEventListener('keydown', function (e) {
+    let next = null;
+    if (e.key === 'ArrowRight') next = TABS[(i + 1) % TABS.length];
+    if (e.key === 'ArrowLeft') next = TABS[(i + TABS.length - 1) % TABS.length];
+    if (e.key === 'Home') next = TABS[0];
+    if (e.key === 'End') next = TABS[TABS.length - 1];
+    if (next) { e.preventDefault(); showTab(next, true); }
+  });
+});
 
 $('primary').addEventListener('click', function () {
   const s = currentRun ? currentRun.status : 'idle';
@@ -143,13 +209,31 @@ $('primary').addEventListener('click', function () {
 $('skip').addEventListener('click', function () { send('SKIP'); });
 $('stop').addEventListener('click', function () { send('STOP'); });
 
+// Clearing needs two clicks so nobody wipes results by accident.
+let clearTimer = null;
+function disarmClear() {
+  clearTimeout(clearTimer);
+  $('clear').classList.remove('armed');
+  $('clear').textContent = 'Clear results';
+}
+$('clear').addEventListener('click', async function () {
+  if (!$('clear').classList.contains('armed')) {
+    $('clear').classList.add('armed');
+    $('clear').textContent = 'Click again to clear';
+    clearTimer = setTimeout(disarmClear, 4000);
+    return;
+  }
+  disarmClear();
+  await send('CLEAR');
+});
+
 // ---------- drawing the screen ----------
 
 function secondsLeft(run) {
   return run.nextAt ? Math.max(0, Math.round((run.nextAt - Date.now()) / 1000)) : 0;
 }
 
-// What to show for one query in the queue list: { s: state, label: text }
+// What to show for one query in the queue: { s: state, label: text }
 function queryState(run, qi) {
   const mine = [];
   run.jobs.forEach(function (j, i) { if (j.qi === qi) mine.push(i); });
@@ -159,7 +243,7 @@ function queryState(run, qi) {
   const finished = run.status === 'done' || run.status === 'stopped';
 
   if (run.next > last) {
-    return n > 0 ? { s: 'done', label: n + ' results' } : { s: 'skipped', label: 'Skipped' };
+    return n > 0 ? { s: 'done', label: n + (n === 1 ? ' result' : ' results') } : { s: 'skipped', label: 'Skipped' };
   }
   if (run.next >= first && !finished) {
     if (run.status === 'paused') {
@@ -168,15 +252,85 @@ function queryState(run, qi) {
     if (run.phase === 'loading') return { s: 'active', label: 'Loading page ' + (run.jobs[run.next].page + 1) };
     return { s: 'active', label: 'Next page in ' + secondsLeft(run) + ' s' };
   }
-  if (n > 0) return { s: 'done', label: n + ' results' };
+  if (n > 0) return { s: 'done', label: n + (n === 1 ? ' result' : ' results') };
   return { s: 'waiting', label: finished ? 'Not run' : 'Waiting' };
+}
+
+// Update the queue in place so scrolling and focus are not lost every second.
+function renderQueue(run) {
+  const list = $('queue');
+  const rebuild = list.children.length !== run.queries.length ||
+                  (list.firstChild && list.firstChild.firstChild.title !== run.queries[0]);
+  if (rebuild) {
+    list.textContent = '';
+    run.queries.forEach(function (q) {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'q';
+      name.textContent = q;            // textContent so queries can't inject HTML
+      name.title = q;
+      const label = document.createElement('span');
+      label.className = 's';
+      li.appendChild(name);
+      li.appendChild(label);
+      list.appendChild(li);
+    });
+  }
+  run.queries.forEach(function (q, qi) {
+    const st = queryState(run, qi);
+    const li = list.children[qi];
+    li.dataset.s = st.s;
+    li.lastChild.textContent = st.label;
+  });
+}
+
+function safeUrl(url) {
+  return /^https?:\/\//i.test(url || '') ? url : '';
+}
+
+// The results list, laid out like a reference list.
+function renderResults(rows) {
+  const list = $('results');
+  list.textContent = '';
+  rows.slice(0, MAX_SHOWN).forEach(function (p) {
+    const li = document.createElement('li');
+
+    const href = safeUrl(p.link);
+    const title = document.createElement(href ? 'a' : 'span');
+    title.className = 'ref-title';
+    title.textContent = p.title || '(no title)';
+    if (href) { title.href = href; title.target = '_blank'; title.rel = 'noopener noreferrer'; }
+    li.appendChild(title);
+
+    const meta = document.createElement('div');
+    meta.className = 'ref-meta';
+    meta.textContent = [p.authors, p.venue, p.year].filter(Boolean).join(', ');
+    li.appendChild(meta);
+
+    const tags = document.createElement('div');
+    tags.className = 'ref-tags';
+    if (p.cited_by) { const t = document.createElement('span'); t.textContent = 'Cited by ' + p.cited_by; tags.appendChild(t); }
+    if (p.is_survey) { const t = document.createElement('span'); t.className = 'tag survey'; t.textContent = 'Survey'; tags.appendChild(t); }
+    if (safeUrl(p.pdf_link)) {
+      const t = document.createElement('a');
+      t.className = 'tag pdf'; t.textContent = 'PDF'; t.href = p.pdf_link; t.target = '_blank'; t.rel = 'noopener noreferrer';
+      tags.appendChild(t);
+    }
+    if ((p.matched_queries || []).length > 1) {
+      const t = document.createElement('span'); t.textContent = 'Found by ' + p.matched_queries.length + ' queries'; tags.appendChild(t);
+    }
+    li.appendChild(tags);
+    list.appendChild(li);
+  });
+  $('resultsNote').textContent = rows.length > MAX_SHOWN
+    ? 'Showing the first ' + MAX_SHOWN + ' of ' + rows.length + '. Exports include everything.' : '';
 }
 
 function render() {
   const run = currentRun;
   const active = isActive();
 
-  // pill
+  // status pill
   let pill = ['idle', 'Ready'];
   if (run) {
     if (run.status === 'running') pill = ['running', 'Running'];
@@ -187,10 +341,10 @@ function render() {
   $('pill').dataset.state = pill[0];
   $('pill').textContent = pill[1];
 
-  // hide the editor while a run is active so the queue has room
-  $('editor').hidden = active;
-  document.querySelector('.options').hidden = active;
-  $('progress').hidden = !run;
+  setLocked(active);
+  $('status').hidden = !run;
+  $('queueBody').hidden = !run;
+  $('queueEmpty').hidden = !!run;
 
   if (run) {
     const total = run.jobs.length;
@@ -199,28 +353,40 @@ function render() {
     $('barFill').style.width = pct + '%';
     $('bar').setAttribute('aria-valuenow', String(pct));
     $('statusText').textContent = 'Page ' + done + ' of ' + total + ', ' + run.results.length + ' results';
+    $('statusEta').textContent = (run.status === 'running' && run.phase === 'waiting' && run.nextAt)
+      ? 'Next page in ' + secondsLeft(run) + ' s' : '';
 
     $('problem').hidden = !run.problem;
     $('problem').textContent = run.problem
       ? run.problem + '. Solve it in the Scholar tab, then press Resume.' : '';
 
-    $('queue').textContent = '';
-    run.queries.forEach(function (q, qi) {
-      const st = queryState(run, qi);
+    renderQueue(run);
+
+    $('failedList').textContent = '';
+    run.failed.forEach(function (f) {
       const li = document.createElement('li');
-      li.dataset.s = st.s;
-      const name = document.createElement('span');
-      name.className = 'q';
-      name.textContent = q;            // textContent so queries can't inject HTML
-      name.title = q;
-      const label = document.createElement('span');
-      label.className = 's';
-      label.textContent = st.label;
-      li.appendChild(name);
-      li.appendChild(label);
-      $('queue').appendChild(li);
+      li.textContent = '"' + f.query + '" (page ' + f.page + '): ' + f.reason;
+      $('failedList').appendChild(li);
     });
   }
+
+  // Results: only rebuild the list when something actually changed.
+  const rows = getExportRows();
+  $('resultsBody').hidden = rows.length === 0;
+  $('resultsEmpty').hidden = rows.length > 0;
+  $('resultCount').textContent = rows.length + ' unique ' + (rows.length === 1 ? 'paper' : 'papers');
+
+  // Tab labels: small counts, and a red dot on Progress when the run needs you.
+  $('cnt-progress').textContent = run ? Math.min(run.next, run.jobs.length) + '/' + run.jobs.length : '';
+  $('cnt-results').textContent = rows.length ? String(rows.length) : '';
+  if (run && run.problem) $('tab-progress').dataset.alert = '1'; else delete $('tab-progress').dataset.alert;
+  if (run && run.problem && run.problem !== lastProblem) showTab('progress');   // bring the problem into view
+  lastProblem = run ? run.problem : null;
+  $('clear').disabled = active;
+  $('clear').title = active ? 'Stop the run first' : '';
+  const key = run ? [run.startedAt, run.results.length, run.status].join('|') : 'none';
+  if (key !== shownKey) { shownKey = key; renderResults(rows); }
+
   updateControls();
 }
 
@@ -233,12 +399,8 @@ function updateControls() {
   $('skip').hidden = !(s === 'paused' && currentRun.problem);
   $('stop').hidden = !active;
 
-  const rows = getExportRows();
-  const has = rows.length > 0;
+  const has = getExportRows().length > 0;
   ['exportJson', 'exportCsv', 'exportXlsx'].forEach(function (id) { $(id).disabled = !has; });
-  $('exportInfo').textContent = has
-    ? rows.length + ' unique results' + (currentRun && currentRun.final ? '' : ' so far')
-    : 'Nothing to export yet';
 }
 
 async function refresh() {
@@ -263,13 +425,19 @@ function getExportRows() {
   return currentRun.final || dedupeResults(currentRun.results || []);
 }
 
+// Text that starts with = + - @ can run as a formula when opened in Excel.
+// Scraped text is not trusted, so we put an apostrophe in front of such cells.
+function safeCell(v) {
+  return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v)) ? "'" + v : v;
+}
+
 // Flatten one paper into a row with the CSV/XLSX columns.
 function toRow(paper) {
   const row = {};
   CONFIG.COLUMNS.forEach(function (col) {
     let v = paper[col];
     if (col === 'matched_queries') v = (paper.matched_queries || []).join('; ');
-    row[col] = (v === undefined || v === null) ? '' : v;
+    row[col] = (v === undefined || v === null) ? '' : safeCell(v);
   });
   return row;
 }
@@ -312,6 +480,10 @@ $('exportXlsx').addEventListener('click', function () {
 });
 
 // ---------- start up ----------
-loadDefaults();
-renderCount();
-refresh();
+(async function init() {
+  loadDefaults();
+  await loadDraft();
+  renderCount();
+  await refresh();
+  if (isActive()) showTab('progress');   // reopening the panel during a run: go straight to the queue
+})();

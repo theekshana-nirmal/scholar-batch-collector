@@ -16,6 +16,9 @@ importScripts('config.js', 'utils.js', 'dedupe.js');
 const ALARM_NEXT = 'next-job';        // fires when it is time to load the next page
 const ALARM_TIMEOUT = 'page-timeout'; // safety net if a page never finishes loading
 
+// Clicking the toolbar icon opens the side panel (chrome.sidePanel, Chrome 114+ and Edge).
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(function (e) { console.error(e); });
+
 // ---------- tiny helpers ----------
 
 async function getRun() {
@@ -226,13 +229,43 @@ async function finishRun(run, status) {
   }
 }
 
-// ---------- messages from the popup ----------
+// ---------- messages from the side panel ----------
+
+// Never trust input blindly, even from our own panel: clamp sizes and numbers.
+function sanitizeStart(msg) {
+  if (!Array.isArray(msg.queries) || !msg.options) return null;
+  const queries = cleanQueryList(msg.queries.filter(function (q) { return typeof q === 'string'; }))
+    .slice(0, 500)
+    .map(function (q) { return q.slice(0, 300); });
+  if (queries.length === 0) return null;
+  const clamp = function (v, lo, hi) { return Math.min(hi, Math.max(lo, Number(v) || lo)); };
+  const year = Math.round(Number(msg.options.yearFrom));
+  const waitMin = clamp(msg.options.waitMin, 5, 3600);
+  return {
+    queries: queries,
+    options: {
+      perQuery: Number(msg.options.perQuery) === 20 ? 20 : 10,
+      yearFrom: year >= 1900 && year <= 2100 ? year : '',
+      waitMin: waitMin,
+      waitMax: Math.max(waitMin, clamp(msg.options.waitMax, 5, 3600))
+    }
+  };
+}
 
 async function handleMessage(msg) {
   const run = await getRun();
 
   if (msg.type === 'START') {
-    await startRun(msg.queries, msg.options);
+    const clean = sanitizeStart(msg);
+    if (!clean) return { ok: false };
+    await startRun(clean.queries, clean.options);
+    return { ok: true };
+  }
+  if (msg.type === 'CLEAR') {
+    // Forget the saved results. Not allowed while a run is active (Stop it first).
+    if (run && (run.status === 'running' || run.status === 'paused')) return { ok: false };
+    await chrome.storage.local.remove('run');
+    await setBadge('', null);
     return { ok: true };
   }
   if (!run) return { ok: false };
@@ -264,6 +297,8 @@ async function handleMessage(msg) {
 
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (!msg || !msg.type || msg.type === 'EXTRACT') return; // EXTRACT is for content.js
+  // Only accept commands from our own side panel, never from a web page's content script.
+  if (sender.id !== chrome.runtime.id || sender.tab) return;
   serialize(function () { return handleMessage(msg); })
     .then(sendResponse)
     .catch(function (e) { sendResponse({ ok: false, error: String(e) }); });
