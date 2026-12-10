@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light">
-  <title>Scholar Batch Collector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Discovery Collector</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
   <header>
     <div class="title-row">
-      <h1><img src="icons/icon48.png" alt="" width="24" height="24"> Scholar Batch Collector</h1>
+      <h1><img src="icons/icon48.png" alt="" width="24" height="24"> Research Discovery Collector</h1>
       <span id="pill" class="pill" data-state="idle">Ready</span>
+      <button type="button" id="openTab" class="icon-btn" title="Open in a full browser tab for more room" aria-label="Open in a full browser tab" hidden>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M8 4H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <!-- Status strip: always visible, whichever tab is open -->
@@ -33,65 +37,110 @@
   <main>
     <!-- Tab 1: searches and settings -->
     <div id="panel-search" role="tabpanel" aria-labelledby="tab-search">
-      <div id="lockNote" class="note" hidden>A run is in progress. Stop it to change your searches.</div>
+      <div id="lockNote" class="note" hidden>A run is in progress. Stop it to change your searches or settings.</div>
 
-      <div class="section-head">
-        <h2>Your searches</h2>
-        <span id="count" class="muted">0 queries</span>
-      </div>
-      <label for="queries" class="sr">Search queries, one per line</label>
-      <textarea id="queries" rows="7" spellcheck="false"
-        placeholder="Type or paste one search per line, for example:&#10;&quot;LoRA&quot; OR &quot;QLoRA&quot; &quot;single GPU&quot; -survey&#10;intitle:&quot;retrieval-augmented generation&quot; evaluation"></textarea>
-
-      <div class="import-row">
-        <label id="drop" class="drop" tabindex="0">
-          <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" hidden>
-          <span class="drop-title">Import a sheet</span>
-          <span class="drop-hint">CSV, Excel or TXT. Drop it here or click.</span>
-        </label>
-        <div class="links">
-          <button type="button" class="link" id="tplXlsx">Excel template</button>
-          <button type="button" class="link" id="tplCsv">CSV template</button>
+      <section class="block">
+        <h2 id="modeLabel">Where to search</h2>
+        <div class="modes" role="radiogroup" aria-labelledby="modeLabel">
+          <input type="radio" name="mode" id="modePapers" value="papers" checked>
+          <label for="modePapers" data-kind="papers"><strong>Research papers</strong><span>Google Scholar</span></label>
+          <input type="radio" name="mode" id="modeDatasets" value="datasets">
+          <label for="modeDatasets" data-kind="datasets"><strong>Datasets</strong><span>Google Dataset Search</span></label>
+          <input type="radio" name="mode" id="modeBoth" value="both">
+          <label for="modeBoth" data-kind="both"><strong>Both</strong><span>Papers, then datasets</span></label>
         </div>
-      </div>
-      <div id="fileInfo" class="muted" role="status"></div>
+      </section>
 
-      <details>
-        <summary>Search tips</summary>
-        <ul class="tips">
-          <li>A space means AND.</li>
-          <li>Write <code>OR</code> in capitals to allow either word.</li>
-          <li>Use <code>"quotes"</code> for an exact phrase.</li>
-          <li>Use <code>-word</code> to leave a word out.</li>
-          <li>Use <code>intitle:</code> to search titles only.</li>
-          <li>Keep queries short. Long ones get cut off.</li>
-        </ul>
-      </details>
-
-      <div class="section-head settings-head"><h2>Settings</h2></div>
-      <div class="field">
-        <span id="perLabel">Results per search</span>
-        <div class="seg" role="radiogroup" aria-labelledby="perLabel">
-          <input type="radio" name="perQuery" id="per10" value="10" checked><label for="per10">10</label>
-          <input type="radio" name="perQuery" id="per20" value="20"><label for="per20">20</label>
+      <section class="block">
+        <div class="section-head">
+          <h2><label for="queries">Your searches</label></h2>
+          <span id="count" class="muted">0 queries</span>
         </div>
-      </div>
-      <div class="field">
-        <label for="yearFrom">Published since</label>
-        <input type="number" id="yearFrom" min="1900" max="2100">
-      </div>
-      <div class="field">
-        <label for="waitMin">Wait between pages (seconds)</label>
-        <span class="pair"><input type="number" id="waitMin" min="5" aria-label="Shortest wait"> to
-        <input type="number" id="waitMax" min="5" aria-label="Longest wait"></span>
-      </div>
+        <textarea id="queries" rows="7" spellcheck="false"
+          placeholder="One search per line, for example:&#10;sinhala speech recognition&#10;&quot;low resource&quot; machine translation"></textarea>
+
+        <div class="import-row">
+          <label id="drop" class="drop" tabindex="0">
+            <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" hidden>
+            <span class="drop-title">Import a sheet</span>
+            <span class="drop-hint">CSV, Excel or TXT. Drop it here or click.</span>
+          </label>
+          <div class="links">
+            <button type="button" class="link" id="tplXlsx">Excel template</button>
+            <button type="button" class="link" id="tplCsv">CSV template</button>
+          </div>
+        </div>
+        <div id="fileInfo" class="muted" role="status"></div>
+
+        <details>
+          <summary>Search tips</summary>
+          <ul class="tips">
+            <li>Scholar: a space means AND, <code>OR</code> in capitals allows either word, <code>"quotes"</code> match an exact phrase, <code>-word</code> leaves a word out, <code>intitle:</code> searches titles only.</li>
+            <li>Dataset Search works best with a few plain keywords.</li>
+            <li>Keep queries short. Long ones get cut off.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="block">
+        <h2>Settings</h2>
+        <div class="settings">
+          <div class="group">
+            <h3>Collecting</h3>
+            <div class="field">
+              <span id="perLabel">Results per search and source</span>
+              <div class="seg" role="radiogroup" aria-labelledby="perLabel">
+                <input type="radio" name="perQuery" id="per10" value="10" checked><label for="per10">10</label>
+                <input type="radio" name="perQuery" id="per20" value="20"><label for="per20">20</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="waitMin">Wait between page loads</label>
+              <span class="pair"><input type="number" id="waitMin" min="5" aria-label="Shortest wait in seconds"> to
+              <input type="number" id="waitMax" min="5" aria-label="Longest wait in seconds"> s</span>
+            </div>
+            <div class="field">
+              <label for="onError">If a page has a problem</label>
+              <select id="onError">
+                <option value="pause">Pause and ask me</option>
+                <option value="skip">Skip it and carry on</option>
+              </select>
+            </div>
+            <p class="hint">A CAPTCHA always pauses the run, and so do 3 skipped pages in a row.</p>
+          </div>
+
+          <div class="group" id="paperSettings">
+            <h3>Papers</h3>
+            <div class="field" id="yearField">
+              <label for="yearFrom">Published since</label>
+              <input type="number" id="yearFrom" min="1900" max="2100">
+            </div>
+          </div>
+
+          <div class="group" id="datasetSettings">
+            <h3>Datasets</h3>
+            <div class="field" id="siteField">
+              <label for="onlySites">Only ML and research sites</label>
+              <input type="checkbox" id="onlySites" class="switch" checked>
+            </div>
+            <details id="siteDetails">
+              <summary>Allowed sites</summary>
+              <label for="sites" class="sr">Allowed dataset sites, one domain per line</label>
+              <textarea id="sites" rows="6" spellcheck="false"></textarea>
+              <p class="hint">One domain per line. Datasets from any other site, such as price or statistics pages, are ignored while collecting.</p>
+            </details>
+          </div>
+        </div>
+        <p id="modeNote" class="muted"></p>
+      </section>
     </div>
 
     <!-- Tab 2: the queue -->
     <div id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
       <div id="queueEmpty" class="empty">
         <strong>No run yet</strong>
-        <span>Add your searches, then press Start collecting. The queue appears here.</span>
+        <span>Add your searches and press Start collecting. Each search shows up here as it runs.</span>
+        <button type="button" class="link" id="goSearch">Go to Searches</button>
       </div>
       <div id="queueBody" hidden>
         <div class="section-head"><h2>Queue</h2></div>
@@ -104,22 +153,87 @@
     <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
       <div id="resultsEmpty" class="empty">
         <strong>No results yet</strong>
-        <span>Papers appear here as soon as the first page is collected.</span>
+        <span>Papers and datasets appear here as soon as the first page is collected.</span>
       </div>
+
       <div id="resultsBody" hidden>
-        <div class="section-head">
+        <div class="results-head">
           <h2 id="resultCount">Results</h2>
           <button id="clear" class="quiet">Clear results</button>
         </div>
+
+        <div class="views" id="views" role="tablist" aria-label="Result type" hidden>
+          <button type="button" role="tab" id="view-papers" data-kind="papers" aria-selected="true">Papers <span class="count" id="cnt-v-papers"></span></button>
+          <button type="button" role="tab" id="view-datasets" data-kind="datasets" aria-selected="false">Datasets <span class="count" id="cnt-v-datasets"></span></button>
+        </div>
+
+        <div class="finder">
+          <div class="searchrow">
+            <div class="term-box" id="termBox">
+              <span id="termChips" class="chips"></span>
+              <input type="search" id="termInput" autocomplete="off" aria-label="Search within results"
+                placeholder="Search results. Enter adds a term.">
+            </div>
+            <select id="matchMode" aria-label="How terms combine">
+              <option value="all">Match all terms</option>
+              <option value="any">Match any term</option>
+            </select>
+          </div>
+
+          <div class="filters">
+            <div id="msHost" class="ms-host"></div>
+            <div id="paperFilters" class="paper-filters">
+              <label class="inline">Type
+                <select id="fType">
+                  <option value="all">All papers</option>
+                  <option value="research">Research papers</option>
+                  <option value="survey">Review articles</option>
+                </select>
+              </label>
+              <span class="inline">Year
+                <input type="number" id="fFrom" min="1900" max="2100" placeholder="from" aria-label="Year from"> to
+                <input type="number" id="fTo" min="1900" max="2100" placeholder="to" aria-label="Year to">
+              </span>
+              <label class="inline check"><input type="checkbox" id="fPdf"> Has PDF</label>
+            </div>
+            <label class="inline sort">Sort
+              <select id="sortBy"></select>
+            </label>
+          </div>
+
+          <div class="summary-row">
+            <span id="filterSummary" class="muted" role="status"></span>
+            <button type="button" class="link" id="resetFilters" hidden>Reset search and filters</button>
+          </div>
+        </div>
+
         <div class="export">
-          <span class="muted">Export</span>
+          <span class="muted" id="exportLabel">Export</span>
           <span class="export-btns">
-            <button id="exportJson">JSON</button>
-            <button id="exportCsv">CSV</button>
             <button id="exportXlsx">XLSX</button>
+            <button id="exportCsv">CSV</button>
+            <button id="exportJson">JSON</button>
           </span>
         </div>
+
+        <div class="dl-row" id="dlRow">
+          <button id="dlPdfs">Download PDFs</button>
+          <button id="dlPause" hidden>Pause</button>
+          <button id="dlStop" hidden>Stop</button>
+          <div id="dlProgress" class="bar" role="progressbar" aria-label="PDF downloads" hidden><i id="dlFill"></i></div>
+          <div id="dlStatus" class="muted" role="status"></div>
+        </div>
+
         <ol id="results" class="refs"></ol>
+        <div id="noMatch" class="empty" hidden>
+          <strong>Nothing matches</strong>
+          <span>Remove a search term or a filter to see more of your results.</span>
+        </div>
+        <div id="pager" class="pager" hidden>
+          <button id="pagePrev">Previous</button>
+          <span id="pageInfo" class="muted"></span>
+          <button id="pageNext">Next</button>
+        </div>
         <p id="resultsNote" class="muted"></p>
       </div>
     </div>

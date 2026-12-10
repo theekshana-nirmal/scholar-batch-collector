@@ -11,7 +11,10 @@
 //         -> alarm fires -> runJob() ... until all jobs are done -> finishRun()
 // Any CAPTCHA / empty page -> pauseForProblem(): we stop and wait for the user.
 
-importScripts('config.js', 'utils.js', 'dedupe.js');
+importScripts('config.js', 'utils.js', 'dataset-parse.js', 'dedupe.js');
+
+const SCHOLAR_HOST = 'scholar.google.com';
+const DATASET_HOST = CONFIG.DATASET.host;
 
 const ALARM_NEXT = 'next-job';        // fires when it is time to load the next page
 const ALARM_TIMEOUT = 'page-timeout'; // safety net if a page never finishes loading
@@ -38,8 +41,15 @@ function serialize(fn) {
   return p;
 }
 
-function buildUrl(query, yearFrom, page) {
-  const url = new URL('https://scholar.google.com/scholar');
+// One job = one page load: a Scholar results page or a Dataset Search results page.
+function buildUrl(job, query, yearFrom) {
+  if (job.source === 'dataset') {
+    const d = new URL('https://' + DATASET_HOST + '/search');
+    d.searchParams.set('query', query);
+    return d.toString();
+  }
+  const page = job.page;
+  const url = new URL('https://' + SCHOLAR_HOST + '/scholar');
   url.searchParams.set('q', query);
   if (yearFrom) url.searchParams.set('as_ylo', String(yearFrom));
   if (page > 0) url.searchParams.set('start', String(page * 10)); // page 1 -> start=10
@@ -61,7 +71,7 @@ function notify(message) {
   chrome.notifications.create({
     type: 'basic',
     iconUrl: 'icons/icon128.png',
-    title: 'Scholar Batch Collector',
+    title: 'Research Discovery Collector',
     message: message
   });
 }
@@ -74,11 +84,15 @@ async function clearAlarms() {
 // ---------- starting, running, finishing ----------
 
 async function startRun(queries, options) {
-  // One job = one Scholar page. 20 results per query = two pages.
+  // Per query, in order: the Scholar page(s), then the Dataset Search page.
+  // 20 Scholar results = two pages. Dataset Search always gives all results in one page.
   const jobs = [];
   queries.forEach(function (q, qi) {
-    jobs.push({ qi: qi, page: 0 });
-    if (Number(options.perQuery) === 20) jobs.push({ qi: qi, page: 1 });
+    if (options.mode !== 'datasets') {
+      jobs.push({ qi: qi, page: 0, source: 'scholar' });
+      if (Number(options.perQuery) === 20) jobs.push({ qi: qi, page: 1, source: 'scholar' });
+    }
+    if (options.mode !== 'papers') jobs.push({ qi: qi, page: 0, source: 'dataset' });
   });
 
   const run = {
@@ -108,7 +122,7 @@ async function runJob(run) {
     return;
   }
   const job = run.jobs[run.next];
-  const url = buildUrl(run.queries[job.qi], run.options.yearFrom, job.page);
+  const url = buildUrl(job, run.queries[job.qi], run.options.yearFrom);
 
   run.status = 'running';
   run.phase = 'loading';
@@ -144,22 +158,27 @@ async function onTabComplete(tabId) {
   const tab = await chrome.tabs.get(tabId);
   const url = tab.url || '';
 
-  // Google's check page lives outside scholar.google.com/scholar (no content script there).
+  // Google's check page lives outside our two sites (no content script there).
   if (url.indexOf(CONFIG.CAPTCHA.urlPart) !== -1) {
     await pauseForProblem(run, 'CAPTCHA / unusual traffic check');
     return;
   }
-  // Ignore a stale "complete" event from a previous page.
+  // Ignore a stale "complete" event from a previous page (the other site, or an old query).
+  const isDataset = job.source === 'dataset';
   try {
     const u = new URL(url);
-    if (u.hostname === 'scholar.google.com' && u.searchParams.get('q') !== query) return;
+    const known = u.hostname === SCHOLAR_HOST || u.hostname === DATASET_HOST;
+    const expectedHost = isDataset ? DATASET_HOST : SCHOLAR_HOST;
+    if (known && u.hostname !== expectedHost) return;
+    const shown = u.searchParams.get(isDataset ? 'query' : 'q');
+    if (known && (shown || '').toLowerCase() !== query.toLowerCase()) return;
   } catch (e) { return; }
 
   // Ask the content script for the results (retry a few times in case it is not ready yet).
   let reply = null;
   for (let attempt = 0; attempt < 4 && !reply; attempt++) {
     try {
-      reply = await chrome.tabs.sendMessage(tabId, { type: 'EXTRACT' });
+      reply = await chrome.tabs.sendMessage(tabId, { type: isDataset ? 'EXTRACT_DATASETS' : 'EXTRACT' });
     } catch (e) {
       await new Promise(function (r) { setTimeout(r, 1000); }); // short wait, worker stays awake
     }
@@ -172,12 +191,22 @@ async function onTabComplete(tabId) {
   } else if (reply.kind === 'empty') {
     await pauseForProblem(run, 'No results found on the page');
   } else {
-    // Success: add query and rank to each result and save.
-    reply.items.forEach(function (item, i) {
+    // Success: add source, query and rank to each result and save.
+    // Rank is the position on the page. Datasets from other kinds of sites are ignored,
+    // then the first N of the rest are kept.
+    let items = reply.items.map(function (item, i) { item.rank = job.page * 10 + i + 1; return item; });
+    if (isDataset && run.options.onlyResearchSites) {
+      const before = items.length;
+      items = items.filter(function (d) { return datasetAllowed(d, run.options.sites); });
+      run.ignored = (run.ignored || 0) + (before - items.length);
+    }
+    const limit = isDataset ? Math.min(Number(run.options.perQuery) || 10, CONFIG.DATASET.maxPerQuery) : items.length;
+    items.slice(0, limit).forEach(function (item) {
+      item.source = job.source;
       item.query = query;
-      item.rank = job.page * 10 + i + 1;
       run.results.push(item);
     });
+    run.skipStreak = 0;
     run.next++;
     await chrome.alarms.clear(ALARM_TIMEOUT);
     await scheduleNext(run);
@@ -200,12 +229,31 @@ async function scheduleNext(run) {
 // Stop and tell the user. We do NOT advance run.next, so Resume retries the same page.
 async function pauseForProblem(run, reason) {
   const job = run.jobs[run.next];
+
+  // "Skip it and carry on": log the problem, give up on this page and move on.
+  // A CAPTCHA always pauses (pushing on would only make Google stricter), and so do
+  // 3 failed pages in a row (something is wrong, a person should look).
+  const isCaptcha = reason.indexOf('CAPTCHA') === 0;
+  if (run.options.onError === 'skip' && !isCaptcha && (run.skipStreak || 0) < 3) {
+    run.skipStreak = (run.skipStreak || 0) + 1;
+    run.failed.push({
+      query: run.queries[job.qi], page: job.page + 1, source: job.source,
+      reason: reason + ' (skipped)', time: new Date().toISOString()
+    });
+    run.next++;
+    run.problem = null;
+    await chrome.alarms.clear(ALARM_TIMEOUT);
+    await scheduleNext(run);
+    return;
+  }
+
   run.status = 'paused';
   run.phase = 'waiting';
   run.problem = reason;
   run.failed.push({
     query: run.queries[job.qi],
     page: job.page + 1,
+    source: job.source,
     reason: reason,
     time: new Date().toISOString()
   });
@@ -244,6 +292,13 @@ function sanitizeStart(msg) {
   return {
     queries: queries,
     options: {
+      mode: CONFIG.MODES.indexOf(msg.options.mode) !== -1 ? msg.options.mode : 'papers',
+      onError: msg.options.onError === 'skip' ? 'skip' : 'pause',
+      onlyResearchSites: msg.options.onlyResearchSites !== false,
+      sites: (Array.isArray(msg.options.sites) ? msg.options.sites : [])
+        .filter(function (s) { return typeof s === 'string'; })
+        .map(function (s) { return s.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, ''); })
+        .filter(Boolean).slice(0, 200),
       perQuery: Number(msg.options.perQuery) === 20 ? 20 : 10,
       yearFrom: year >= 1900 && year <= 2100 ? year : '',
       waitMin: waitMin,
@@ -331,7 +386,7 @@ chrome.tabs.onRemoved.addListener(function (tabId) {
     const run = await getRun();
     if (run && run.status === 'running' && run.tabId === tabId) {
       run.status = 'paused';
-      run.problem = 'The Scholar tab was closed';
+      run.problem = 'The search tab was closed';
       run.tabId = null;
       await clearAlarms();
       await saveRun(run);

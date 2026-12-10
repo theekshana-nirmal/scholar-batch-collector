@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/branding/logo-banner.webp" alt="Scholar Batch Collector" width="640">
+  <img src="docs/branding/logo-banner.webp" alt="Research Discovery Collector" width="640">
 </p>
 
 <p align="center">
@@ -9,24 +9,30 @@
   <img alt="Educational use" src="https://img.shields.io/badge/use-educational%20only-f9ab00">
 </p>
 
-# Scholar Batch Collector
+# Research Discovery Collector
 
 > **For education and personal study only.** This is a learning project, not a product. It is not affiliated with Google, and it is not meant for commercial use or bulk data collection. See [Intended use and disclaimer](#intended-use-and-disclaimer) before you run it.
 
-A Chrome and Edge side panel extension that runs a list of Google Scholar searches for you, one at a time, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
+A Chrome and Edge side panel extension that runs a list of searches for you, one at a time, on Google Scholar (papers), Google Dataset Search (datasets) or both, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-![The Searches tab: type or import queries](docs/screenshots/panel-searches.png)
+![The Searches tab: choose papers, datasets or both, then type or import queries](docs/screenshots/panel-searches.png)
 
 ## What it does
 
+- Lets you pick what to search: **Research Papers (Google Scholar)**, **Datasets (Google Dataset Search)** or **Both**. In Both mode each query runs on Scholar first, then on Dataset Search.
+- For datasets it reads the title, provider, date, file formats (CSV, JSON, ZIP and so on), license, a description snippet, the dataset URL, the matching query and the rank. Dataset Search gives up to 20 results per query.
+- Exports papers and datasets together: XLSX has a Papers sheet and a Datasets sheet, CSV downloads one file per kind (they have different columns), and JSON holds `{papers, datasets}` when both are present.
+
 - Takes searches you type or paste, one per line, or imports them from a CSV, Excel or TXT file. Typing alone is fine; the import is optional.
-- Opens one Scholar tab and loads each search with a random 20 to 40 second gap, like someone searching by hand.
+- Opens one search tab and loads each page (Scholar or Dataset Search) with a random 20 to 40 second gap, like someone searching by hand.
 - Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
 - Removes duplicates across searches and records which queries found each paper.
-- Shows the papers it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
+- Shows what it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
+- Lets you search inside the results with several terms (all or any), filter with multi-select dropdowns (format, license, provider, venue, query), and sort.
+- Can ignore datasets from sites that are not ML or research repositories, and can skip a failed page instead of pausing.
 - Keeps your results until you clear them with the Clear results button.
 
-It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The screenshots show the real panel with sample data, not a live run.
+It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room. The screenshots show the real panel with sample data, not a live run.
 
 ## Install
 
@@ -83,7 +89,7 @@ The panel switches to the Progress tab when you start, and again if Scholar asks
 
 ![The Progress tab during a run](docs/screenshots/panel-progress.png)
 
-The queue shows each search with a coloured edge: grey is waiting, orange is the one in progress, green is finished with its result count, and red needs you. The status bar at the top stays visible on every tab, and the Progress tab shows a red dot if the run needs you.
+The queue shows each search with its state: grey text is waiting, a blue highlight is the one in progress, green is finished with its paper and dataset counts, and red needs you. Pages that were skipped after a problem are listed under the queue. The status bar at the top stays visible on every tab, and the Progress tab shows a red dot if the run needs you.
 
 Progress is saved to the browser's local storage after every page. Closing the panel, a sleeping background worker or a crash does not lose results. The text you typed and your settings are saved too.
 
@@ -112,7 +118,11 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 The CSV starts with a UTF-8 byte order mark so Excel reads Sinhala correctly. You can export during a run, and the file then holds what has been collected so far.
 
-![The Results tab](docs/screenshots/panel-results.png)
+![The Results tab, papers: search, filters, sort and export](docs/screenshots/panel-results.png)
+
+The Datasets view works the same way. Here a file-format filter is on, so only the matching datasets are listed, and the export label shows what would be saved.
+
+![The Results tab, datasets, with a format filter on](docs/screenshots/panel-datasets.png)
 
 ## Project layout
 
