@@ -51,6 +51,7 @@ Only after this works, try a longer list or 20 results per query.
 
 ## Input
 
+- Easiest: click **Download Excel template** (or CSV) in the popup, fill the `query` column, then drop the file onto the import box. A ready-made `import-template.csv` is also in this folder. Excel (.xlsx/.xls) files can be imported directly.
 - Paste queries into the box, or choose a `.txt` file (one query per line).
 - For a `.csv` file, a column named `query` is used. If there is no such header, the first column is used.
 - The list is shown before you press Start. You can edit the text box after loading a file.

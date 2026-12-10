@@ -76,20 +76,22 @@ function parseCsv(text) {
 //  - .csv: use the column named "query" if there is one, otherwise the first column
 function parseQueryFile(text, fileName) {
   if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1); // remove BOM
-  let queries;
   if (/\.csv$/i.test(fileName || '')) {
-    const rows = parseCsv(text);
-    let col = 0;
-    let start = 0;
-    if (rows.length > 0) {
-      const idx = rows[0].map(function (h) { return cleanText(h).toLowerCase(); }).indexOf('query');
-      if (idx >= 0) { col = idx; start = 1; }
-    }
-    queries = rows.slice(start).map(function (r) { return r[col] || ''; });
-  } else {
-    queries = text.split(/\r?\n/);
+    return queriesFromRows(parseCsv(text));
   }
-  return cleanQueryList(queries);
+  return cleanQueryList(text.split(/\r?\n/));
+}
+
+// rows = array of arrays (from a CSV or an Excel sheet).
+// Uses the column headed "query" if there is one, otherwise the first column.
+function queriesFromRows(rows) {
+  let col = 0;
+  let start = 0;
+  if (rows.length > 0) {
+    const idx = rows[0].map(function (h) { return cleanText(h).toLowerCase(); }).indexOf('query');
+    if (idx >= 0) { col = idx; start = 1; }
+  }
+  return cleanQueryList(rows.slice(start).map(function (r) { return r[col] || ''; }));
 }
 
 // Trim, drop empty lines and exact repeats.

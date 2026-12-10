@@ -1,0 +1,4 @@
+topic,query
+"Example: small GPU","""LoRA"" OR ""QLoRA"" ""single GPU"" fine-tuning -survey"
+"Example: exact phrase","intitle:""retrieval-augmented generation"" chatbot evaluation"
+"Example: Sinhala","""Sinhala"" OR ""Sri Lanka"" ""fine-tuned"" dataset -survey"

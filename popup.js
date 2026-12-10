@@ -1,145 +1,269 @@
 // popup.js
-// The popup only collects input, shows status and builds export files.
-// The actual run happens in background.js, which keeps going when the popup is closed.
+// The popup collects input, shows progress and builds export files.
+// The real work happens in background.js, which keeps going when the popup is closed.
 
 const $ = function (id) { return document.getElementById(id); };
 let currentRun = null;   // latest copy of the run state from chrome.storage.local
 
-// ---------- 1. queries ----------
+function isActive() {
+  return !!currentRun && (currentRun.status === 'running' || currentRun.status === 'paused');
+}
 
-// Read the textarea (one query per line) into a clean list.
+// ---------- queries: typing, importing, templates ----------
+
 function getQueries() {
   return cleanQueryList($('queries').value.split(/\r?\n/));
 }
 
-// Show the list of queries that will be searched.
-function renderPreview() {
-  const queries = getQueries();
-  $('count').textContent = queries.length + ' queries';
-  $('preview').textContent = '';
-  queries.forEach(function (q) {
-    const li = document.createElement('li');
-    li.textContent = q;          // textContent (not innerHTML) so queries can't inject HTML
-    $('preview').appendChild(li);
-  });
-  updateButtons();
+function renderCount() {
+  const n = getQueries().length;
+  $('count').textContent = n + (n === 1 ? ' query' : ' queries');
+  updateControls();
+}
+$('queries').addEventListener('input', renderCount);
+
+// Read an uploaded file (CSV, TXT or Excel) and put its queries in the text box.
+async function importFile(file) {
+  if (!file) return;
+  try {
+    let queries;
+    if (/\.xlsx?$/i.test(file.name)) {
+      const book = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const name = book.SheetNames.indexOf('Queries') >= 0 ? 'Queries' : book.SheetNames[0];
+      const rows = XLSX.utils.sheet_to_json(book.Sheets[name], { header: 1, defval: '' });
+      queries = queriesFromRows(rows);
+    } else {
+      queries = parseQueryFile(await file.text(), file.name);   // File.text() reads UTF-8
+    }
+    if (queries.length === 0) {
+      $('fileInfo').textContent = 'No queries found in ' + file.name + '. Put them in a column headed "query".';
+      return;
+    }
+    $('queries').value = queries.join('\n');
+    $('fileInfo').textContent = 'Imported ' + queries.length + ' queries from ' + file.name + '. You can still edit them below.';
+    renderCount();
+  } catch (e) {
+    $('fileInfo').textContent = 'Could not read ' + file.name + '. Try saving it as CSV.';
+  }
 }
 
-$('queries').addEventListener('input', renderPreview);
-
-// Uploading a file puts its queries into the textarea so you can still edit them.
-$('file').addEventListener('change', async function () {
-  const file = $('file').files[0];
-  if (!file) return;
-  const text = await file.text();          // File.text() reads as UTF-8
-  $('queries').value = parseQueryFile(text, file.name).join('\n');
-  renderPreview();
+$('file').addEventListener('change', function () { importFile($('file').files[0]); $('file').value = ''; });
+$('drop').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); }
+});
+['dragenter', 'dragover'].forEach(function (ev) {
+  $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  $('drop').addEventListener(ev, function () { $('drop').classList.remove('over'); });
+});
+$('drop').addEventListener('drop', function (e) {
+  e.preventDefault();
+  importFile(e.dataTransfer.files[0]);
 });
 
-// ---------- 2. options ----------
+// The template people fill in. Column "query" is the one that matters.
+const TEMPLATE_ROWS = [
+  ['topic', 'query'],
+  ['Example: small GPU', '"LoRA" OR "QLoRA" "single GPU" fine-tuning -survey'],
+  ['Example: exact phrase', 'intitle:"retrieval-augmented generation" chatbot evaluation'],
+  ['Example: Sinhala', '"Sinhala" OR "Sri Lanka" "fine-tuned" dataset -survey']
+];
+
+$('tplXlsx').addEventListener('click', function () {
+  const book = XLSX.utils.book_new();
+  const sheet = XLSX.utils.aoa_to_sheet(TEMPLATE_ROWS);
+  sheet['!cols'] = [{ wch: 24 }, { wch: 80 }];
+  XLSX.utils.book_append_sheet(book, sheet, 'Queries');
+  const help = XLSX.utils.aoa_to_sheet([
+    ['How to use this sheet'],
+    ['1. Delete the example rows on the Queries sheet and add one search per row in the "query" column.'],
+    ['2. The "topic" column is only for your own notes. It is ignored.'],
+    ['3. Save the file, open Scholar Batch Collector and drop the file onto the import box.'],
+    ['Search tips: a space means AND. Write OR in capitals. Use "quotes" for an exact phrase, -word to exclude a word, intitle: for titles only.']
+  ]);
+  help['!cols'] = [{ wch: 110 }];
+  XLSX.utils.book_append_sheet(book, help, 'How to use');
+  const bytes = XLSX.write(book, { bookType: 'xlsx', type: 'array' });
+  download(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+           'scholar-queries-template.xlsx');
+});
+
+$('tplCsv').addEventListener('click', function () {
+  const text = TEMPLATE_ROWS.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
+  download(new Blob([String.fromCharCode(0xFEFF) + text], { type: 'text/csv;charset=utf-8' }),
+           'scholar-queries-template.csv');
+});
+
+// ---------- options ----------
 
 function loadDefaults() {
-  $('perQuery').value = CONFIG.DEFAULTS.perQuery;
+  $('per' + CONFIG.DEFAULTS.perQuery).checked = true;
   $('yearFrom').value = CONFIG.DEFAULTS.yearFrom;
   $('waitMin').value = CONFIG.DEFAULTS.waitMin;
   $('waitMax').value = CONFIG.DEFAULTS.waitMax;
 }
 
-// ---------- 3. run controls ----------
+function getOptions() {
+  return {
+    perQuery: Number(document.querySelector('input[name="perQuery"]:checked').value),
+    yearFrom: Number($('yearFrom').value) || '',
+    waitMin: Number($('waitMin').value),
+    waitMax: Number($('waitMax').value)
+  };
+}
+
+// ---------- run controls ----------
 
 function send(type, extra) {
   return chrome.runtime.sendMessage(Object.assign({ type: type }, extra || {}));
 }
 
-$('start').addEventListener('click', async function () {
+async function startRun() {
   const queries = getQueries();
-  const options = {
-    perQuery: Number($('perQuery').value),
-    yearFrom: Number($('yearFrom').value) || '',
-    waitMin: Number($('waitMin').value),
-    waitMax: Number($('waitMax').value)
-  };
-  if (queries.length === 0) { alert('Add at least one query.'); return; }
+  const options = getOptions();
+  if (queries.length === 0) { $('fileInfo').textContent = 'Add at least one query first.'; return; }
   if (!(options.waitMin >= 5) || options.waitMax < options.waitMin) {
-    alert('Wait time: min must be at least 5 and max must not be smaller than min.');
+    $('fileInfo').textContent = 'Wait time: the shortest wait must be at least 5 seconds and not longer than the longest.';
     return;
   }
   if (currentRun && currentRun.results && currentRun.results.length > 0 &&
-      !confirm('Starting a new run replaces the previous results. Export them first if you need them. Continue?')) {
+      !confirm('Starting again replaces the previous results. Export them first if you need them. Continue?')) {
     return;
   }
   await send('START', { queries: queries, options: options });
+}
+
+$('primary').addEventListener('click', function () {
+  const s = currentRun ? currentRun.status : 'idle';
+  if (s === 'running') send('PAUSE');
+  else if (s === 'paused') send('RESUME');
+  else startRun();
 });
-$('pause').addEventListener('click', function () { send('PAUSE'); });
-$('resume').addEventListener('click', function () { send('RESUME'); });
 $('skip').addEventListener('click', function () { send('SKIP'); });
 $('stop').addEventListener('click', function () { send('STOP'); });
 
-function updateButtons() {
-  const s = currentRun ? currentRun.status : 'idle';
-  const active = s === 'running' || s === 'paused';
-  $('start').disabled = active || getQueries().length === 0;
-  $('pause').disabled = s !== 'running';
-  $('resume').disabled = s !== 'paused';
-  $('skip').disabled = !(s === 'paused' && currentRun.problem);
-  $('stop').disabled = !active;
+// ---------- drawing the screen ----------
 
-  const data = getExportRows();
-  const hasData = data.length > 0;
-  $('exportJson').disabled = !hasData;
-  $('exportCsv').disabled = !hasData;
-  $('exportXlsx').disabled = !hasData;
-  $('exportInfo').textContent = hasData
-    ? data.length + ' unique results' + (currentRun && currentRun.final ? '' : ' so far (run not finished)')
-    : 'Nothing to export yet.';
+function secondsLeft(run) {
+  return run.nextAt ? Math.max(0, Math.round((run.nextAt - Date.now()) / 1000)) : 0;
 }
 
-function renderStatus() {
-  const run = currentRun;
-  if (!run) { $('status').textContent = 'Idle'; $('problem').textContent = ''; $('failed').textContent = ''; return; }
+// What to show for one query in the queue list: { s: state, label: text }
+function queryState(run, qi) {
+  const mine = [];
+  run.jobs.forEach(function (j, i) { if (j.qi === qi) mine.push(i); });
+  const first = mine[0], last = mine[mine.length - 1];
+  const query = run.queries[qi];
+  const n = run.results.filter(function (r) { return r.query === query; }).length;
+  const finished = run.status === 'done' || run.status === 'stopped';
 
-  const done = Math.min(run.next, run.jobs.length);
-  let text = run.status.toUpperCase() + ' – page ' + done + ' of ' + run.jobs.length +
-             ', ' + run.results.length + ' results collected';
-  if (run.status === 'running' && run.phase === 'waiting' && run.nextAt) {
-    text += ' (next page in ~' + Math.max(0, Math.round((run.nextAt - Date.now()) / 1000)) + ' s)';
+  if (run.next > last) {
+    return n > 0 ? { s: 'done', label: n + ' results' } : { s: 'skipped', label: 'Skipped' };
   }
-  $('status').textContent = text;
-  $('problem').textContent = run.problem ? run.problem + '. Solve it in the Scholar tab, then press Resume.' : '';
+  if (run.next >= first && !finished) {
+    if (run.status === 'paused') {
+      return run.problem ? { s: 'problem', label: 'Needs you' } : { s: 'active', label: 'Paused' };
+    }
+    if (run.phase === 'loading') return { s: 'active', label: 'Loading page ' + (run.jobs[run.next].page + 1) };
+    return { s: 'active', label: 'Next page in ' + secondsLeft(run) + ' s' };
+  }
+  if (n > 0) return { s: 'done', label: n + ' results' };
+  return { s: 'waiting', label: finished ? 'Not run' : 'Waiting' };
+}
 
-  $('failed').textContent = '';
-  run.failed.forEach(function (f) {
-    const li = document.createElement('li');
-    li.textContent = '"' + f.query + '" (page ' + f.page + '): ' + f.reason;
-    $('failed').appendChild(li);
-  });
-  updateButtons();
+function render() {
+  const run = currentRun;
+  const active = isActive();
+
+  // pill
+  let pill = ['idle', 'Ready'];
+  if (run) {
+    if (run.status === 'running') pill = ['running', 'Running'];
+    else if (run.status === 'paused') pill = run.problem ? ['problem', 'Needs you'] : ['paused', 'Paused'];
+    else if (run.status === 'done') pill = ['done', 'Finished'];
+    else if (run.status === 'stopped') pill = ['paused', 'Stopped'];
+  }
+  $('pill').dataset.state = pill[0];
+  $('pill').textContent = pill[1];
+
+  // hide the editor while a run is active so the queue has room
+  $('editor').hidden = active;
+  document.querySelector('.options').hidden = active;
+  $('progress').hidden = !run;
+
+  if (run) {
+    const total = run.jobs.length;
+    const done = Math.min(run.next, total);
+    const pct = run.status === 'done' ? 100 : Math.round(done / total * 100);
+    $('barFill').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', String(pct));
+    $('statusText').textContent = 'Page ' + done + ' of ' + total + ', ' + run.results.length + ' results';
+
+    $('problem').hidden = !run.problem;
+    $('problem').textContent = run.problem
+      ? run.problem + '. Solve it in the Scholar tab, then press Resume.' : '';
+
+    $('queue').textContent = '';
+    run.queries.forEach(function (q, qi) {
+      const st = queryState(run, qi);
+      const li = document.createElement('li');
+      li.dataset.s = st.s;
+      const name = document.createElement('span');
+      name.className = 'q';
+      name.textContent = q;            // textContent so queries can't inject HTML
+      name.title = q;
+      const label = document.createElement('span');
+      label.className = 's';
+      label.textContent = st.label;
+      li.appendChild(name);
+      li.appendChild(label);
+      $('queue').appendChild(li);
+    });
+  }
+  updateControls();
+}
+
+function updateControls() {
+  const s = currentRun ? currentRun.status : 'idle';
+  const active = isActive();
+
+  $('primary').textContent = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' : 'Start collecting');
+  $('primary').disabled = !active && getQueries().length === 0;
+  $('skip').hidden = !(s === 'paused' && currentRun.problem);
+  $('stop').hidden = !active;
+
+  const rows = getExportRows();
+  const has = rows.length > 0;
+  ['exportJson', 'exportCsv', 'exportXlsx'].forEach(function (id) { $(id).disabled = !has; });
+  $('exportInfo').textContent = has
+    ? rows.length + ' unique results' + (currentRun && currentRun.final ? '' : ' so far')
+    : 'Nothing to export yet';
 }
 
 async function refresh() {
   const data = await chrome.storage.local.get('run');
   currentRun = data.run || null;
-  renderStatus();
+  render();
 }
 
-// Update whenever the background worker saves progress.
 chrome.storage.onChanged.addListener(function (changes, area) {
   if (area === 'local' && changes.run) {
     currentRun = changes.run.newValue || null;
-    renderStatus();
+    render();
   }
 });
-setInterval(renderStatus, 1000);   // keeps the countdown moving
+setInterval(function () { if (currentRun && currentRun.status === 'running') render(); }, 1000); // countdown
 
-// ---------- 4. export ----------
+// ---------- export ----------
 
-// Use the final (deduplicated) list if the run is over, otherwise dedupe what we have so far.
+// Final (deduplicated) list if the run is over, otherwise dedupe what we have so far.
 function getExportRows() {
   if (!currentRun) return [];
   return currentRun.final || dedupeResults(currentRun.results || []);
 }
 
-// Flatten one paper into a simple row with the CSV/XLSX columns.
+// Flatten one paper into a row with the CSV/XLSX columns.
 function toRow(paper) {
   const row = {};
   CONFIG.COLUMNS.forEach(function (col) {
@@ -164,8 +288,8 @@ function stamp() {
 }
 
 $('exportJson').addEventListener('click', function () {
-  const blob = new Blob([JSON.stringify(getExportRows(), null, 2)], { type: 'application/json' });
-  download(blob, 'scholar-results-' + stamp() + '.json');
+  download(new Blob([JSON.stringify(getExportRows(), null, 2)], { type: 'application/json' }),
+           'scholar-results-' + stamp() + '.json');
 });
 
 $('exportCsv').addEventListener('click', function () {
@@ -173,10 +297,9 @@ $('exportCsv').addEventListener('click', function () {
   getExportRows().map(toRow).forEach(function (row) {
     lines.push(CONFIG.COLUMNS.map(function (c) { return csvEscape(row[c]); }).join(','));
   });
-  // The BOM (byte order mark) at the start tells Excel the file is UTF-8, so Sinhala shows correctly.
-  const BOM = String.fromCharCode(0xFEFF);
-  const blob = new Blob([BOM + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  download(blob, 'scholar-results-' + stamp() + '.csv');
+  // The BOM at the start tells Excel the file is UTF-8, so Sinhala shows correctly.
+  download(new Blob([String.fromCharCode(0xFEFF) + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }),
+           'scholar-results-' + stamp() + '.csv');
 });
 
 $('exportXlsx').addEventListener('click', function () {
@@ -190,5 +313,5 @@ $('exportXlsx').addEventListener('click', function () {
 
 // ---------- start up ----------
 loadDefaults();
-renderPreview();
+renderCount();
 refresh();
