@@ -98,6 +98,13 @@ function hasActiveFilters() {
     Object.keys(S).some(function (k) { return S[k].size > 0; });
 }
 
+// How many dropdown or paper filters are on (search words are visible on their own).
+function activeFilterCount() {
+  const S = filters.sets;
+  return (filters.type !== 'all' ? 1 : 0) + (filters.from ? 1 : 0) + (filters.to ? 1 : 0) + (filters.pdf ? 1 : 0) +
+    Object.keys(S).filter(function (k) { return S[k].size > 0; }).length;
+}
+
 function isActive() {
   return !!currentRun && (currentRun.status === 'running' || currentRun.status === 'paused');
 }
@@ -716,10 +723,13 @@ function render() {
   const filtering = hasActiveFilters();
   $('filterSummary').textContent = filtering ? rows.length + ' of ' + shownAll.length + ' match your search and filters' : '';
   $('resetFilters').hidden = !filtering;
+  const nFilters = activeFilterCount();
+  $('filterBadge').textContent = nFilters ? String(nFilters) : '';
+  $('toggleFilters').dataset.on = nFilters ? '1' : '';
   $('filterSummary').parentElement.hidden = !filtering;
 
   const pdfCount = rows.filter(function (p) { return isPaper(p) && safeUrl(p.pdf_link); }).length;
-  $('dlPdfs').textContent = pdfCount ? 'Download ' + pdfCount + ' PDF' + (pdfCount === 1 ? '' : 's') : 'Download PDFs';
+  $('dlPdfsLabel').textContent = pdfCount ? 'Download ' + pdfCount + ' PDF' + (pdfCount === 1 ? '' : 's') : 'Download PDFs';
   $('dlPdfs').disabled = pdfCount === 0;
   const fp = filteredAll.filter(isPaper).length, fd = filteredAll.length - fp;
   const split = (papersAll.length && datasetsAll.length) ? ' (' + fp + ' papers, ' + fd + ' datasets)' : '';
@@ -751,8 +761,10 @@ function updateControls() {
   const active = isActive();
 
   const fin = finishedWithResults();
-  $('primary').textContent = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' :
+  const label = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' :
     fin ? (currentTab === 'results' ? 'New collection' : 'Go to Results') : 'Start collecting');
+  $('primaryLabel').textContent = label;
+  $('primaryIcon').setAttribute('href', '#i-' + (s === 'running' ? 'pause' : fin ? (currentTab === 'results' ? 'add' : 'arrow') : 'play'));
   $('primary').disabled = !active && !fin && getQueries().length === 0;
   $('skip').hidden = !(s === 'paused' && currentRun.problem);
   $('stop').hidden = !active;
@@ -808,6 +820,11 @@ $('sortBy').addEventListener('change', function () { filters.sort = $('sortBy').
 });
 $('fPdf').addEventListener('change', function () { filters.pdf = $('fPdf').checked; onFilterChange(); });
 $('resetFilters').addEventListener('click', resetFilters);
+$('toggleFilters').addEventListener('click', function () {
+  const open = $('filterPanel').hidden;
+  $('filterPanel').hidden = !open;
+  $('toggleFilters').setAttribute('aria-expanded', String(open));
+});
 ['papers', 'datasets'].forEach(function (v) {
   $('view-' + v).addEventListener('click', function () { view = v; onFilterChange(); });
 });

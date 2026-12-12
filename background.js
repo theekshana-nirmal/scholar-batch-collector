@@ -158,6 +158,13 @@ async function onTabComplete(tabId) {
   const tab = await chrome.tabs.get(tabId);
   const url = tab.url || '';
 
+  // Without the "tabs" permission Chrome hides the address of any page outside our two sites. So an empty
+  // address here means Google sent us elsewhere (its check page) or the page did not load: stop and ask.
+  if (!url) {
+    await pauseForProblem(run, 'CAPTCHA / unusual traffic check (Google asked for a check, or the page did not load)');
+    return;
+  }
+
   // Google's check page lives outside our two sites (no content script there).
   if (url.indexOf(CONFIG.CAPTCHA.urlPart) !== -1) {
     await pauseForProblem(run, 'CAPTCHA / unusual traffic check');

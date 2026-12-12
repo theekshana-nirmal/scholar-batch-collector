@@ -16,7 +16,6 @@ No accounts, analytics, advertising, tracking, remote code, or sale or transfer 
 - `storage`: keep your queries, settings and results locally.
 - `alarms`: wait between page loads while the browser may suspend the extension.
 - `notifications`: tell you when a run ends or needs you (for example a CAPTCHA).
-- `tabs`: open the search tab and read its address to detect Google's CAPTCHA page, which is outside the two search sites.
 - `sidePanel`: show the interface.
 - Host access to Google Scholar and Google Dataset Search: read the result pages.
 - Optional host access: requested at run time, only for the sites your PDF links point to.

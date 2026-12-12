@@ -19,5 +19,5 @@ This is a small personal project, so replies can take a few days.
 - Text from web pages is shown with `textContent`, never as HTML.
 - Only `http` and `https` links are made clickable.
 - Commands to the background worker are accepted only from the extension's own side panel.
-- Cells that start with `=`, `+`, `-` or `@` get a leading apostrophe in CSV and XLSX exports, so scraped text cannot run as a spreadsheet formula.
+- Cells that start with `=`, `+`, `-` or `@` get a leading apostrophe in CSV and XLSX exports, so collected text cannot run as a spreadsheet formula.
 - The bundled SheetJS version (0.20.3) is newer than the releases affected by the known prototype-pollution and ReDoS advisories.

@@ -183,7 +183,7 @@ Everything stays in your browser. The extension talks only to Google Scholar and
 
 ## Security
 
-The code loads no remote scripts, keeps its permissions small, and treats scraped text as untrusted (for example, spreadsheet cells that start with `=` are neutralised on export). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+The code loads no remote scripts, keeps its permissions small, and treats collected text as untrusted (for example, spreadsheet cells that start with `=` are neutralised on export). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

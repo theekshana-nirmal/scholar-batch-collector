@@ -22,7 +22,8 @@
   --bad: #d93025;
   --bad-soft: #fce8e6;
   --r-ctl: 6px;
-  --r-box: 10px;
+  --r-box: 12px;
+  --r-pill: 999px;
   --sans: Roboto, "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -60,7 +61,7 @@ h1 img { flex: none; display: block; }
 /* ---------- tabs ---------- */
 .tabs { display: flex; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .tabs button {
-  flex: 0 1 auto; padding: 9px 14px 8px; font: inherit; font-weight: 500; color: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; padding: 9px 14px 8px; font: inherit; font-weight: 500; color: var(--muted);
   background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; cursor: pointer;
 }
 .tabs button:hover { color: var(--ink); background: var(--ground); }
@@ -281,3 +282,51 @@ textarea:focus-visible, .term-box input:focus-visible { outline-offset: -1px; }
   .inline.sort { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- polish: icons, fewer visible controls ---------- */
+.ic { flex: none; width: 18px; height: 18px; fill: currentColor; vertical-align: -4px; }
+button .ic { margin-right: 6px; margin-left: -2px; }
+.tabs button .ic { margin: 0; width: 18px; height: 18px; }
+.tabs button { padding: 10px 8px 9px; }
+.tabs button:hover { border-radius: 8px 8px 0 0; }
+.tabs .count { margin-left: 0; }
+@media (max-width: 340px) { .tabs button .lbl { display: none; } .tabs button[aria-selected="true"] .lbl { display: inline; } }
+
+/* buttons: rounded like Google's own, filled for the main action */
+button { border-radius: var(--r-pill); padding: 6px 14px; display: inline-flex; align-items: center; justify-content: center; }
+.primary { border-radius: var(--r-pill); padding: 10px 18px; font-size: 14px; box-shadow: 0 1px 2px rgba(60,64,67,.3); }
+.primary:hover:not(:disabled) { box-shadow: 0 1px 3px 1px rgba(60,64,67,.25); }
+.tonal { color: var(--paper-ink); background: var(--paper-soft); border-color: transparent; }
+.tonal:hover:not(:disabled) { background: #d2e3fc; border-color: transparent; }
+.tonal[data-on="1"], .tonal[aria-expanded="true"] { background: #d2e3fc; }
+.badge { min-width: 18px; padding: 0 5px; margin-left: 2px; border-radius: var(--r-pill); background: var(--paper); color: #fff; font-size: 11.5px; line-height: 18px; text-align: center; }
+.badge:empty { display: none; }
+.quiet { border-radius: var(--r-pill); }
+.chip button, .ms-clear { border-radius: 4px; padding: 0; }
+.views button { border-radius: 0; }
+.tabs button, .tabs button:hover { border-radius: 0; }
+.seg { border-radius: var(--r-pill); }
+
+/* search box that looks like Google's */
+.term-box { border-radius: var(--r-pill); padding: 3px 12px; background: var(--ground); border-color: transparent; }
+.term-box:focus-within { background: var(--panel); border-color: var(--paper); }
+.term-box .lead { color: var(--muted); margin-right: 2px; }
+.finder { gap: 8px; padding: 10px; }
+.finder .filters { padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.summary-row:has(#filterSummary:empty) { display: none; }
+.ms > summary { border-radius: var(--r-pill); }
+
+/* settings fold on the Searches tab */
+.fold { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--panel); }
+.fold > summary { padding: 10px 14px; font-weight: 500; color: var(--ink); list-style: none; display: flex; gap: 8px; align-items: center; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.fold > .settings { padding: 0 12px 12px; }
+.fold .group { border: 0; background: var(--ground); }
+.modes label { border-radius: var(--r-box); }
+
+/* results toolbar */
+.export { padding: 0 2px; }
+.export-btns button, .dl-row button { padding: 5px 12px; }
+.dl-row { margin-top: -2px; }
