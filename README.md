@@ -15,7 +15,7 @@
 
 A Chrome and Edge side panel extension that runs a list of searches for you, one at a time, on Google Scholar (papers), Google Dataset Search (datasets) or both, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-![Research Discovery Collector](docs/branding/social-preview.png)
+![Research Discovery Collector](docs/screenshots/cover_image.webp)
 
 ## What it does
 
