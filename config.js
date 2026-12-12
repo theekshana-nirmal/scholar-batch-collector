@@ -48,11 +48,12 @@ const CONFIG = {
     DESCRIPTION_MAX: 500,
     // Only datasets hosted on these sites are kept (a domain also matches its sub-domains,
     // so mendeley.com covers data.mendeley.com). Editable in the panel.
-    DEFAULT_SITES: ['kaggle.com', 'huggingface.co', 'zenodo.org', 'mendeley.com', 'figshare.com',
-      'github.com', 'openml.org', 'paperswithcode.com', 'osf.io', 'datadryad.org', 'dataverse.harvard.edu',
-      'dataverse.org', 'physionet.org', 'openneuro.org', 'archive.ics.uci.edu', 'ieee-dataport.org',
-      'data.world', 'dagshub.com', 'openslr.org', 'tensorflow.org', 'modelscope.cn', 'opendatalab.com',
-      'drivendata.org', 'zindi.africa', 'grand-challenge.org', 'roboflow.com', 'commoncrawl.org']
+    DEFAULT_SITES: ['zenodo.org', 'figshare.com', 'osf.io', 'datadryad.org', 'dataverse.harvard.edu',
+      'dataverse.org', 'mendeley.com', 'kaggle.com', 'github.com', 'data.world', 'physionet.org',
+      'openneuro.org', 'ieee-dataport.org', 'icpsr.umich.edu', 'ukdataservice.ac.uk', 'gesis.org',
+      'pangaea.de', 'data.gov', 'data.europa.eu', 'data.worldbank.org', 'data.un.org',
+      'ourworldindata.org', 'data.nasa.gov', 'earthdata.nasa.gov', 'opendata.cern.ch',
+      'ncbi.nlm.nih.gov', 'ebi.ac.uk', 'commons.datacite.org']
   },
 
   // Which sources a run covers.

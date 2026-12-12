@@ -209,9 +209,9 @@ $('drop').addEventListener('drop', function (e) {
 // The template people fill in. The "query" column is the one that matters.
 const TEMPLATE_ROWS = [
   ['topic', 'query'],
-  ['Example: edge AI', '"edge AI" OR "TinyML" quantization microcontroller -survey'],
-  ['Example: exact phrase', 'intitle:"retrieval-augmented generation" chatbot evaluation'],
-  ['Example: quantum computing', '"quantum computing" OR "quantum error correction" benchmark -survey']
+  ['Example: keywords', 'climate change coastal adaptation'],
+  ['Example: exact phrase', 'intitle:"sleep deprivation" adolescents "academic performance"'],
+  ['Example: either term', '"urban green space" OR "urban parks" mental health -review']
 ];
 
 $('tplXlsx').addEventListener('click', function () {
@@ -678,7 +678,7 @@ function render() {
     $('barFill').style.width = pct + '%';
     $('bar').setAttribute('aria-valuenow', String(pct));
     $('statusText').textContent = 'Step ' + done + ' of ' + total + ', ' + run.results.length + ' results' +
-      (run.ignored ? ' (' + run.ignored + ' off-topic datasets ignored)' : '');
+      (run.ignored ? ' (' + run.ignored + ' datasets from other sites ignored)' : '');
     $('statusEta').textContent = (run.status === 'running' && run.phase === 'waiting' && run.nextAt)
       ? 'Next load in ' + secondsLeft(run) + ' s' : '';
 
@@ -1060,7 +1060,7 @@ $('exportCsv').addEventListener('click', function () {
     g.rows.map(function (r) { return toRow(r, g.columns); }).forEach(function (row) {
       lines.push(g.columns.map(function (c) { return csvEscape(row[c]); }).join(','));
     });
-    // The BOM at the start tells Excel the file is UTF-8, so non-English text shows correctly.
+    // The BOM at the start tells Excel the file is UTF-8, so text in other languages shows correctly.
     const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     setTimeout(function () { download(blob, 'research-' + g.name + '-' + stamp() + '.csv'); }, i * 400);
   });

@@ -27,9 +27,9 @@ A Chrome and Edge side panel extension that runs a list of searches for you, one
 - Opens one search tab and loads each page (Scholar or Dataset Search) with a random 20 to 40 second gap, like someone searching by hand.
 - Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
 - Removes duplicates across searches and records which queries found each paper.
-- Shows what it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including non-English text) and XLSX.
+- Shows what it has collected in a reading list, and exports JSON, CSV and XLSX. CSV files open correctly in Excel, including text in other languages.
 - Lets you search inside the results with several terms (all or any), filter with multi-select dropdowns (format, license, provider, venue, query), and sort.
-- Can ignore datasets from sites that are not ML or research repositories, and can skip a failed page instead of pausing.
+- Can keep only datasets from a list of sites that you can edit, and can skip a failed page instead of pausing.
 - Keeps your results until you clear them with the Clear results button.
 
 It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
@@ -49,8 +49,8 @@ After you edit any file, press the reload arrow on the extension's card.
 
 1. Click the extension icon to open the side panel and type two searches, one per line:
    ```
-   edge AI model compression
-   quantum error correction
+   climate change coastal adaptation
+   sleep deprivation adolescents
    ```
 2. Keep results per search at 10 and published since at 2023. Set the wait to 20 and 30 seconds.
 3. Press Start collecting. A Scholar tab opens, and the second search loads about 20 to 30 seconds later. You can close the panel while it runs.
@@ -69,7 +69,7 @@ You do not need a file at all, because you can type searches straight into the t
 - TXT files take one query per line.
 - The `topic` column in the template is for your own notes and is ignored.
 
-Two ready-made files are in this repository. `queries.txt` and `queries.csv` hold 19 example searches about fine-tuning, retrieval, small-GPU training and in-browser AI. `import-template.csv` is the blank template.
+Two ready-made files are in this repository. `queries.txt` and `queries.csv` hold example searches from several subjects. `import-template.csv` is the blank template.
 
 ### Writing good Scholar queries
 
@@ -113,7 +113,7 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 `title, authors, venue, year, cited_by, link, pdf_link, snippet, matched_queries, rank, is_survey`
 
-The CSV starts with a UTF-8 byte order mark so Excel reads non-English text correctly. You can export during a run, and the file then holds what has been collected so far.
+The CSV starts with a UTF-8 byte order mark, so CSV files open correctly in Excel, including text in other languages. You can export during a run, and the file then holds what has been collected so far.
 
 The Datasets view works the same way. Here a file-format filter is on, so only the matching datasets are listed, and the export label shows what would be saved.
 

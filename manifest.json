@@ -3,7 +3,7 @@
   "name": "Research Discovery Collector",
   "version": "1.2.0",
   "homepage_url": "https://github.com/theekshana-nirmal/scholar-batch-collector",
-  "description": "Organize your own Google Scholar and Dataset Search results for study, then export them. Not affiliated with Google.",
+  "description": "Collect, filter and export your own Google Scholar and Dataset Search results. Not affiliated with Google.",
   "permissions": ["storage", "alarms", "notifications", "sidePanel"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
   "host_permissions": ["https://scholar.google.com/*", "https://datasetsearch.research.google.com/*"],

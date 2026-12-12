@@ -1,4 +1,4 @@
 topic,query
-"Example: edge AI","""edge AI"" OR ""TinyML"" quantization microcontroller -survey"
-"Example: exact phrase","intitle:""retrieval-augmented generation"" chatbot evaluation"
-"Example: quantum computing","""quantum computing"" OR ""quantum error correction"" benchmark -survey"
+"Example: keywords","climate change coastal adaptation"
+"Example: exact phrase","intitle:""sleep deprivation"" adolescents ""academic performance"""
+"Example: either term","""urban green space"" OR ""urban parks"" mental health -review"

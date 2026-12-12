@@ -11,7 +11,7 @@ This is a small personal project, so replies can take a few days.
 - It talks only to `https://scholar.google.com/*`. It makes no other network requests and has no server or account system.
 - Results, queries and settings stay in `chrome.storage.local` on your own machine until you clear them.
 - It holds no secrets or API keys, and the code loads no remote scripts.
-- Permissions: `storage`, `alarms`, `notifications`, `tabs` and `sidePanel`, plus host access to Google Scholar.
+- Permissions: `storage`, `alarms`, `notifications` and `sidePanel`, plus host access to Google Scholar and Google Dataset Search, and optional access to PDF sites that is asked for only when you press Download PDFs.
 - It never tries to solve or bypass a CAPTCHA. It pauses and waits for you.
 
 ## Safeguards in the code

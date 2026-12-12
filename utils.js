@@ -31,7 +31,7 @@ function parseMetaLine(line) {
 }
 
 // Make titles comparable: lowercase, no punctuation, single spaces.
-// \p{L} = letters, \p{M} = combining marks (needed for scripts such as Hindi or Sinhala), \p{N} = numbers.
+// \p{L} = letters, \p{M} = combining marks (needed for many non-Latin scripts), \p{N} = numbers.
 function normalizeTitle(title) {
   return cleanText(title)
     .toLowerCase()

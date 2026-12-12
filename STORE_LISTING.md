@@ -4,7 +4,7 @@
 Research Discovery Collector
 
 ## Short description (manifest, max 132 characters)
-Organize your own Google Scholar and Dataset Search results for study, then export them. Not affiliated with Google.
+Collect, filter and export your own Google Scholar and Dataset Search results. Not affiliated with Google.
 
 ## Single purpose
 Collect and organize search results for study. Users run their own list of queries on Google Scholar and Dataset Search, then filter and export the results.
