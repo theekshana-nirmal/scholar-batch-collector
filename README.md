@@ -146,10 +146,10 @@ Open `config.js`, find `SELECTORS`, and fix the CSS selector that stopped workin
 - `alarms`: wakes the background worker for the next page. Chrome shuts the worker down after about 30 seconds idle, so timers would not survive.
 - `notifications`: tells you when a check is needed or the run is done.
 - `sidePanel`: shows the interface in the browser side panel.
-- `tabs`: opens and reloads the Scholar tab and reads its address.
-- Host access to `https://scholar.google.com/*`: lets the content script read result pages.
+- Host access to `https://scholar.google.com/*` and `https://datasetsearch.research.google.com/*`: lets the content scripts read result pages.
+- Optional access to PDF sites: asked for only when you press Download PDFs, and only for the sites your PDF links point to.
 
-Nothing leaves your browser. The only site it talks to is Google Scholar.
+Nothing leaves your browser. It talks to Google Scholar and Dataset Search, and, only if you download PDFs, to the sites hosting them.
 
 ## Troubleshooting
 

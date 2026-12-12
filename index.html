@@ -3,10 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Discovery Collector: organize your Scholar and dataset searches</title>
-<meta name="description" content="A Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them.">
+<title>Research Discovery Collector: organize your Google Scholar and Dataset Search results</title>
+<meta name="description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
 <meta name="google-site-verification" content="wZ6_JVktIAltWeOh8qofSRlggpJDU5LlnjAJkRIc_JA">
 <link rel="icon" href="icons/icon48.png">
+<link rel="apple-touch-icon" href="icons/icon128.png">
+<link rel="canonical" href="https://theekshana-nirmal.github.io/scholar-batch-collector/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1a73e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Research Discovery Collector">
+<meta property="og:title" content="Research Discovery Collector: organize your Google Scholar and Dataset Search results">
+<meta property="og:description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
+<meta property="og:url" content="https://theekshana-nirmal.github.io/scholar-batch-collector/">
+<meta property="og:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Research Discovery Collector side panel showing a list of collected papers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research Discovery Collector: organize your Google Scholar and Dataset Search results">
+<meta name="twitter:description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
+<meta name="twitter:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#site",
+   "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
+   "name": "Research Discovery Collector",
+   "description": "A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app",
+   "name": "Research Discovery Collector",
+   "description": "A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.",
+   "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
+   "applicationCategory": "BrowserApplication",
+   "applicationSubCategory": "Research tool",
+   "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome and Edge)",
+   "softwareVersion": "1.2.0",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "screenshot": "https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png",
+   "codeRepository": "https://github.com/theekshana-nirmal/scholar-batch-collector",
+   "image": "https://theekshana-nirmal.github.io/scholar-batch-collector/icons/icon128.png"
+  }
+ ]
+}
+</script>
+
 <link rel="stylesheet" href="docs/site.css">
 </head>
 <body>
@@ -43,23 +97,23 @@
   <h2>Made for small, personal searches</h2>
   <p class="sub">Everything below works on your own device.</p>
   <div class="feats">
-    <div><h3>Papers, datasets or both</h3><p>Google Scholar for papers, Google Dataset Search for datasets, with duplicates merged across queries.</p></div>
-    <div><h3>Filters that match your export</h3><p>Filter by year, venue, format, license and more. Exports contain only what you are looking at.</p></div>
-    <div><h3>Pause, resume, stop</h3><p>Control the run at any time. It survives closing the panel and picks up where it left off.</p></div>
-    <div><h3>Stays on your device</h3><p>No account, no server, no analytics. Queries and results live in your browser until you clear them.</p></div>
-    <div><h3>Works in any language</h3><p>Queries and results in any script export correctly, including to Excel.</p></div>
-    <div><h3>Free PDFs in one ZIP</h3><p>Save the openly available PDFs that match your filters as a single ZIP file, with a progress bar.</p></div>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg></span><h3>Papers, datasets or both</h3><p>Google Scholar for papers, Google Dataset Search for datasets, with duplicates merged across queries.</p></article>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span><h3>Filters that match your export</h3><p>Filter by year, venue, format, license and more. Exports contain only what you are looking at.</p></article>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></span><h3>Pause, resume, stop</h3><p>Control the run at any time. It survives closing the panel and picks up where it left off.</p></article>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span><h3>Stays on your device</h3><p>No account, no server, no analytics. Queries and results live in your browser until you clear them.</p></article>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg></span><h3>Works in any language</h3><p>Queries and results in any script export correctly, including to Excel.</p></article>
+    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg></span><h3>Free PDFs in one ZIP</h3><p>Save the openly available PDFs that match your filters as a single ZIP file, with a progress bar.</p></article>
   </div>
 </div></section>
 
 <section class="tint"><div class="wrap">
   <h2>A look inside</h2>
-  <p class="sub">Sample data, from the real side panel.</p>
+  <p class="sub">Sample data, from the real side panel. Click any screen to see it larger.</p>
   <div class="gallery">
-    <figure><div class="shot"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab with a mode picker and a list of queries" loading="lazy" width="500" height="900"></div><figcaption>Searches: pick a source, add queries</figcaption></figure>
-    <figure><div class="shot"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab showing a queue of queries and a progress bar" loading="lazy" width="500" height="900"></div><figcaption>Progress: a queue you can watch</figcaption></figure>
-    <figure><div class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab with papers and filters" loading="lazy" width="500" height="900"></div><figcaption>Results: search, filter, export</figcaption></figure>
-    <figure><div class="shot"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab showing datasets with format and license tags" loading="lazy" width="500" height="900"></div><figcaption>Datasets: formats and licenses at a glance</figcaption></figure>
+    <figure><button type="button" class="shot-btn" data-i="0" aria-label="Enlarge: The Searches tab with a mode picker and a list of queries"><span class="shot"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab with a mode picker and a list of queries" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Searches</strong>Pick a source and add queries</figcaption></figure>
+    <figure><button type="button" class="shot-btn" data-i="1" aria-label="Enlarge: The Progress tab showing a queue of queries and a progress bar"><span class="shot"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab showing a queue of queries and a progress bar" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Progress</strong>A queue you can watch</figcaption></figure>
+    <figure><button type="button" class="shot-btn" data-i="2" aria-label="Enlarge: The Results tab with papers, filters and export buttons"><span class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab with papers, filters and export buttons" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Results</strong>Search, filter and export</figcaption></figure>
+    <figure><button type="button" class="shot-btn" data-i="3" aria-label="Enlarge: The Results tab showing datasets with format and license tags"><span class="shot"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab showing datasets with format and license tags" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Datasets</strong>Formats and licenses at a glance</figcaption></figure>
   </div>
 </div></section>
 
@@ -71,5 +125,33 @@
   <p>Research Discovery Collector is independent and not affiliated with, endorsed by or sponsored by Google. Google and Google Scholar are trademarks of Google LLC.</p>
   <p><a href="privacy.html">Privacy</a> &nbsp; <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Source code</a> &nbsp; <a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a></p>
 </div></footer>
+<dialog id="lb" aria-label="Screenshot viewer">
+  <button type="button" class="lb-x" id="lbClose" aria-label="Close">&times;</button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+</dialog>
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), cur = 0;
+  if (!lb || !lb.showModal) { return; }
+  function show(i) {
+    cur = (i + btns.length) % btns.length;
+    var b = btns[cur], im = b.querySelector('img');
+    img.src = im.src; img.alt = im.alt;
+    cap.textContent = b.parentNode.querySelector('figcaption').textContent.replace('Searches', 'Searches: ').replace('Progress', 'Progress: ').replace('Results', 'Results: ').replace('Datasets', 'Datasets: ') + '  (' + (cur + 1) + ' of ' + btns.length + ')';
+  }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); lb.showModal(); }); });
+  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+  document.getElementById('lbPrev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
 </body>
 </html>

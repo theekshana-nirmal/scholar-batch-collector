@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theekshana-nirmal.github.io/scholar-batch-collector/sitemap.xml
