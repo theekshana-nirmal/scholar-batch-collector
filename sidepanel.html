@@ -132,6 +132,7 @@
           </div>
         </div>
         <p id="modeNote" class="muted"></p>
+        <p class="hint">Google Scholar's terms do not allow automated access. This tool is for small personal searches. You are responsible for how you use it, and it stops at the first CAPTCHA.</p>
       </section>
     </div>
 
@@ -217,7 +218,7 @@
         </div>
 
         <div class="dl-row" id="dlRow">
-          <button id="dlPdfs">Download PDFs</button>
+          <button id="dlPdfs" title="Fetches the PDFs that match your filters and saves them as one ZIP file">Download PDFs</button>
           <button id="dlPause" hidden>Pause</button>
           <button id="dlStop" hidden>Stop</button>
           <div id="dlProgress" class="bar" role="progressbar" aria-label="PDF downloads" hidden><i id="dlFill"></i></div>
@@ -250,6 +251,7 @@
   <script src="config.js"></script>
   <script src="utils.js"></script>
   <script src="dedupe.js"></script>
+  <script src="zip.js"></script>
   <script src="lib/xlsx.full.min.js"></script>
   <script src="sidepanel.js"></script>
 </body>

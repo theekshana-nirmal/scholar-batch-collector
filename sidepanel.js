@@ -309,7 +309,10 @@ function setLocked(locked) {
 const TABS = ['search', 'progress', 'results'];
 let lastProblem = null;
 
+let currentTab = 'search';
+
 function showTab(name, focus) {
+  currentTab = name;
   TABS.forEach(function (t) {
     const on = t === name;
     $('tab-' + t).setAttribute('aria-selected', String(on));
@@ -317,6 +320,7 @@ function showTab(name, focus) {
     $('panel-' + t).hidden = !on;
   });
   if (focus) $('tab-' + name).focus();
+  if (typeof updateControls === 'function') updateControls();
 }
 
 TABS.forEach(function (t, i) {
@@ -336,7 +340,10 @@ $('primary').addEventListener('click', function () {
   const s = currentRun ? currentRun.status : 'idle';
   if (s === 'running') send('PAUSE');
   else if (s === 'paused') send('RESUME');
-  else startRun();
+  else if (finishedWithResults()) {
+    // After a run: Progress tab -> Results; Results tab -> back to Searches for a new run.
+    if (currentTab === 'progress') showTab('results'); else showTab('search');
+  } else startRun();
 });
 $('skip').addEventListener('click', function () { send('SKIP'); });
 $('stop').addEventListener('click', function () { send('STOP'); });
@@ -733,12 +740,20 @@ function render() {
   updateControls();
 }
 
+// A finished (or stopped) run that has results: the main button leads to them instead of restarting.
+function finishedWithResults() {
+  return !!currentRun && (currentRun.status === 'done' || currentRun.status === 'stopped') &&
+    getExportRows().length > 0 && currentTab !== 'search';
+}
+
 function updateControls() {
   const s = currentRun ? currentRun.status : 'idle';
   const active = isActive();
 
-  $('primary').textContent = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' : 'Start collecting');
-  $('primary').disabled = !active && getQueries().length === 0;
+  const fin = finishedWithResults();
+  $('primary').textContent = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' :
+    fin ? (currentTab === 'results' ? 'New collection' : 'Go to Results') : 'Start collecting');
+  $('primary').disabled = !active && !fin && getQueries().length === 0;
   $('skip').hidden = !(s === 'paused' && currentRun.problem);
   $('stop').hidden = !active;
 
@@ -813,94 +828,154 @@ chrome.tabs.getCurrent(function (tab) {
 $('openTab').addEventListener('click', function () { chrome.tabs.create({ url: chrome.runtime.getURL('sidepanel.html') }); });
 $('goSearch').addEventListener('click', function () { showTab('search', true); });
 
-// ---------- PDF download ----------
-// Chrome saves into the Downloads folder (a subfolder is created there).
-// A web extension cannot pick any other folder by itself.
-// Files are fetched one at a time, and you can pause or stop at any point.
-const DOWNLOAD_DIR = 'Research Discovery Collector';
-const FILE_TIMEOUT_MS = 180000;    // give up on one file after 3 minutes
-const dl = { active: false, paused: false, stopped: false, total: 0, done: 0, saved: 0, failed: 0, currentId: null, wake: null };
+// ---------- PDF download (as ZIP files) ----------
+// PDFs are fetched in parallel, packed into a ZIP and saved as one file through the normal
+// browser download. Works on Windows, macOS, Linux and ChromeOS. Chrome saves into the
+// Downloads folder; a web extension cannot pick another folder by itself.
+// Fetching from publisher sites needs permission, which is asked for when you press the button.
+const ZIP_PREFIX = 'research-pdfs';
+const FILE_TIMEOUT_MS = 90000;       // give up on one file after 90 seconds
+const PARALLEL = 4;                  // files fetched at the same time
+const PART_LIMIT = 800 * 1024 * 1024; // start a new ZIP after about 800 MB (keeps memory use sane, avoids the 4 GB ZIP limit)
+const MAX_PER_ZIP = 2000;
+const MAX_PDFS_PER_RUN = 200;        // a deliberate limit: this is a study helper, not a mass downloader
+// Only the sites that the PDF links point to are requested, never "all sites".
+function originsFor(papers) {
+  const set = new Set();
+  papers.forEach(function (p) { try { set.add(new URL(p.pdf_link).origin + '/*'); } catch (e) { /* ignore bad link */ } });
+  return Array.from(set);
+}
+const dl = { active: false, paused: false, stopped: false, total: 0, done: 0, saved: 0, failed: 0, bytes: 0, stage: '', controllers: new Set() };
 
+// A file name that is valid on Windows, macOS and Linux.
 function pdfFileName(p, index) {
-  const base = [p.year, p.title].filter(Boolean).join(' - ')
-    .replace(/[\\/:*?"<>|\x00-\x1F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110) || 'paper';
-  return DOWNLOAD_DIR + '/' + String(index + 1).padStart(3, '0') + ' ' + base + '.pdf';
+  const base = [p.year, p.title].filter(Boolean).join(' - ').normalize('NFC')
+    .replace(/[\\/:*?"<>|\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim()
+    .slice(0, 100).replace(/[. ]+$/, '') || 'paper';
+  return String(index + 1).padStart(3, '0') + ' ' + base + '.pdf';
 }
 
-// Starts one download and resolves 'saved', 'failed' or 'stopped' when it ends.
-function downloadOne(url, filename) {
-  return new Promise(function (resolve) {
-    chrome.downloads.download({ url: url, filename: filename, conflictAction: 'uniquify' }, function (id) {
-      if (chrome.runtime.lastError || id === undefined) { resolve('failed'); return; }
-      dl.currentId = id;
-      let timer = null;
-      function finish(result) {
-        clearTimeout(timer);
-        chrome.downloads.onChanged.removeListener(onChange);
-        dl.currentId = null;
-        dl.wake = null;
-        resolve(result);
-      }
-      function onChange(delta) {
-        if (delta.id !== id || !delta.state) return;
-        if (delta.state.current === 'complete') finish('saved');
-        else if (delta.state.current === 'interrupted') finish(dl.stopped ? 'stopped' : 'failed');
-      }
-      chrome.downloads.onChanged.addListener(onChange);
-      dl.wake = function () { chrome.downloads.cancel(id); };     // Stop cancels the file in progress
-      timer = setTimeout(function () { chrome.downloads.cancel(id); }, FILE_TIMEOUT_MS);
-    });
-  });
+function mb(bytes) { return (bytes / 1048576).toFixed(bytes >= 10485760 ? 0 : 1) + ' MB'; }
+
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// Fetches one PDF. Returns { ok: true, data } or { ok: false, reason }.
+async function fetchPdf(url) {
+  const ctrl = new AbortController();
+  dl.controllers.add(ctrl);
+  const timer = setTimeout(function () { ctrl.abort('timeout'); }, FILE_TIMEOUT_MS);
+  try {
+    // No cookies are sent: only files that anyone can open without logging in are saved.
+    const res = await fetch(url, { signal: ctrl.signal, redirect: 'follow', credentials: 'omit' });
+    if (!res.ok) return { ok: false, reason: 'HTTP ' + res.status };
+    const data = new Uint8Array(await res.arrayBuffer());
+    // Paywalls and login pages come back as HTML. A real PDF has %PDF near the start.
+    const head = new TextDecoder('latin1').decode(data.subarray(0, 1024));
+    if (head.indexOf('%PDF-') === -1) return { ok: false, reason: 'not a PDF (login or paywall page)' };
+    return { ok: true, data: data };
+  } catch (e) {
+    return { ok: false, reason: dl.stopped ? 'stopped' : (ctrl.signal.reason === 'timeout' ? 'timed out' : 'blocked or unreachable') };
+  } finally {
+    clearTimeout(timer);
+    dl.controllers.delete(ctrl);
+  }
 }
 
 function showDownloadUi() {
   const running = dl.active;
   $('dlPdfs').hidden = running;
-  $('dlPause').hidden = !running;
-  $('dlStop').hidden = !running;
+  $('dlPause').hidden = !running || dl.stage !== 'fetch';
+  $('dlStop').hidden = !running || dl.stage !== 'fetch';
   $('dlPause').textContent = dl.paused ? 'Resume' : 'Pause';
   $('dlProgress').hidden = !running;
-  $('dlFill').style.width = (dl.total ? Math.round(dl.done / dl.total * 100) : 0) + '%';
+  const pct = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
+  $('dlFill').style.width = pct + '%';
+  $('dlProgress').setAttribute('aria-valuenow', String(pct));
   if (running) {
-    $('dlStatus').textContent = (dl.paused ? 'Paused after ' : 'Downloaded ') + dl.done + ' of ' + dl.total +
-      (dl.failed ? ' (' + dl.failed + ' failed)' : '');
+    $('dlStatus').textContent = dl.stage === 'zip' ? 'Packing the ZIP file...' :
+      (dl.paused ? 'Paused. ' : '') + dl.done + ' of ' + dl.total + ' (' + pct + '%), ' + mb(dl.bytes) +
+      (dl.failed ? ', ' + dl.failed + ' failed' : '');
   }
+}
+
+function saveZip(zip, part, last) {
+  const name = ZIP_PREFIX + '-' + stamp() + ((part > 1 || !last) ? '-part' + part : '') + '.zip';
+  download(zip.finish(), name);
+  return name;
 }
 
 async function runDownloads(papers) {
-  Object.assign(dl, { active: true, paused: false, stopped: false, total: papers.length, done: 0, saved: 0, failed: 0 });
+  Object.assign(dl, { active: true, paused: false, stopped: false, stage: 'fetch', total: papers.length, done: 0, saved: 0, failed: 0, bytes: 0 });
   showDownloadUi();
-  for (let i = 0; i < papers.length; i++) {
-    while (dl.paused && !dl.stopped) await new Promise(function (r) { setTimeout(r, 250); });
-    if (dl.stopped) break;
-    const result = await downloadOne(papers[i].pdf_link, pdfFileName(papers[i], i));
-    if (result === 'stopped') break;
-    dl.done++;
-    if (result === 'saved') dl.saved++; else dl.failed++;
-    showDownloadUi();
-    await new Promise(function (r) { setTimeout(r, 400); });   // short gap between files
+  let zip = ZipWriter.create();
+  let part = 1, filesSaved = 0, next = 0;
+  const failures = [];
+
+  async function worker() {
+    while (!dl.stopped) {
+      while (dl.paused && !dl.stopped) await sleep(250);
+      if (dl.stopped || next >= papers.length) return;
+      const i = next++;
+      const p = papers[i];
+      const r = await fetchPdf(p.pdf_link);
+      if (r.ok) {
+        zip.add(pdfFileName(p, i), r.data);
+        dl.saved++; dl.bytes += r.data.length;
+        // A very long list goes into several ZIP files so memory use stays low.
+        if (zip.size >= PART_LIMIT || zip.count >= MAX_PER_ZIP) {
+          saveZip(zip, part++, false); zip = ZipWriter.create(); await sleep(500);
+        }
+      } else if (r.reason !== 'stopped') {
+        dl.failed++;
+        failures.push(String(i + 1).padStart(3, '0') + ' ' + (p.title || '(no title)') + '\r\n    ' + p.pdf_link + '\r\n    ' + r.reason);
+      }
+      if (r.reason !== 'stopped') dl.done++;
+      showDownloadUi();
+    }
   }
-  const left = dl.total - dl.done;
-  dl.active = false;
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, papers.length) }, worker));
+
+  dl.stage = 'zip';
   showDownloadUi();
-  $('dlStatus').textContent = (dl.stopped ? 'Stopped. ' : 'Finished. ') + dl.saved + ' saved' +
-    (dl.failed ? ', ' + dl.failed + ' failed' : '') + (dl.stopped && left ? ', ' + left + ' not downloaded' : '') + '.';
+  if (failures.length) {
+    zip.add('_failed-downloads.txt', new TextEncoder().encode(
+      'These PDFs could not be downloaded automatically (often a login or paywall). Open the links in your browser.\r\n\r\n' + failures.join('\r\n\r\n') + '\r\n'));
+  }
+  let savedName = '';
+  if (dl.saved > 0 || failures.length) savedName = saveZip(zip, part, true);
+  const notDone = dl.total - dl.done;
+  dl.active = false;
+  dl.stage = '';
+  showDownloadUi();
+  $('dlStatus').textContent = (dl.stopped ? 'Stopped. ' : 'Finished. ') + dl.saved + ' PDF' + (dl.saved === 1 ? '' : 's') + ' zipped (' + mb(dl.bytes) + ')' +
+    (dl.failed ? ', ' + dl.failed + ' failed (listed in _failed-downloads.txt)' : '') +
+    (dl.stopped && notDone ? ', ' + notDone + ' not fetched' : '') +
+    (savedName ? '. Saved to your Downloads folder.' : '.');
   render();
 }
 
-$('dlPdfs').addEventListener('click', function () {
+$('dlPdfs').addEventListener('click', async function () {
   if (dl.active) return;
-  const papers = getFilteredRows().filter(function (p) { return isPaper(p) && safeUrl(p.pdf_link); });
+  let papers = getFilteredRows().filter(function (p) { return isPaper(p) && safeUrl(p.pdf_link); });
   if (!papers.length) return;
-  if (!confirm('Download ' + papers.length + ' PDF' + (papers.length === 1 ? '' : 's') +
-      ' into your Downloads folder, in a "' + DOWNLOAD_DIR + '" subfolder? You can pause or stop at any time.')) return;
+  const capped = papers.length > MAX_PDFS_PER_RUN;
+  if (capped) papers = papers.slice(0, MAX_PDFS_PER_RUN);
+  if (!confirm('Save ' + papers.length + ' PDF' + (papers.length === 1 ? '' : 's') + (capped ? ' (the limit per download; narrow your filters or run again for the rest)' : '') +
+      ' as one ZIP file?\n\nOnly freely available files are saved (no login, no paywall bypass). Copyright stays with the authors and publishers, so use the files for your own study and follow their terms.')) return;
+  // Must be asked straight from the click. Chrome shows its own permission prompt the first time.
+  let granted = false;
+  try { granted = await chrome.permissions.request({ origins: originsFor(papers) }); } catch (e) { granted = false; }
+  if (!granted) {
+    $('dlStatus').textContent = 'Permission is needed to fetch PDFs from publisher sites. Nothing was downloaded.';
+    return;
+  }
   runDownloads(papers);
 });
 $('dlPause').addEventListener('click', function () { dl.paused = !dl.paused; showDownloadUi(); });
 $('dlStop').addEventListener('click', function () {
   dl.stopped = true;
   dl.paused = false;
-  if (dl.wake) dl.wake();
+  dl.controllers.forEach(function (c) { c.abort('stopped'); });   // the PDFs already fetched are still zipped
 });
 
 // ---------- export ----------

@@ -177,7 +177,9 @@ This project exists to show how a Manifest V3 extension, a side panel, alarms an
 
 ## Privacy
 
-Everything stays in your browser. The extension talks only to Google Scholar, has no server and no analytics, and stores queries and results in the browser's local storage until you clear them. It asks for no account and no API key.
+See [PRIVACY.md](PRIVACY.md) for the full policy.
+
+Everything stays in your browser. The extension talks only to Google Scholar and Google Dataset Search (plus, if you press Download PDFs, the sites hosting those PDFs, after Chrome asks your permission), has no server and no analytics, and stores queries and results in the browser's local storage until you clear them. It asks for no account and no API key.
 
 ## Security
 

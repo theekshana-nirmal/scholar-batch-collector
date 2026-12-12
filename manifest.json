@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Research Discovery Collector",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "homepage_url": "https://github.com/theekshana-nirmal/scholar-batch-collector",
-  "description": "Personal study helper: slowly collects the first results of your searches on Google Scholar and Google Dataset Search, and exports them.",
-  "permissions": ["storage", "alarms", "notifications", "tabs", "sidePanel", "downloads"],
+  "description": "Personal study helper: slowly collects top results of your Google Scholar and Dataset Search queries and exports them.",
+  "permissions": ["storage", "alarms", "notifications", "tabs", "sidePanel"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "host_permissions": ["https://scholar.google.com/*", "https://datasetsearch.research.google.com/*"],
   "background": {
     "service_worker": "background.js"
