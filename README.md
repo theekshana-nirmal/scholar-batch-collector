@@ -15,7 +15,7 @@
 
 A Chrome and Edge side panel extension that runs a list of searches for you, one at a time, on Google Scholar (papers), Google Dataset Search (datasets) or both, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-![The Searches tab: choose papers, datasets or both, then type or import queries](docs/screenshots/panel-searches.png)
+![Research Discovery Collector](docs/branding/social-preview.png)
 
 ## What it does
 
@@ -27,13 +27,12 @@ A Chrome and Edge side panel extension that runs a list of searches for you, one
 - Opens one search tab and loads each page (Scholar or Dataset Search) with a random 20 to 40 second gap, like someone searching by hand.
 - Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
 - Removes duplicates across searches and records which queries found each paper.
-- Shows what it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including Sinhala) and XLSX.
+- Shows what it has collected in a reading list, and exports JSON, CSV (opens correctly in Excel, including non-English text) and XLSX.
 - Lets you search inside the results with several terms (all or any), filter with multi-select dropdowns (format, license, provider, venue, query), and sort.
 - Can ignore datasets from sites that are not ML or research repositories, and can skip a failed page instead of pausing.
 - Keeps your results until you clear them with the Clear results button.
 
-It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room. The screenshots show the real panel with sample data, not a live run.
-
+It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
 ## Install
 
 You need Chrome or Microsoft Edge. Nothing is published to a store, so you load the folder yourself.
@@ -50,13 +49,13 @@ After you edit any file, press the reload arrow on the extension's card.
 
 1. Click the extension icon to open the side panel and type two searches, one per line:
    ```
-   sinhala sentiment analysis
-   low resource language machine translation
+   edge AI model compression
+   quantum error correction
    ```
 2. Keep results per search at 10 and published since at 2023. Set the wait to 20 and 30 seconds.
 3. Press Start collecting. A Scholar tab opens, and the second search loads about 20 to 30 seconds later. You can close the panel while it runs.
 4. When the badge says OK and the status shows Finished, export JSON, CSV and XLSX.
-5. Check that you have about 20 rows and that any Sinhala text looks right.
+5. Check that you have about 20 rows and that any non-English text looks right.
 6. On a second test run, try Pause, Resume and Stop.
 
 Only try a longer list or 20 results per search once this works.
@@ -87,8 +86,6 @@ The "published since" year is added to every search for you, so you do not need 
 
 The panel switches to the Progress tab when you start, and again if Scholar asks for a check.
 
-![The Progress tab during a run](docs/screenshots/panel-progress.png)
-
 The queue shows each search with its state: grey text is waiting, a blue highlight is the one in progress, green is finished with its paper and dataset counts, and red needs you. Pages that were skipped after a problem are listed under the queue. The status bar at the top stays visible on every tab, and the Progress tab shows a red dot if the run needs you.
 
 Progress is saved to the browser's local storage after every page. Closing the panel, a sleeping background worker or a crash does not lose results. The text you typed and your settings are saved too.
@@ -107,7 +104,7 @@ Closing the Scholar tab pauses the run, and so does restarting the browser.
 
 ## Duplicates and flags
 
-When the run finishes, or when you press Stop, papers are de-duplicated by normalised title: lowercase, punctuation removed. Sinhala letters are kept. The first copy stays, and `matched_queries` lists every query that found it.
+When the run finishes, or when you press Stop, papers are de-duplicated by normalised title: lowercase, punctuation removed. Letters from any script are kept. The first copy stays, and `matched_queries` lists every query that found it.
 
 - `is_survey` is true when the title contains survey, review or systematic.
 - `has_pdf` is true when a PDF link exists. This flag appears in the JSON file only.
@@ -116,13 +113,9 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 `title, authors, venue, year, cited_by, link, pdf_link, snippet, matched_queries, rank, is_survey`
 
-The CSV starts with a UTF-8 byte order mark so Excel reads Sinhala correctly. You can export during a run, and the file then holds what has been collected so far.
-
-![The Results tab, papers: search, filters, sort and export](docs/screenshots/panel-results.png)
+The CSV starts with a UTF-8 byte order mark so Excel reads non-English text correctly. You can export during a run, and the file then holds what has been collected so far.
 
 The Datasets view works the same way. Here a file-format filter is on, so only the matching datasets are listed, and the export label shows what would be saved.
-
-![The Results tab, datasets, with a format filter on](docs/screenshots/panel-datasets.png)
 
 ## Project layout
 
@@ -138,7 +131,7 @@ lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
 icons/                  Toolbar icons (16, 48 and 128 px)
 queries.txt / .csv      Example query lists
 import-template.csv     Blank import sheet
-docs/screenshots/       Images used in this README
+docs/screenshots/       Panel screenshots (sample data), kept for the store listing
 docs/branding/          Logo files (icon, banner, social preview)
 LICENSE, SECURITY.md, CONTRIBUTING.md, THIRD_PARTY_NOTICES.md
 ~~~

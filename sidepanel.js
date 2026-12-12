@@ -209,9 +209,9 @@ $('drop').addEventListener('drop', function (e) {
 // The template people fill in. The "query" column is the one that matters.
 const TEMPLATE_ROWS = [
   ['topic', 'query'],
-  ['Example: small GPU', '"LoRA" OR "QLoRA" "single GPU" fine-tuning -survey'],
+  ['Example: edge AI', '"edge AI" OR "TinyML" quantization microcontroller -survey'],
   ['Example: exact phrase', 'intitle:"retrieval-augmented generation" chatbot evaluation'],
-  ['Example: Sinhala', '"Sinhala" OR "Sri Lanka" "fine-tuned" dataset -survey']
+  ['Example: quantum computing', '"quantum computing" OR "quantum error correction" benchmark -survey']
 ];
 
 $('tplXlsx').addEventListener('click', function () {
@@ -1060,7 +1060,7 @@ $('exportCsv').addEventListener('click', function () {
     g.rows.map(function (r) { return toRow(r, g.columns); }).forEach(function (row) {
       lines.push(g.columns.map(function (c) { return csvEscape(row[c]); }).join(','));
     });
-    // The BOM at the start tells Excel the file is UTF-8, so Sinhala shows correctly.
+    // The BOM at the start tells Excel the file is UTF-8, so non-English text shows correctly.
     const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     setTimeout(function () { download(blob, 'research-' + g.name + '-' + stamp() + '.csv'); }, i * 400);
   });

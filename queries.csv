@@ -8,7 +8,7 @@ Model type,"""LoRA"" OR ""QLoRA"" ""fine-tuned"" ""LLaMA"" OR ""Mistral"" ""appl
 Model type,"""retrieval-augmented generation"" ""chatbot"" ""evaluation"" ""github"" -survey -review"
 Field,"""machine learning"" ""agriculture"" OR ""healthcare"" OR ""education"" ""mobile app"" ""dataset"" ""github"" -review"
 Field,"""time series"" ""forecasting"" ""LSTM"" OR ""Transformer"" ""dashboard"" ""dataset"" -survey"
-Field,"""Sinhala"" OR ""Singlish"" OR ""Sri Lanka"" ""fine-tuned"" OR ""trained"" ""dataset"" -survey"
+Field,"""quantum computing"" OR ""quantum machine learning"" ""benchmark"" OR ""dataset"" -survey"
 PEFT small GPU,"""LoRA"" OR ""QLoRA"" ""consumer GPU"" OR ""single GPU"" OR ""Colab"" fine-tuning -survey"
 PEFT small GPU,"""parameter-efficient fine-tuning"" ""low-resource"" ""limited compute"" ""github"" -survey"
 Fine-tuning + RAG,"""fine-tuning"" ""retrieval-augmented generation"" ""compared"" OR ""hybrid"" ""domain-specific"" -survey"

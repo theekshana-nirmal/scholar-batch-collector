@@ -330,3 +330,14 @@ button { border-radius: var(--r-pill); padding: 6px 14px; display: inline-flex; 
 .export { padding: 0 2px; }
 .export-btns button, .dl-row button { padding: 5px 12px; }
 .dl-row { margin-top: -2px; }
+
+/* mode picker: icon over label, one neutral look (no colour coding) */
+.modes label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 14px 8px 12px; text-align: center; color: var(--ink-2); font-weight: 500;
+}
+.modes label::before { display: none; }
+.modes label .ic { width: 26px; height: 26px; margin: 0; color: var(--muted); }
+.modes label span { font-size: 13px; color: inherit; }
+.modes input:checked + label { color: var(--paper-ink); }
+.modes input:checked + label .ic { color: var(--paper); }

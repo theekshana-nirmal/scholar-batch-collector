@@ -7,7 +7,7 @@ intitle:"deep learning" "prototype" "github" "real-world" -survey -review
 "retrieval-augmented generation" "chatbot" "evaluation" "github" -survey -review
 "machine learning" "agriculture" OR "healthcare" OR "education" "mobile app" "dataset" "github" -review
 "time series" "forecasting" "LSTM" OR "Transformer" "dashboard" "dataset" -survey
-"Sinhala" OR "Singlish" OR "Sri Lanka" "fine-tuned" OR "trained" "dataset" -survey
+"quantum computing" OR "quantum machine learning" "benchmark" OR "dataset" -survey
 "LoRA" OR "QLoRA" "consumer GPU" OR "single GPU" OR "Colab" fine-tuning -survey
 "parameter-efficient fine-tuning" "low-resource" "limited compute" "github" -survey
 "fine-tuning" "retrieval-augmented generation" "compared" OR "hybrid" "domain-specific" -survey
