@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Discovery Collector: organize your Scholar and dataset searches</title>
+<meta name="description" content="A Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them.">
+<meta name="google-site-verification" content="wZ6_JVktIAltWeOh8qofSRlggpJDU5LlnjAJkRIc_JA">
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="docs/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><img src="icons/icon48.png" alt="" width="28" height="28">Research Discovery Collector</a>
+  <nav aria-label="Site"><a href="./#how">How it works</a><a href="privacy.html">Privacy</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <h1>Run your research searches in one calm pass.</h1>
+    <p class="lead">A Chrome side panel that works through your list of queries one page at a time, gathers the top results from Google Scholar and Dataset Search into a single list, and exports it to Excel, CSV or JSON.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/theekshana-nirmal/scholar-batch-collector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View on GitHub</a>
+      <a class="btn" href="privacy.html">Read the privacy policy</a>
+    </div>
+    <p class="fine">Free and open source (MIT). Chrome Web Store listing coming soon.</p>
+  </div>
+  <figure class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab showing papers on edge AI and quantization, with a Filters button and export buttons" width="500" height="900"></figure>
+</div>
+
+<section class="tint" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Three steps, and you can close the panel while it runs.</p>
+  <ol class="steps">
+    <li><h3>Add your searches</h3><p>Type one query per line, or drop in a CSV, Excel or text file. Choose papers, datasets, or both.</p></li>
+    <li><h3>Let it run</h3><p>It loads one page at a time with a pause in between, and stops and asks you if Google shows a check.</p></li>
+    <li><h3>Review and export</h3><p>Search, filter and sort the combined list, then save what you see as XLSX, CSV or JSON.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Made for small, personal searches</h2>
+  <p class="sub">Everything below works on your own device.</p>
+  <div class="feats">
+    <div><h3>Papers, datasets or both</h3><p>Google Scholar for papers, Google Dataset Search for datasets, with duplicates merged across queries.</p></div>
+    <div><h3>Filters that match your export</h3><p>Filter by year, venue, format, license and more. Exports contain only what you are looking at.</p></div>
+    <div><h3>Pause, resume, stop</h3><p>Control the run at any time. It survives closing the panel and picks up where it left off.</p></div>
+    <div><h3>Stays on your device</h3><p>No account, no server, no analytics. Queries and results live in your browser until you clear them.</p></div>
+    <div><h3>Works in any language</h3><p>Queries and results in any script export correctly, including to Excel.</p></div>
+    <div><h3>Free PDFs in one ZIP</h3><p>Save the openly available PDFs that match your filters as a single ZIP file, with a progress bar.</p></div>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>A look inside</h2>
+  <p class="sub">Sample data, from the real side panel.</p>
+  <div class="gallery">
+    <figure><div class="shot"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab with a mode picker and a list of queries" loading="lazy" width="500" height="900"></div><figcaption>Searches: pick a source, add queries</figcaption></figure>
+    <figure><div class="shot"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab showing a queue of queries and a progress bar" loading="lazy" width="500" height="900"></div><figcaption>Progress: a queue you can watch</figcaption></figure>
+    <figure><div class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab with papers and filters" loading="lazy" width="500" height="900"></div><figcaption>Results: search, filter, export</figcaption></figure>
+    <figure><div class="shot"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab showing datasets with format and license tags" loading="lazy" width="500" height="900"></div><figcaption>Datasets: formats and licenses at a glance</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="note"><strong>Please use it responsibly.</strong> Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and responsibility.</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Research Discovery Collector is independent and not affiliated with, endorsed by or sponsored by Google. Google and Google Scholar are trademarks of Google LLC.</p>
+  <p><a href="privacy.html">Privacy</a> &nbsp; <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Source code</a> &nbsp; <a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a></p>
+</div></footer>
+</body>
+</html>

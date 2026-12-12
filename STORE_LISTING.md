@@ -28,7 +28,7 @@ Not affiliated with Google. Google and Google Scholar are trademarks of Google L
 ## Privacy tab
 - Data handled: website content (the search results the user collects). It stays on the device and is never transmitted.
 - Certify: not sold, not used for unrelated purposes, not used for creditworthiness.
-- Privacy policy URL: host PRIVACY.md publicly, e.g. https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/PRIVACY.md (or GitHub Pages).
+- Privacy policy URL: https://theekshana-nirmal.github.io/scholar-batch-collector/privacy.html
 
 ## Wording to avoid in the listing
 "scrape", "bypass", "bulk download", "unlimited". Use "organize", "collect your own results", "export".
