@@ -40,7 +40,7 @@ The easiest way is the [Chrome Web Store listing](https://chromewebstore.google.
 1. Download or clone this repository.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
 3. Turn on Developer mode.
-4. Click Load unpacked and choose the folder that contains `manifest.json`.
+4. Click Load unpacked and choose the `extension` folder (it contains `manifest.json`).
 5. Pin the extension from the puzzle-piece menu, then click its icon. The panel opens on the right side of the window and stays open as you change tabs.
 
 After you edit any file, press the reload arrow on the extension's card.
@@ -69,7 +69,7 @@ You do not need a file at all, because you can type searches straight into the t
 - TXT files take one query per line.
 - The `topic` column in the template is for your own notes and is ignored.
 
-Two ready-made files are in this repository. `queries.txt` and `queries.csv` hold example searches from several subjects. `import-template.csv` is the blank template.
+Two ready-made files are in this repository. `samples/queries.txt` and `samples/queries.csv` hold example searches from several subjects. `samples/import-template.csv` is the blank template.
 
 ### Writing good Scholar queries
 
@@ -120,20 +120,24 @@ The Datasets view works the same way. Here a file-format filter is on, so only t
 ## Project layout
 
 ~~~
-manifest.json           Extension settings and permissions
-config.js               Every selector and default (edit this when Scholar changes)
-utils.js                Text cleaning, year splitting, CSV parsing
-dedupe.js               Duplicate removal and the survey / PDF flags
-background.js           Service worker: queue, alarms, pause and resume, notifications
-content.js              Runs on Scholar pages and reads the results
-sidepanel.html/.css/.js The side panel UI
-lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
-icons/                  Toolbar icons (16, 48 and 128 px)
-queries.txt / .csv      Example query lists
-import-template.csv     Blank import sheet
-docs/screenshots/       Panel screenshots (sample data), kept for the store listing
-docs/branding/          Logo files (icon, banner, social preview)
-LICENSE, SECURITY.md, CONTRIBUTING.md, THIRD_PARTY_NOTICES.md
+extension/              The Chrome extension (load this folder unpacked)
+  manifest.json           Extension settings and permissions
+  config.js               Every selector and default (edit this when Scholar changes)
+  utils.js                Text cleaning, year splitting, CSV parsing
+  dedupe.js               Duplicate removal and the survey / PDF flags
+  background.js           Service worker: queue, alarms, pause and resume, notifications
+  content.js              Runs on Scholar pages and reads the results
+  content-dataset.js      Runs on Dataset Search pages
+  dataset-parse.js        Reads dataset entries
+  zip.js                  Builds the PDF ZIP
+  sidepanel.html/.css/.js The side panel UI
+  lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
+  icons/                  Toolbar icons (16, 48 and 128 px)
+  THIRD_PARTY_NOTICES.md  Licence notice for the bundled library
+samples/                Example query lists and the blank import template
+docs/                   Screenshots, logos, site stylesheet, store listing text
+index.html, privacy.html, 404.html   The project page (GitHub Pages)
+LICENSE, SECURITY.md, CONTRIBUTING.md, PRIVACY.md
 ~~~
 
 ## If Scholar changes its HTML
@@ -184,8 +188,8 @@ Issues and pull requests are welcome if they fit the educational goal. Read [CON
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The logo files in `docs/branding/` and `icons/` belong to the author and are not covered by that license, so please replace them if you publish your own fork.
+The code is released under the [MIT License](LICENSE). The logo files in `docs/branding/` and `extension/icons/` belong to the author and are not covered by that license, so please replace them if you publish your own fork.
 
 ## Credits
 
-Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0. See [THIRD_PARTY_NOTICES.md](extension/THIRD_PARTY_NOTICES.md).
