@@ -35,7 +35,7 @@ A Chrome and Edge side panel extension that runs a list of searches for you, one
 It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
 ## Install
 
-You need Chrome or Microsoft Edge. Nothing is published to a store, so you load the folder yourself.
+The easiest way is the [Chrome Web Store listing](https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg). It works in Chrome and Microsoft Edge. To run the source instead, load the folder yourself:
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).

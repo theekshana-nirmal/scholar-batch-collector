@@ -113,3 +113,32 @@ footer p { margin: 0; max-width: 40em; }
 .lb-nav { top: 50%; margin-top: -20px; }
 .lb-nav.prev { left: 6px; } .lb-nav.next { right: 6px; }
 @media (max-width: 600px) { #lb { padding: 12px 12px 12px; } .lb-nav { top: auto; bottom: 8px; margin: 0; } .lb-nav.prev { left: 12px; } .lb-nav.next { right: 12px; } #lb figcaption { padding: 0 48px; min-height: 40px; } }
+
+/* v1.3: store launch */
+.btn.sm { padding: 8px 18px; font-size: 14px; }
+.bar { gap: 20px; }
+.trust { border-block: 1px solid var(--line); background: var(--tint); }
+.trust ul { list-style: none; margin: 0 auto; padding: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.trust li { font-size: 15px; color: var(--muted); line-height: 1.5; padding-left: 14px; border-left: 3px solid var(--blue-soft); }
+.trust strong { display: block; color: var(--ink); font-weight: 500; font-size: 16px; }
+.perms { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.perms div { padding: 18px 0; border-top: 1px solid var(--line); }
+.perms dt { font-weight: 500; }
+.perms dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.install .sub { margin: 0; }
+.badge { display: inline-block; border-radius: 6px; }
+.badge img { display: block; height: auto; }
+.badge:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.faq { max-width: 780px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; font-weight: 500; font-size: 18px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font-size: 26px; font-weight: 400; color: var(--blue); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+.faq details p { margin: 0 0 20px; color: #3c4043; max-width: 40em; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+@media (max-width: 880px) { .trust ul { grid-template-columns: repeat(2, 1fr); } .perms { grid-template-columns: 1fr; } .bar nav a:nth-child(-n+3) { display: none; } }
+@media (max-width: 480px) { .trust ul { grid-template-columns: 1fr; } .bar nav { display: none; } }
