@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Discovery Collector: organize your Google Scholar and Dataset Search results</title>
-<meta name="description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
+<title>Research Discovery Collector: Chrome extension for Google Scholar</title>
+<meta name="description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
 <meta name="google-site-verification" content="wZ6_JVktIAltWeOh8qofSRlggpJDU5LlnjAJkRIc_JA">
-<link rel="icon" href="extension/icons/icon48.png">
-<link rel="apple-touch-icon" href="extension/icons/icon128.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="docs/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="docs/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="docs/icons/favicon-192.png">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI assistants">
 <link rel="canonical" href="https://theekshana-nirmal.github.io/scholar-batch-collector/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1a73e8">
+<meta name="author" content="theekshana-nirmal">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Research Discovery Collector">
-<meta property="og:title" content="Research Discovery Collector: organize your Google Scholar and Dataset Search results">
-<meta property="og:description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
+<meta property="og:title" content="Research Discovery Collector: Chrome extension for Google Scholar">
+<meta property="og:description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
 <meta property="og:url" content="https://theekshana-nirmal.github.io/scholar-batch-collector/">
 <meta property="og:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Research Discovery Collector side panel showing a list of collected papers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Research Discovery Collector: organize your Google Scholar and Dataset Search results">
-<meta name="twitter:description" content="A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.">
+<meta name="twitter:title" content="Research Discovery Collector: Chrome extension for Google Scholar">
+<meta name="twitter:description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
 <meta name="twitter:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
 <script type="application/ld+json">
 {
@@ -30,20 +34,25 @@
  "@graph": [
   {
    "@type": "WebSite",
+   "publisher": { "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app" },
    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#site",
    "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
    "name": "Research Discovery Collector",
-   "description": "A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.",
+   "description": "Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.",
    "inLanguage": "en"
   },
   {
    "@type": "SoftwareApplication",
    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app",
    "name": "Research Discovery Collector",
-   "description": "A free Chrome side panel that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports them to Excel, CSV or JSON.",
+   "description": "Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.",
    "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Research tool",
+   "alternateName": ["Scholar Batch Collector", "Research Discovery Collector for Chrome"],
+   "author": { "@type": "Person", "name": "theekshana-nirmal", "url": "https://github.com/theekshana-nirmal" },
+   "browserRequirements": "Requires Google Chrome or Microsoft Edge with side panel support",
+   "featureList": ["Batch Google Scholar queries", "Batch Google Dataset Search queries", "Duplicate removal across queries", "Filter by year, venue, format and license", "Export to XLSX, CSV and JSON", "Open-access PDFs saved as one ZIP", "No account, no server, no analytics"],
    "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome and Edge)",
    "softwareVersion": "1.2.0",
    "license": "https://opensource.org/licenses/MIT",
@@ -154,7 +163,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./"><img src="extension/icons/icon48.png" alt="" width="28" height="28">Research Discovery Collector</a>
-  <nav aria-label="Site"><a href="./#how">How it works</a><a href="./#permissions">Permissions</a><a href="./#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></nav>
+  <nav aria-label="Site"><a href="./#how">How it works</a><a href="./#about">About</a><a href="./#permissions">Permissions</a><a href="./#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></nav>
   <a class="btn primary sm" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener">Add to Chrome</a>
 </div></header>
 <main id="main">
@@ -201,7 +210,7 @@
   </div>
 </div></section>
 
-<section class="tint"><div class="wrap">
+<section class="tint" id="gallery"><div class="wrap">
   <h2>A look inside</h2>
   <p class="sub">Sample data, from the real side panel. Click any screen to see it larger.</p>
   <div class="gallery">
@@ -212,9 +221,22 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="note"><strong>Please use it responsibly.</strong> Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and responsibility.</div>
+
+<section class="glance" id="about"><div class="wrap">
+  <h2>What is Research Discovery Collector?</h2>
+  <p class="sub">Research Discovery Collector is a free Chrome extension that runs a list of Google Scholar and Google Dataset Search queries one at a time and gathers the results into one filterable list you can export.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Chrome extension with a side panel (Manifest V3)</dd></div>
+    <div><dt>Works with</dt><dd>Google Scholar and Google Dataset Search</dd></div>
+    <div><dt>Browsers</dt><dd>Google Chrome™ and Microsoft Edge</dd></div>
+    <div><dt>Price</dt><dd>Free, no ads, no account</dd></div>
+    <div><dt>Exports</dt><dd>XLSX, CSV, JSON, and open-access PDFs as one ZIP</dd></div>
+    <div><dt>Privacy</dt><dd>No server, no analytics; data stays in your browser</dd></div>
+    <div><dt>License</dt><dd>MIT, source on <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></dd></div>
+    <div><dt>Version</dt><dd>1.2.0, from the <a href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener">Chrome Web Store</a></dd></div>
+  </dl>
 </div></section>
+
 <section id="permissions"><div class="wrap">
   <h2>Permissions, explained</h2>
   <p class="sub">Chrome shows these when you install. Here is what each one is for. The extension loads no remote code: the Excel library is bundled inside it.</p>
@@ -226,6 +248,13 @@
     <div><dt>Google Scholar and Dataset Search</dt><dd>Reads the results on scholar.google.com and datasetsearch.research.google.com. These are the only sites it can read by default.</dd></div>
     <div><dt>PDF sites (optional)</dt><dd>Requested only when you press Download PDFs and agree. Chrome asks for just the sites the PDF links point to.</dd></div>
   </dl>
+</div></section>
+
+<section class="caution" id="responsible"><div class="wrap">
+  <div class="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+    <div><h2>Please use it responsibly</h2><p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p></div>
+  </div>
 </div></section>
 
 <section class="tint" id="install"><div class="wrap install">
