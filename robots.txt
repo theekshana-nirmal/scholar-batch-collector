@@ -40,4 +40,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://theekshana-nirmal.github.io/scholar-batch-collector/sitemap.xml
+Sitemap: https://libroo.theenix.com/sitemap.xml

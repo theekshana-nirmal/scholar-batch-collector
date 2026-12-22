@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libroo Research Collector: your searches in one tidy list</title>
-<meta name="description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
+<title>Libroo: export Google Scholar results to Excel and CSV</title>
+<meta name="description" content="Free Chrome and Edge extension. Run a list of Google Scholar and Dataset Search queries, filter the results, then export to Excel, CSV or JSON.">
 <meta name="google-site-verification" content="wZ6_JVktIAltWeOh8qofSRlggpJDU5LlnjAJkRIc_JA">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="docs/icons/favicon.svg">
@@ -12,24 +12,24 @@
 <link rel="icon" type="image/png" sizes="192x192" href="docs/icons/favicon-192.png">
 <link rel="apple-touch-icon" href="docs/icons/favicon-192.png">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain text summary">
-<link rel="canonical" href="https://theekshana-nirmal.github.io/scholar-batch-collector/">
+<link rel="canonical" href="https://libroo.theenix.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF8FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191A2E" media="(prefers-color-scheme: dark)">
 <meta name="author" content="theenix">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Libroo Research Collector">
-<meta property="og:title" content="Libroo Research Collector: your searches in one tidy list">
-<meta property="og:description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
-<meta property="og:url" content="https://theekshana-nirmal.github.io/scholar-batch-collector/">
-<meta property="og:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
+<meta property="og:title" content="Libroo: export Google Scholar results to Excel and CSV">
+<meta property="og:description" content="Free Chrome and Edge extension. Run a list of Google Scholar and Dataset Search queries, filter the results, then export to Excel, CSV or JSON.">
+<meta property="og:url" content="https://libroo.theenix.com/">
+<meta property="og:image" content="https://libroo.theenix.com/docs/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Libroo Research Collector, a side panel that gathers your searches into one list">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Libroo Research Collector: your searches in one tidy list">
-<meta name="twitter:description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
-<meta name="twitter:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
+<meta name="twitter:title" content="Libroo: export Google Scholar results to Excel and CSV">
+<meta name="twitter:description" content="Free Chrome and Edge extension. Run a list of Google Scholar and Dataset Search queries, filter the results, then export to Excel, CSV or JSON.">
+<meta name="twitter:image" content="https://libroo.theenix.com/docs/og-image.png">
 <link rel="preload" href="extension/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="extension/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="docs/tokens.css">
@@ -40,32 +40,32 @@
  "@graph": [
   {
    "@type": "WebSite",
-   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#site",
-   "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
+   "@id": "https://libroo.theenix.com/#site",
+   "url": "https://libroo.theenix.com/",
    "name": "Libroo Research Collector",
-   "description": "Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.",
+   "description": "Free Chrome and Edge extension. Run a list of Google Scholar and Dataset Search queries, filter the results, then export to Excel, CSV or JSON.",
    "publisher": {
-    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix"
+    "@id": "https://libroo.theenix.com/#theenix"
    },
    "inLanguage": "en"
   },
   {
    "@type": "Organization",
-   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix",
+   "@id": "https://libroo.theenix.com/#theenix",
    "name": "theenix",
    "url": "https://theenix.com"
   },
   {
    "@type": "SoftwareApplication",
-   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app",
+   "@id": "https://libroo.theenix.com/#app",
    "name": "Libroo Research Collector",
    "alternateName": [
     "Libroo",
     "Research Discovery Collector",
     "Scholar Batch Collector"
    ],
-   "description": "Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.",
-   "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
+   "description": "Free Chrome and Edge extension. Run a list of Google Scholar and Dataset Search queries, filter the results, then export to Excel, CSV or JSON.",
+   "url": "https://libroo.theenix.com/",
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Research tool",
    "author": {
@@ -74,7 +74,7 @@
     "url": "https://github.com/theekshana-nirmal"
    },
    "publisher": {
-    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix"
+    "@id": "https://libroo.theenix.com/#theenix"
    },
    "browserRequirements": "Requires Google Chrome or Microsoft Edge with side panel support",
    "featureList": [
@@ -95,11 +95,11 @@
     "price": "0",
     "priceCurrency": "USD"
    },
-   "screenshot": "https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png",
+   "screenshot": "https://libroo.theenix.com/docs/og-image.png",
    "installUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
    "downloadUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
    "codeRepository": "https://github.com/theekshana-nirmal/scholar-batch-collector",
-   "image": "https://theekshana-nirmal.github.io/scholar-batch-collector/docs/branding/libroo/libroo-icon-512.png"
+   "image": "https://libroo.theenix.com/docs/branding/libroo/libroo-icon-512.png"
   },
   {
    "@type": "FAQPage",
@@ -118,6 +118,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I export Google Scholar results to Excel or CSV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Libroo saves the results of your searches as an Excel (XLSX), CSV or JSON file, with title, authors, venue, year, citation count and links for each paper. It collects the first 10 or 20 results of each search, and merges duplicates."
      }
     },
     {
@@ -370,6 +378,7 @@
   <div class="faq">
     <details><summary>Is it really free?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. There are no ads, no account and no paid tier. The code is open source under the MIT license, so you can read it before you install it.</p></details>
     <details><summary>Is this the same extension as Research Discovery Collector?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look.</p></details>
+    <details><summary>Can I export Google Scholar results to Excel or CSV?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. Libroo saves the results of your searches as an Excel (XLSX), CSV or JSON file, with title, authors, venue, year, citation count and links for each paper. It collects the first 10 or 20 results of each search, and merges duplicates.</p></details>
     <details><summary>Does it send my searches or results anywhere?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage. Clear results deletes the results, and uninstalling removes everything. It contacts only Google Scholar and Google Dataset Search, plus the sites that host PDFs if you press Download PDFs and agree. The <a href="privacy.html">privacy policy</a> covers the details.</p></details>
     <details><summary>Why does it ask for those permissions?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Each one has a single job, and the list is on this page under <a href="#permissions">What each permission is for</a>. Access to PDF sites is optional, and your browser asks you first.</p></details>
     <details><summary>Is it allowed by Google Scholar's terms?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Google Scholar's terms do not allow automated access. That is why the tool waits 20 to 40 seconds between pages, works on short lists and never tries to get past a CAPTCHA. It suits small personal searches. How you use it is your decision and your responsibility.</p></details>

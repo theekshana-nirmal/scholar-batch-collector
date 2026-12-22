@@ -80,8 +80,8 @@ const PICTURES = {
   'docs/store/screenshot-5.png': [1280, 800, floor + panel('dark', 'left:96px;top:40px;width:400px') + lockup(true, 'left:586px;top:92px;height:84px') +
     text('left:590px;top:230px;width:600px', 'Your searches stay in your browser', 'No account, no server, no analytics. And a dark mode for late reading.') +
     otter('success', 'left:760px;bottom:24px;width:320px'), 'dark'],
-  'docs/store/promo-small.png': [440, 280, ground('body', 'inset:0') + otter('head', 'left:24px;top:76px;width:164px') +
-    text('left:204px;top:88px;width:220px', '<span style="font-size:54px">Libroo</span>', '<span style="display:block;margin-top:-16px;font-size:19px;font-weight:600;line-height:1.3;color:var(--ink)">Research Collector</span>')],
+  'docs/store/promo-small.png': [440, 280, ground('body', 'inset:0') + otter('full', 'left:4px;bottom:34px;width:222px') +
+    text('left:232px;top:58px;width:200px', '<span style="font-size:54px">Libroo</span>', '<span style="display:block;margin-top:-16px;font-size:19px;font-weight:600;line-height:1.3;color:var(--ink)">Research Collector</span>' + '<span style="display:block;margin-top:18px;font-size:19px;font-weight:700;line-height:1.3;color:var(--ink)">Papers and datasets,<br>one tidy list</span>')],
   'docs/store/promo-large.png': [1400, 560, ground('soft', 'left:0;right:0;bottom:0;height:110px') + lockup(false, 'left:72px;top:48px;height:92px') +
     text('left:80px;top:178px;width:530px', 'All your searches, in one tidy list', 'Papers and datasets, collected one page<br>at a time.') +
     otter('full', 'left:640px;bottom:14px;width:370px') + panel('results', 'right:80px;top:52px;width:360px')],
