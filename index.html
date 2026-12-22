@@ -3,58 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Discovery Collector: Chrome extension for Google Scholar</title>
-<meta name="description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
+<title>Libroo Research Collector: your searches in one tidy list</title>
+<meta name="description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
 <meta name="google-site-verification" content="wZ6_JVktIAltWeOh8qofSRlggpJDU5LlnjAJkRIc_JA">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="docs/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="docs/icons/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="docs/icons/favicon-192.png">
 <link rel="apple-touch-icon" href="docs/icons/favicon-192.png">
-<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI assistants">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain text summary">
 <link rel="canonical" href="https://theekshana-nirmal.github.io/scholar-batch-collector/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1a73e8">
-<meta name="author" content="theekshana-nirmal">
+<meta name="theme-color" content="#FAF8FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191A2E" media="(prefers-color-scheme: dark)">
+<meta name="author" content="theenix">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Research Discovery Collector">
-<meta property="og:title" content="Research Discovery Collector: Chrome extension for Google Scholar">
-<meta property="og:description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
+<meta property="og:site_name" content="Libroo Research Collector">
+<meta property="og:title" content="Libroo Research Collector: your searches in one tidy list">
+<meta property="og:description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
 <meta property="og:url" content="https://theekshana-nirmal.github.io/scholar-batch-collector/">
 <meta property="og:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Research Discovery Collector side panel showing a list of collected papers">
+<meta property="og:image:alt" content="Libroo Research Collector, a side panel that gathers your searches into one list">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Research Discovery Collector: Chrome extension for Google Scholar">
-<meta name="twitter:description" content="Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.">
+<meta name="twitter:title" content="Libroo Research Collector: your searches in one tidy list">
+<meta name="twitter:description" content="Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.">
 <meta name="twitter:image" content="https://theekshana-nirmal.github.io/scholar-batch-collector/docs/og-image.png">
+<link rel="preload" href="extension/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="extension/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="docs/tokens.css">
+<link rel="stylesheet" href="docs/site.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
   {
    "@type": "WebSite",
-   "publisher": { "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app" },
    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#site",
    "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
-   "name": "Research Discovery Collector",
-   "description": "Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.",
+   "name": "Libroo Research Collector",
+   "description": "Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.",
+   "publisher": {
+    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix"
+   },
    "inLanguage": "en"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix",
+   "name": "theenix",
+   "url": "https://theenix.com"
   },
   {
    "@type": "SoftwareApplication",
    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#app",
-   "name": "Research Discovery Collector",
-   "description": "Free Chrome extension that runs your list of Google Scholar and Dataset Search queries slowly, collects the top results into one list, and exports to Excel, CSV or JSON. No account, no tracking.",
+   "name": "Libroo Research Collector",
+   "alternateName": [
+    "Libroo",
+    "Research Discovery Collector",
+    "Scholar Batch Collector"
+   ],
+   "description": "Free extension for Chrome and Edge that runs your list of Google Scholar and Dataset Search queries one at a time, then lets you filter and export the results. No account, no tracking.",
    "url": "https://theekshana-nirmal.github.io/scholar-batch-collector/",
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Research tool",
-   "alternateName": ["Scholar Batch Collector", "Research Discovery Collector for Chrome"],
-   "author": { "@type": "Person", "name": "theekshana-nirmal", "url": "https://github.com/theekshana-nirmal" },
+   "author": {
+    "@type": "Person",
+    "name": "theekshana-nirmal",
+    "url": "https://github.com/theekshana-nirmal"
+   },
+   "publisher": {
+    "@id": "https://theekshana-nirmal.github.io/scholar-batch-collector/#theenix"
+   },
    "browserRequirements": "Requires Google Chrome or Microsoft Edge with side panel support",
-   "featureList": ["Batch Google Scholar queries", "Batch Google Dataset Search queries", "Duplicate removal across queries", "Filter by year, venue, format and license", "Export to XLSX, CSV and JSON", "Open-access PDFs saved as one ZIP", "No account, no server, no analytics"],
+   "featureList": [
+    "Runs a list of Google Scholar queries one at a time",
+    "Runs a list of Google Dataset Search queries one at a time",
+    "Duplicates merged across queries",
+    "Filter by year, venue, format, license and provider",
+    "Export to XLSX, CSV and JSON",
+    "Open-access PDFs saved as one ZIP",
+    "No account, no server, no analytics"
+   ],
    "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome and Edge)",
-   "softwareVersion": "1.2.0",
+   "softwareVersion": "2.0.0",
    "license": "https://opensource.org/licenses/MIT",
    "isAccessibleForFree": true,
    "offers": {
@@ -66,7 +99,7 @@
    "installUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
    "downloadUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
    "codeRepository": "https://github.com/theekshana-nirmal/scholar-batch-collector",
-   "image": "https://theekshana-nirmal.github.io/scholar-batch-collector/extension/icons/icon128.png"
+   "image": "https://theekshana-nirmal.github.io/scholar-batch-collector/docs/branding/libroo/libroo-icon-512.png"
   },
   {
    "@type": "FAQPage",
@@ -81,10 +114,18 @@
     },
     {
      "@type": "Question",
+     "name": "Is this the same extension as Research Discovery Collector?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Does it send my searches or results anywhere?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage until you clear them. It talks only to Google Scholar and Google Dataset Search. The privacy policy covers the details."
+      "text": "No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage until you clear them. It contacts only Google Scholar and Google Dataset Search, plus the sites that host PDFs if you press Download PDFs and agree. The privacy policy covers the details."
      }
     },
     {
@@ -92,7 +133,7 @@
      "name": "Why does it ask for those permissions?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Each one has a single job, and the list is on this page under Permissions, explained. Access to PDF sites is optional and Chrome asks you each time."
+      "text": "Each one has a single job, and the list is on this page under What each permission is for. Access to PDF sites is optional, and your browser asks you first."
      }
     },
     {
@@ -140,7 +181,7 @@
      "name": "How does the PDF download work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, Chrome asks permission for the sites hosting them, and the files you choose are saved together as one ZIP."
+      "text": "The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, your browser asks permission for the sites hosting them, and the PDFs that match your filters are saved together as one ZIP."
      }
     },
     {
@@ -148,7 +189,7 @@
      "name": "Something broke or a result looks wrong. Where do I report it?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Open an issue on GitHub. Google changes its result pages from time to time, and a short description of the query and the page usually lets me fix extraction quickly."
+      "text": "Report it on GitHub. Google changes its result pages from time to time, and a short description of the query and the page makes the problem much easier to find."
      }
     }
    ]
@@ -156,159 +197,237 @@
  ]
 }
 </script>
-
-<link rel="stylesheet" href="docs/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar">
-  <a class="brand" href="./"><img src="extension/icons/icon48.png" alt="" width="28" height="28">Research Discovery Collector</a>
-  <nav aria-label="Site"><a href="./#how">How it works</a><a href="./#about">About</a><a href="./#permissions">Permissions</a><a href="./#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></nav>
-  <a class="btn primary sm" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener">Add to Chrome</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12.5M12 16V16.1"/></g></symbol>
+  <symbol id="i-both" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L20.5 8L12 12.5L3.5 8Z"/><path d="M3.5 12.5L12 17L20.5 12.5M3.5 16.5L12 21L20.5 16.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5L10 17.5L19.5 7"/></g></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5L12 15.5L18 9.5"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V15.5M7.5 11L12 15.5L16.5 11M4.5 15.5V18.5A2 2 0 0 0 6.5 20.5H17.5A2 2 0 0 0 19.5 18.5V15.5"/></g></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4H20V10.5M20 4L12 12M9 5H6A2 2 0 0 0 4 7V18A2 2 0 0 0 6 20H17A2 2 0 0 0 19 18V15"/></g></symbol>
+  <symbol id="i-feedback" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5H18A2.5 2.5 0 0 1 20.5 7V14A2.5 2.5 0 0 1 18 16.5H12L7.5 20.5V16.5H6A2.5 2.5 0 0 1 3.5 14V7A2.5 2.5 0 0 1 6 4.5Z"/><path d="M8 9H16M8 12.5H13"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7H12M18 7H20M4 17H6M12 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></g></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.5 8.5L12 4L16.5 8.5M4.5 15.5V18.5A2 2 0 0 0 6.5 20.5H17.5A2 2 0 0 0 19.5 18.5V15.5"/></g></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19M13 6L19 12L13 18"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5V18.5M15.5 5.5V18.5"/></g></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5H20V18.5A2 2 0 0 1 18 20.5H6A2 2 0 0 1 4 18.5ZM4 8.5L6 4.5H18L20 8.5M12 11.5V16.5M9.5 14.5L12 17L14.5 14.5"/></g></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="docs/branding/libroo/libroo-head.svg" alt="" width="48" height="37"><span><b>Libroo</b> Research Collector</span></a>
+  <nav aria-label="Site"><a href="#how">How it works</a><a href="#about">Features</a><a href="#permissions">Privacy</a><a href="#faq">Questions</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap hero">
-  <div>
-    <h1>Run your research searches in one calm pass.</h1>
-    <p class="lead">A Chrome side panel that works through your list of queries one page at a time, gathers the top results from Google Scholar and Dataset Search into a single list, and exports it to Excel, CSV or JSON.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5c2.1 0 3.9 1 5.1 2.5H12a4.5 4.5 0 0 0-3.9 2.3L6.2 7A6.5 6.5 0 0 1 12 5.5zM5.5 12c0-.9.2-1.8.6-2.5l2.8 4.8A4.5 4.5 0 0 0 12 16.5l-1.9 3.2A6.5 6.5 0 0 1 5.5 12zm8.3 6.9l2.8-4.8a4.5 4.5 0 0 0 0-4.6h3.7a6.5 6.5 0 0 1-6.5 9.4zM12 14.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>Add to Chrome</a>
-      <a class="btn" href="https://github.com/theekshana-nirmal/scholar-batch-collector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View source</a>
+  <div class="hero-text">
+    <h1>All your searches, in one tidy list</h1>
+    <p class="sub">Libroo runs your Google Scholar and Dataset Search queries one at a time, then helps you filter and export the results.</p>
+    <div class="actions">
+      <a class="btn" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a>
+      <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">View the code on GitHub</a>
     </div>
-    <p class="fine">Free and open source (MIT). For Google Chrome™ and Microsoft Edge.</p>
+    <p class="fine">Free and open source. Works in Chrome and Edge.</p>
   </div>
-  <figure class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab showing a list of collected papers with a Filters button and export buttons" width="500" height="900"></figure>
+  <div class="scene">
+    <div class="scene-panel"><img src="docs/screenshots/panel-results.png" alt="The Libroo side panel with a list of collected papers, filters and export buttons" width="1000" height="1800" fetchpriority="high"></div>
+    <img class="scene-libroo" src="docs/branding/libroo/libroo-full.svg" alt="Libroo, a lavender otter with round glasses, holding a magnifying glass and a page" width="320" height="284">
+  </div>
 </div>
 
-<div class="trust"><ul class="wrap">
-  <li><strong>Free forever</strong>No ads, no account, no paid tier.</li>
-  <li><strong>Private by design</strong>No server and no analytics. Data stays in your browser.</li>
-  <li><strong>Open source</strong>MIT licensed. Read every line on GitHub.</li>
-  <li><strong>Gentle on Google</strong>Slow pauses, short lists, no CAPTCHA tricks.</li>
-</ul></div>
-
-<section class="tint" id="how"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">Three steps, and you can close the panel while it runs.</p>
   <ol class="steps">
-    <li><h3>Add your searches</h3><p>Type one query per line, or drop in a CSV, Excel or text file. Choose papers, datasets, or both.</p></li>
-    <li><h3>Let it run</h3><p>It loads one page at a time with a pause in between, and stops and asks you if Google shows a check.</p></li>
-    <li><h3>Review and export</h3><p>Search, filter and sort the combined list, then save what you see as XLSX, CSV or JSON.</p></li>
+    <li>
+      <div class="demo" aria-hidden="true">
+        <span class="typed">coastal adaptation</span>
+        <span class="typed">sleep and memory</span>
+        <span class="typed">urban heat health<span class="caret"></span></span>
+      </div>
+      <div><h3>1. Add your searches</h3><p>Type one query per line, or import a CSV, Excel or text file.</p></div>
+    </li>
+    <li>
+      <div class="demo" aria-hidden="true">
+        <span class="demo-line">coastal adaptation<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="demo-line now">sleep and memory<small>Next page in 24 s</small></span>
+        <span class="demo-line later">urban heat health<small>Waiting</small></span>
+      </div>
+      <div><h3>2. Let it run</h3><p>It opens one page at a time and waits 20 to 40 seconds in between. If Google shows a check, it stops and asks you.</p></div>
+    </li>
+    <li>
+      <div class="demo" aria-hidden="true">
+        <span class="chips"><span class="chip">Since 2023</span><span class="chip">Has PDF</span></span>
+        <span class="demo-line"><b>18 papers match</b></span>
+        <span class="chips"><span class="chip file"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>XLSX</span><span class="chip file">CSV</span><span class="chip file">JSON</span></span>
+      </div>
+      <div><h3>3. Filter and export</h3><p>Search, filter and sort the combined list, then save what you see.</p></div>
+    </li>
   </ol>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Made for small, personal searches</h2>
-  <p class="sub">Everything below works on your own device.</p>
-  <div class="feats">
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg></span><h3>Papers, datasets or both</h3><p>Google Scholar for papers, Google Dataset Search for datasets, with duplicates merged across queries.</p></article>
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span><h3>Filters that match your export</h3><p>Filter by year, venue, format, license and more. Exports contain only what you are looking at.</p></article>
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></span><h3>Pause, resume, stop</h3><p>Control the run at any time. It survives closing the panel and picks up where it left off.</p></article>
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span><h3>Stays on your device</h3><p>No account, no server, no analytics. Queries and results live in your browser until you clear them.</p></article>
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg></span><h3>Works in any language</h3><p>Queries and results in any script export correctly, including to Excel.</p></article>
-    <article class="feat"><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg></span><h3>Free PDFs in one ZIP</h3><p>Save the openly available PDFs that match your filters as a single ZIP file, with a progress bar.</p></article>
+<section id="gallery"><div class="wrap">
+  <h2>A look at the panel</h2>
+  <p class="sub">It opens beside your page and stays there as you change tabs. These screens use sample data. Select one to see it larger.</p>
+  <div class="screens">
+    <figure>
+      <button type="button" class="shot" aria-label="Enlarge the Searches screen"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab, with a choice of papers, datasets or both and a list of queries" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <figcaption><strong>Searches</strong>Choose papers, datasets or both, and add your queries.</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="shot" aria-label="Enlarge the Progress screen"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab, with a queue of queries and a progress bar" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <figcaption><strong>Progress</strong>Watch the queue, and pause or stop when you like.</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="shot" aria-label="Enlarge the Results screen"><img src="docs/screenshots/panel-results.png" alt="The Results tab, with a list of papers, filters and export buttons" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <figcaption><strong>Results</strong>Search and filter the papers, then export them.</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="shot" aria-label="Enlarge the Datasets screen"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab, with a list of datasets and their formats and licenses" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <figcaption><strong>Datasets</strong>See the format and license of each dataset.</figcaption>
+    </figure>
   </div>
 </div></section>
 
-<section class="tint" id="gallery"><div class="wrap">
-  <h2>A look inside</h2>
-  <p class="sub">Sample data, from the real side panel. Click any screen to see it larger.</p>
-  <div class="gallery">
-    <figure><button type="button" class="shot-btn" data-i="0" aria-label="Enlarge: The Searches tab with a mode picker and a list of queries"><span class="shot"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab with a mode picker and a list of queries" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Searches</strong>Pick a source and add queries</figcaption></figure>
-    <figure><button type="button" class="shot-btn" data-i="1" aria-label="Enlarge: The Progress tab showing a queue of queries and a progress bar"><span class="shot"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab showing a queue of queries and a progress bar" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Progress</strong>A queue you can watch</figcaption></figure>
-    <figure><button type="button" class="shot-btn" data-i="2" aria-label="Enlarge: The Results tab with papers, filters and export buttons"><span class="shot"><img src="docs/screenshots/panel-results.png" alt="The Results tab with papers, filters and export buttons" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Results</strong>Search, filter and export</figcaption></figure>
-    <figure><button type="button" class="shot-btn" data-i="3" aria-label="Enlarge: The Results tab showing datasets with format and license tags"><span class="shot"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab showing datasets with format and license tags" loading="lazy" width="500" height="900"></span><span class="zoom" aria-hidden="true">Click to enlarge</span></button><figcaption><strong>Datasets</strong>Formats and licenses at a glance</figcaption></figure>
+<section id="about"><div class="wrap split">
+  <div>
+    <h2>Made for small, personal searches</h2>
+    <p class="sub">Libroo Research Collector is a free browser extension for students and researchers with many sources to check.</p>
+    <figure class="merge">
+      <ul>
+        <li>Coastal adaptation: a review<small>Search 1</small></li>
+        <li>Coastal adaptation: a review<small>Search 2</small></li>
+      </ul>
+      <svg class="ico down" aria-hidden="true"><use href="#i-next"/></svg>
+      <ul><li class="one">Coastal adaptation: a review<small>Found by 2 searches</small></li></ul>
+      <figcaption>When two searches find the same paper, you see it once, with both searches noted.</figcaption>
+    </figure>
   </div>
+  <ul class="features">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-both"/></svg><h3>Papers, datasets or both</h3><p>Use Google Scholar for papers, Google Dataset Search for datasets, or run each query on both.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg><h3>Filters that match your export</h3><p>Narrow the list by year, venue, format, license, provider or query. The file you save holds only what you are looking at.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><h3>Pause, resume or stop</h3><p>You can close the panel while it runs. Progress is saved after every page.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-zip"/></svg><h3>Open PDFs in one ZIP</h3><p>Save the openly available PDFs that match your filters as a single file.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-import"/></svg><h3>Bring your own list</h3><p>Type one query per line, or import a CSV, Excel or text file.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-feedback"/></svg><h3>Any language</h3><p>Queries and results in any script export correctly, including to Excel.</p></li>
+  </ul>
 </div></section>
 
-
-<section class="glance" id="about"><div class="wrap">
-  <h2>What is Research Discovery Collector?</h2>
-  <p class="sub">Research Discovery Collector is a free Chrome extension that runs a list of Google Scholar and Google Dataset Search queries one at a time and gathers the results into one filterable list you can export.</p>
-  <dl class="facts">
-    <div><dt>Type</dt><dd>Chrome extension with a side panel (Manifest V3)</dd></div>
-    <div><dt>Works with</dt><dd>Google Scholar and Google Dataset Search</dd></div>
-    <div><dt>Browsers</dt><dd>Google Chrome™ and Microsoft Edge</dd></div>
-    <div><dt>Price</dt><dd>Free, no ads, no account</dd></div>
-    <div><dt>Exports</dt><dd>XLSX, CSV, JSON, and open-access PDFs as one ZIP</dd></div>
-    <div><dt>Privacy</dt><dd>No server, no analytics; data stays in your browser</dd></div>
-    <div><dt>License</dt><dd>MIT, source on <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></dd></div>
-    <div><dt>Version</dt><dd>1.2.0, from the <a href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener">Chrome Web Store</a></dd></div>
-  </dl>
-</div></section>
-
-<section id="permissions"><div class="wrap">
-  <h2>Permissions, explained</h2>
-  <p class="sub">Chrome shows these when you install. Here is what each one is for. The extension loads no remote code: the Excel library is bundled inside it.</p>
+<section class="band" id="permissions"><div class="wrap">
+  <h2>Your searches stay in your browser</h2>
+  <p class="sub">Queries, settings and results are kept on your device until you clear them. The <a href="privacy.html">privacy policy</a> has the full details.</p>
+  <ul class="never">
+    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No account</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No server</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No analytics</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No remote code</li>
+  </ul>
+  <h3 class="perms-title">What each permission is for</h3>
   <dl class="perms">
-    <div><dt>Storage</dt><dd>Saves your queries, settings and collected results on your device.</dd></div>
-    <div><dt>Alarms</dt><dd>Times the wait between page loads, so a run continues if the background worker sleeps.</dd></div>
-    <div><dt>Notifications</dt><dd>Tells you when a run finishes or needs help, for example when Google shows a check.</dd></div>
+    <div><dt>Storage</dt><dd>Saves your queries, settings and results on your device.</dd></div>
+    <div><dt>Alarms</dt><dd>Times the wait between pages, so a run continues if the background worker sleeps.</dd></div>
+    <div><dt>Notifications</dt><dd>Tells you when a run finishes or needs you, for example when Google shows a check.</dd></div>
     <div><dt>Side panel</dt><dd>Shows the main screen in the browser side panel.</dd></div>
     <div><dt>Google Scholar and Dataset Search</dt><dd>Reads the results on scholar.google.com and datasetsearch.research.google.com. These are the only sites it can read by default.</dd></div>
-    <div><dt>PDF sites (optional)</dt><dd>Requested only when you press Download PDFs and agree. Chrome asks for just the sites the PDF links point to.</dd></div>
+    <div><dt>PDF sites (optional)</dt><dd>Requested only when you press Download PDFs and agree, and only for the sites your PDF links point to.</dd></div>
   </dl>
 </div></section>
 
-<section class="caution" id="responsible"><div class="wrap">
-  <div class="note">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
-    <div><h2>Please use it responsibly</h2><p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p></div>
+<section id="responsible"><div class="wrap">
+  <div class="caution">
+    <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+    <h2>Please use it responsibly</h2>
+    <p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p>
   </div>
 </div></section>
 
-<section class="tint" id="install"><div class="wrap install">
-  <div>
-    <h2>Get it from the Chrome Web Store</h2>
-    <p class="sub">Installing takes one click. Pin it from the puzzle-piece menu, then click its icon to open the side panel.</p>
+<section id="faq"><div class="narrow">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>Is it really free?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. There are no ads, no account and no paid tier. The code is open source under the MIT license, so you can read it before you install it.</p></details>
+    <details><summary>Is this the same extension as Research Discovery Collector?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look.</p></details>
+    <details><summary>Does it send my searches or results anywhere?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage until you clear them. It contacts only Google Scholar and Google Dataset Search, plus the sites that host PDFs if you press Download PDFs and agree. The <a href="privacy.html">privacy policy</a> covers the details.</p></details>
+    <details><summary>Why does it ask for those permissions?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Each one has a single job, and the list is on this page under <a href="#permissions">What each permission is for</a>. Access to PDF sites is optional, and your browser asks you first.</p></details>
+    <details><summary>Is it allowed by Google Scholar's terms?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Google Scholar's terms do not allow automated access. That is why the tool waits 20 to 40 seconds between pages, works on short lists and never tries to get past a CAPTCHA. It suits small personal searches. How you use it is your decision and your responsibility.</p></details>
+    <details><summary>What happens if Google shows a CAPTCHA?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>The run stops and a notification tells you. Open the tab, complete the check yourself, then resume from the panel.</p></details>
+    <details><summary>Can I close the side panel while it runs?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. The run continues without it, and the panel shows where things stand when you open it again.</p></details>
+    <details><summary>Which browsers does it work in?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Google Chrome™ and Microsoft Edge on Windows, macOS, Linux and ChromeOS. Edge can add extensions from the Chrome Web Store.</p></details>
+    <details><summary>Which file formats can I import and export?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Import queries from CSV, Excel or text files, or type them one per line. Export the filtered list as XLSX, CSV or JSON. CSV files open correctly in Excel, including text in other languages.</p></details>
+    <details><summary>How does the PDF download work?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, your browser asks permission for the sites hosting them, and the PDFs that match your filters are saved together as one ZIP.</p></details>
+    <details><summary>Something broke or a result looks wrong. Where do I report it?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md">Report it on GitHub</a>. Google changes its result pages from time to time, and a short description of the query and the page makes the problem much easier to find.</p></details>
   </div>
-  <a class="badge" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg" rel="noopener"><img src="docs/branding/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="62"></a>
 </div></section>
 
-<section id="faq"><div class="wrap faq">
-  <h2>Frequently asked questions</h2>
-  <p class="sub">Short answers to what people usually ask first.</p>
-  <details><summary>Is it really free?</summary><p>Yes. There are no ads, no account and no paid tier. The code is open source under the MIT license, so you can read it before you install it.</p></details>
-  <details><summary>Does it send my searches or results anywhere?</summary><p>No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage until you clear them. It talks only to Google Scholar and Google Dataset Search. The <a href="privacy.html">privacy policy</a> covers the details.</p></details>
-  <details><summary>Why does it ask for those permissions?</summary><p>Each one has a single job, and the list is on this page under <a href="#permissions">Permissions, explained</a>. Access to PDF sites is optional and Chrome asks you each time.</p></details>
-  <details><summary>Is it allowed by Google Scholar's terms?</summary><p>Google Scholar's terms do not allow automated access. That is why the tool waits 20 to 40 seconds between pages, works on short lists and never tries to get past a CAPTCHA. It suits small personal searches. How you use it is your decision and your responsibility.</p></details>
-  <details><summary>What happens if Google shows a CAPTCHA?</summary><p>The run stops and a notification tells you. Open the tab, complete the check yourself, then resume from the panel.</p></details>
-  <details><summary>Can I close the side panel while it runs?</summary><p>Yes. The run continues without it, and the panel shows where things stand when you open it again.</p></details>
-  <details><summary>Which browsers does it work in?</summary><p>Google Chrome™ and Microsoft Edge on Windows, macOS, Linux and ChromeOS. Edge can add extensions from the Chrome Web Store.</p></details>
-  <details><summary>Which file formats can I import and export?</summary><p>Import queries from CSV, Excel or text files, or type them one per line. Export the filtered list as XLSX, CSV or JSON. CSV files open correctly in Excel, including text in other languages.</p></details>
-  <details><summary>How does the PDF download work?</summary><p>The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, Chrome asks permission for the sites hosting them, and the files you choose are saved together as one ZIP.</p></details>
-  <details><summary>Something broke or a result looks wrong. Where do I report it?</summary><p>Open an issue on <a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues">GitHub</a>. Google changes its result pages from time to time, and a short description of the query and the page usually lets me fix extraction quickly.</p></details>
+<section class="final" id="install"><div class="wrap">
+  <div class="final-text">
+    <h2>Start with two or three searches</h2>
+    <p class="sub">Add Libroo, pin it from the puzzle-piece menu, then click its icon to open the side panel.</p>
+    <div class="actions"><a class="btn" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a></div>
+  </div>
+  <img src="docs/branding/libroo/libroo-welcome.svg" alt="Libroo waving hello" loading="lazy" width="320" height="284">
 </div></section>
 </main>
 <footer><div class="wrap">
-  <p>Research Discovery Collector is independent and not affiliated with, endorsed by or sponsored by Google. Google, Google Chrome, Chrome Web Store and Google Scholar are trademarks of Google LLC. Use of these trademarks is subject to <a href="https://about.google/brand-resource-center/guidance/">Google Permissions</a>.</p>
-  <p class="links"><a href="privacy.html">Privacy</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Source code</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues">Report an issue</a></p>
+  <div class="foot">
+    <div>
+      <picture><source srcset="docs/branding/libroo/libroo-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="docs/branding/libroo/libroo-lockup.svg" alt="Libroo by theenix" width="246" height="70"></picture>
+      <p>Libroo is made by <a href="https://theenix.com">theenix</a>.</p>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Star on GitHub</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Feedback</h2>
+      <ul>
+        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md">Request a feature</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md">Report a problem</a></li>
+        <li><a href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg/reviews">Rate or review</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p>Libroo Research Collector is independent and not affiliated with, endorsed by or sponsored by Google. Google, Google Chrome, Chrome Web Store and Google Scholar are trademarks of Google LLC. Use of these trademarks is subject to <a href="https://about.google/brand-resource-center/guidance/">Google Permissions</a>.</p>
+  </div>
 </div></footer>
-<dialog id="lb" aria-label="Screenshot viewer">
-  <button type="button" class="lb-x" id="lbClose" aria-label="Close">&times;</button>
-  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-  <button type="button" class="lb-nav next" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+<dialog id="viewer" aria-label="Screenshot viewer">
+  <div class="viewer-bar">
+    <p id="viewerText" aria-live="polite"></p>
+    <button type="button" class="back" id="viewerBack" aria-label="Previous screen"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button type="button" id="viewerNext" aria-label="Next screen"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button type="button" id="viewerClose" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <img id="viewerImage" src="docs/screenshots/panel-searches.png" alt="" loading="lazy" width="1000" height="1800">
 </dialog>
 <script>
 (function () {
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
-  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), cur = 0;
-  if (!lb || !lb.showModal) { return; }
+  var shots = Array.from(document.querySelectorAll('.shot'));
+  var viewer = document.getElementById('viewer');
+  var image = document.getElementById('viewerImage');
+  var text = document.getElementById('viewerText');
+  var current = 0;
   function show(i) {
-    cur = (i + btns.length) % btns.length;
-    var b = btns[cur], im = b.querySelector('img');
-    img.src = im.src; img.alt = im.alt;
-    cap.textContent = b.parentNode.querySelector('figcaption').textContent.replace('Searches', 'Searches: ').replace('Progress', 'Progress: ').replace('Results', 'Results: ').replace('Datasets', 'Datasets: ') + '  (' + (cur + 1) + ' of ' + btns.length + ')';
+    current = (i + shots.length) % shots.length;
+    var source = shots[current].querySelector('img');
+    image.src = source.src;
+    image.alt = source.alt;
+    text.textContent = shots[current].parentNode.querySelector('strong').textContent + ', ' + (current + 1) + ' of ' + shots.length;
   }
-  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); lb.showModal(); }); });
-  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
-  document.getElementById('lbPrev').addEventListener('click', function () { show(cur - 1); });
-  document.getElementById('lbNext').addEventListener('click', function () { show(cur + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-  lb.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(cur - 1);
-    if (e.key === 'ArrowRight') show(cur + 1);
+  shots.forEach(function (shot, i) {
+    shot.addEventListener('click', function () { show(i); viewer.showModal(); });
+  });
+  document.getElementById('viewerBack').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('viewerNext').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('viewerClose').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
   });
 })();
 </script>
