@@ -21,6 +21,47 @@ const filters = {
 };
 let view = 'papers';      // which kind of result the Results tab shows: 'papers' or 'datasets'
 
+// Only touch the page when the text really changed. The countdown redraws every second, and
+// screen readers would otherwise read the same line again and again.
+function setText(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
+
+function plural(k, word) { return k + ' ' + word + (k === 1 ? '' : 's'); }
+
+// One icon from the set at the top of sidepanel.html.
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'ic');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.appendChild(use);
+  return svg;
+}
+
+// What each problem means and what to do next. The keys are the reasons that background.js saves,
+// matched from the start of the text, so the longer CAPTCHA one comes first.
+const PROBLEMS = [
+  { starts: 'CAPTCHA / unusual traffic check (', check: true, title: 'Google may be asking for a check',
+    step: 'Look at the search tab. If there is a check, complete it yourself. Then press Resume.' },
+  { starts: 'CAPTCHA', check: true, title: 'Google is asking for a check',
+    step: 'Complete it yourself in the search tab, then press Resume.' },
+  { starts: 'Could not read the page', title: 'Could not read the page',
+    step: 'See if the search tab shows results. Press Resume to try again, or Skip page to move on.' },
+  { starts: 'No results found on the page', title: 'No results on this page',
+    step: 'If the search tab shows none, press Skip page. If it does show some, press Resume.' },
+  { starts: 'Page took too long to load', title: 'The page took too long to load',
+    step: 'Check your internet connection, then press Resume to try again.' },
+  { starts: 'The search tab was closed', title: 'The search tab was closed',
+    step: 'Press Resume and it opens again on the same page.' },
+  { starts: 'Browser was restarted', title: 'The browser was restarted',
+    step: 'Your results so far are safe. Press Resume to carry on.' }
+];
+
+function problemInfo(reason) {
+  return PROBLEMS.find(function (p) { return reason.indexOf(p.starts) === 0; }) ||
+    { title: reason, step: 'Look at the search tab. Press Resume to try again, or Skip page to move on.' };
+}
+
 function isDataset(r) { return r.source === 'dataset'; }
 function isPaper(r) { return r.source !== 'dataset'; }
 
@@ -117,8 +158,8 @@ function getQueries() {
 
 function renderCount() {
   const n = getQueries().length;
-  $('count').textContent = n + (n === 1 ? ' query' : ' queries');
-  $('cnt-search').textContent = n ? String(n) : '';
+  setText('count', n + (n === 1 ? ' search' : ' searches'));
+  setText('cnt-search', n ? String(n) : '');
   updateModeUi();
   updateControls();
 }
@@ -140,7 +181,7 @@ function updateModeUi() {
   const avg = ((Number($('waitMin').value) || 0) + (Number($('waitMax').value) || 0)) / 2;
   const mins = Math.round(jobs * avg / 60);
   $('modeNote').textContent = n
-    ? jobs + ' page loads, one at a time with a pause between them' + (mins ? ' (about ' + mins + ' min).' : '.')
+    ? (jobs === 1 ? '1 page to load' : jobs + ' pages to load, one at a time with a pause between them') + (mins ? ' (about ' + mins + ' min).' : '.')
     : 'Searches run one at a time, with a random pause between page loads.';
 }
 
@@ -167,7 +208,7 @@ $('sites').addEventListener('input', saveDraft);
 
 // Read an uploaded file (CSV, TXT or Excel) and put its queries in the text box.
 async function importFile(file) {
-  if (!file) return;
+  if (!file || isActive()) return;
   try {
     let queries;
     if (/\.xlsx?$/i.test(file.name)) {
@@ -179,11 +220,11 @@ async function importFile(file) {
       queries = parseQueryFile(await file.text(), file.name);   // File.text() reads UTF-8
     }
     if (queries.length === 0) {
-      $('fileInfo').textContent = 'No queries found in ' + file.name + '. Put them in a column headed "query".';
+      $('fileInfo').textContent = 'No searches found in ' + file.name + '. Put them in a column headed "query".';
       return;
     }
     $('queries').value = queries.join('\n');
-    $('fileInfo').textContent = 'Imported ' + queries.length + ' queries from ' + file.name + '. You can still edit them above.';
+    $('fileInfo').textContent = 'Imported ' + queries.length + (queries.length === 1 ? ' search' : ' searches') + ' from ' + file.name + '. You can still edit them above.';
     renderCount();
     saveDraft();
   } catch (e) {
@@ -205,6 +246,12 @@ $('drop').addEventListener('drop', function (e) {
   e.preventDefault();
   importFile(e.dataTransfer.files[0]);
 });
+// A file dropped next to the box would replace the whole panel with that file. Ignore it instead.
+['dragover', 'drop'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types).indexOf('Files') !== -1) e.preventDefault();
+  });
+});
 
 // The template people fill in. The "query" column is the one that matters.
 const TEMPLATE_ROWS = [
@@ -223,7 +270,7 @@ $('tplXlsx').addEventListener('click', function () {
     ['How to use this sheet'],
     ['1. Delete the example rows on the Queries sheet and add one search per row in the "query" column.'],
     ['2. The "topic" column is only for your own notes. It is ignored.'],
-    ['3. Save the file, open Research Discovery Collector and drop the file onto the import box.'],
+    ['3. Save the file, open Libroo Research Collector and drop the file onto the import box.'],
     ['Search tips (Scholar): a space means AND. Write OR in capitals. Use "quotes" for an exact phrase, -word to exclude a word, intitle: for titles only. Dataset Search works best with plain keywords.']
   ]);
   help['!cols'] = [{ wch: 110 }];
@@ -290,15 +337,20 @@ function send(type, extra) {
 async function startRun() {
   const queries = getQueries();
   const options = getOptions();
-  if (queries.length === 0) { $('fileInfo').textContent = 'Add at least one query first.'; return; }
+  if (queries.length === 0) { showTab('search'); $('fileInfo').textContent = 'Add at least one search first.'; return; }
   if (!(options.waitMin >= 5) || options.waitMax < options.waitMin) {
-    $('fileInfo').textContent = 'Wait time: the shortest wait must be at least 5 seconds and not longer than the longest.';
+    // Take people to the setting that needs fixing.
+    showTab('search');
+    $('settingsFold').open = true;
+    $('waitMin').focus();
+    $('fileInfo').textContent = 'Check the wait between page loads: the shortest must be at least 5 seconds and not longer than the longest.';
     return;
   }
   if (currentRun && currentRun.results && currentRun.results.length > 0 &&
-      !confirm('Starting again replaces the results you have now. Export them first if you need them. Continue?')) {
+      !confirm('Starting again replaces the results you have now. Export them first if you need them. Start anyway?')) {
     return;
   }
+  $('fileInfo').textContent = '';
   await send('START', { queries: queries, options: options });
   showTab('progress');
 }
@@ -307,6 +359,8 @@ async function startRun() {
 function setLocked(locked) {
   ['queries', 'file', 'yearFrom', 'waitMin', 'waitMax', 'per10', 'per20', 'modePapers', 'modeDatasets', 'modeBoth', 'onlySites', 'sites', 'onError'].forEach(function (id) { $(id).disabled = locked; });
   $('drop').classList.toggle('disabled', locked);
+  $('drop').tabIndex = locked ? -1 : 0;
+  $('drop').setAttribute('aria-disabled', String(locked));
   $('modeNote').hidden = locked;
   $('lockNote').hidden = !locked;
 }
@@ -360,12 +414,12 @@ let clearTimer = null;
 function disarmClear() {
   clearTimeout(clearTimer);
   $('clear').classList.remove('armed');
-  $('clear').textContent = 'Clear results';
+  $('clearLabel').textContent = 'Clear results';
 }
 $('clear').addEventListener('click', async function () {
   if (!$('clear').classList.contains('armed')) {
     $('clear').classList.add('armed');
-    $('clear').textContent = 'Click again to clear';
+    $('clearLabel').textContent = 'Press again to clear';
     clearTimer = setTimeout(disarmClear, 4000);
     return;
   }
@@ -388,7 +442,6 @@ function queryState(run, qi) {
   const mine2 = run.results.filter(function (r) { return r.query === query; });
   const n = mine2.length;
   const nd = mine2.filter(isDataset).length;
-  const plural = function (k, word) { return k + ' ' + word + (k === 1 ? '' : 's'); };
   const countLabel = (nd && nd < n) ? plural(n - nd, 'paper') + ', ' + plural(nd, 'dataset')
     : nd ? plural(nd, 'dataset') : plural(n, 'result');
   const finished = run.status === 'done' || run.status === 'stopped';
@@ -409,31 +462,48 @@ function queryState(run, qi) {
   return { s: 'waiting', label: finished ? 'Not run' : 'Waiting' };
 }
 
+const QUEUE_ICONS = { done: 'check', active: 'search', problem: 'alert', skipped: 'skip', waiting: 'progress' };
+let queueRun = '';      // which list of searches the queue shows
+
 // Update the queue in place so scrolling and focus are not lost every second.
 function renderQueue(run) {
   const list = $('queue');
-  const rebuild = list.children.length !== run.queries.length ||
-                  (list.firstChild && list.firstChild.firstChild.title !== run.queries[0]);
-  if (rebuild) {
+  const sig = run.startedAt + '|' + run.queries.join('\n');
+  if (queueRun !== sig) {
+    queueRun = sig;
     list.textContent = '';
     run.queries.forEach(function (q) {
       const li = document.createElement('li');
-      const name = document.createElement('span');
-      name.className = 'q';
-      name.textContent = q;            // textContent so queries can't inject HTML
-      name.title = q;
-      const label = document.createElement('span');
-      label.className = 's';
-      li.appendChild(name);
-      li.appendChild(label);
+      li.appendChild(icon(QUEUE_ICONS.waiting));
+      li.appendChild(el('span', 'q', q));   // textContent so queries can't inject HTML
+      li.appendChild(el('span', 's'));
       list.appendChild(li);
     });
   }
   run.queries.forEach(function (q, qi) {
     const st = queryState(run, qi);
     const li = list.children[qi];
-    li.dataset.s = st.s;
-    li.lastChild.textContent = st.label;
+    if (li.dataset.s !== st.s) {
+      li.dataset.s = st.s;
+      li.querySelector('use').setAttribute('href', '#i-' + QUEUE_ICONS[st.s]);
+    }
+    if (li.lastChild.textContent !== st.label) li.lastChild.textContent = st.label;
+  });
+}
+
+let failedShown = '';
+function renderFailed(run) {
+  const sig = JSON.stringify(run.failed);
+  if (sig === failedShown) return;
+  failedShown = sig;
+  $('failedBox').hidden = run.failed.length === 0;
+  $('failedList').textContent = '';
+  run.failed.forEach(function (f) {
+    const li = document.createElement('li');
+    li.appendChild(el('b', '', f.query));
+    li.appendChild(document.createTextNode((f.source === 'dataset' ? 'Datasets' : 'Page ' + f.page) + ': ' +
+      problemInfo(f.reason).title.replace(/ \(skipped\)$/, '') + (/\(skipped\)$/.test(f.reason) ? ' (skipped)' : '')));
+    $('failedList').appendChild(li);
   });
 }
 
@@ -478,44 +548,63 @@ function titleEl(text, url) {
   return t;
 }
 
+// The small line above a title: icon, kind of result and date, with citations on the right.
+function kindEl(iconName, word, date, cited) {
+  const row = el('div', 'ref-kind');
+  row.appendChild(icon(iconName));
+  row.appendChild(el('span', 'kind-word', word));
+  if (date) row.appendChild(el('span', '', date));
+  if (cited) row.appendChild(el('span', 'cited', 'Cited by ' + cited));
+  return row;
+}
+
+function foundByEl(r) {
+  const n = (r.matched_queries || []).length;
+  return n > 1 ? el('span', '', 'Found by ' + n + ' searches') : null;
+}
+
 function fillPaperItem(li, p) {
+  li.appendChild(kindEl('paper', 'Paper', p.year, p.cited_by));
   li.appendChild(titleEl(p.title, p.link));
   const meta = el('div', 'ref-meta');
-  if (p.authors) meta.appendChild(el('span', 'who', p.authors));
-  if (p.venue) meta.appendChild(el('span', '', p.venue));
-  if (p.year) meta.appendChild(el('span', '', p.year));
-  li.appendChild(meta);
+  if (p.authors) meta.appendChild(el('span', '', p.authors));
+  if (p.venue) meta.appendChild(el('span', 'venue', p.venue));
+  if (meta.children.length) li.appendChild(meta);
 
   const tags = el('div', 'ref-tags');
-  if (p.cited_by) tags.appendChild(el('span', '', 'Cited by ' + p.cited_by));
-  if (p.is_survey) tags.appendChild(el('span', 'tag survey', 'Survey'));
+  if (p.is_survey) tags.appendChild(el('span', 'tag survey', 'Review article'));
   if (safeUrl(p.pdf_link)) {
     const t = el('a', 'tag pdf', 'PDF');
     t.href = p.pdf_link; t.target = '_blank'; t.rel = 'noopener noreferrer';
+    t.setAttribute('aria-label', 'PDF of ' + (p.title || 'this paper'));
+    t.appendChild(icon('expand'));
     tags.appendChild(t);
   }
-  if ((p.matched_queries || []).length > 1) tags.appendChild(el('span', '', 'Found by ' + p.matched_queries.length + ' queries'));
-  li.appendChild(tags);
+  const found = foundByEl(p);
+  if (found) tags.appendChild(found);
+  if (tags.children.length) li.appendChild(tags);
 }
 
-// One dataset: title, provider and date, format and licence tags, short description.
+// One dataset: date, title, provider, short description, format and licence tags.
 function fillDatasetItem(li, d) {
+  li.appendChild(kindEl('dataset', 'Dataset', d.date));
   li.appendChild(titleEl(d.title, d.url));
-  const meta = el('div', 'ref-meta');
-  if (d.provider) meta.appendChild(el('span', 'who', d.provider));
-  if (d.date) meta.appendChild(el('span', '', d.date));
-  li.appendChild(meta);
-
-  const tags = el('div', 'ref-tags');
-  formatsOf(d).forEach(function (f) { tags.appendChild(el('span', 'tag fmt', f.toUpperCase())); });
-  if (d.license) tags.appendChild(el('span', 'tag', d.license));
-  if ((d.matched_queries || []).length > 1) tags.appendChild(el('span', '', 'Found by ' + d.matched_queries.length + ' queries'));
-  if (tags.children.length) li.appendChild(tags);
-
+  if (d.provider) {
+    const meta = el('div', 'ref-meta');
+    meta.appendChild(el('span', '', d.provider));
+    li.appendChild(meta);
+  }
   if (d.description) {
     li.appendChild(el('div', 'ref-desc',
       d.description.length > 240 ? d.description.slice(0, 240).replace(/\s+\S*$/, '') + '...' : d.description));
   }
+
+  const tags = el('div', 'ref-tags');
+  formatsOf(d).forEach(function (f) { tags.appendChild(el('span', 'tag', f.toUpperCase())); });
+  if (d.license) tags.appendChild(el('span', '', 'License: ' + d.license));
+  const found = foundByEl(d);
+  if (found) tags.appendChild(found);
+  if (tags.children.length) li.appendChild(tags);
 }
 
 // ---------- search words, dropdown filters, sorting ----------
@@ -526,8 +615,9 @@ function renderChips() {
   filters.terms.forEach(function (t, i) {
     const chip = el('span', 'chip');
     chip.appendChild(el('span', '', t));
-    const x = el('button', '', '\xd7');
+    const x = el('button');
     x.type = 'button';
+    x.appendChild(icon('close'));
     x.setAttribute('aria-label', 'Remove ' + t);
     x.addEventListener('click', function () { filters.terms.splice(i, 1); renderChips(); onFilterChange(); });
     chip.appendChild(x);
@@ -568,6 +658,9 @@ function buildMulti(key, label, options) {
     d.className = 'ms';
     d.dataset.ms = key;
     host.appendChild(d);
+    // Show the whole list when it opens near the bottom, and close it when Tab leaves it.
+    d.addEventListener('toggle', function () { if (d.open) d.querySelector('.ms-panel').scrollIntoView({ block: 'nearest' }); });
+    d.addEventListener('focusout', function (e) { if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
   }
   const sig = opts.map(function (o) { return o.v + ':' + o.n; }).join('|');
   if (d.dataset.sig !== sig) {
@@ -576,9 +669,12 @@ function buildMulti(key, label, options) {
     const sum = document.createElement('summary');
     sum.appendChild(el('span', 'ms-label', label));
     sum.appendChild(el('span', 'ms-badge'));
+    const chev = icon('chevron');
+    chev.classList.add('chev');
+    sum.appendChild(chev);
     d.appendChild(sum);
     const panel = el('div', 'ms-panel');
-    const clear = el('button', 'ms-clear', 'Clear selection');
+    const clear = el('button', 'ms-clear link', 'Clear selection');
     clear.type = 'button';
     clear.addEventListener('click', function () {
       set.clear();
@@ -621,8 +717,8 @@ function renderFilterUi(papersAll, datasetsAll) {
     formats: ['Format', datasetsAll, formatsOf],
     licenses: ['License', datasetsAll, function (r) { return [licenseOf(r)]; }],
     providers: ['Provider', datasetsAll, function (r) { return [providerOf(r)]; }],
-    dQueries: ['Query', datasetsAll, function (r) { return r.matched_queries || []; }],
-    pQueries: ['Query', papersAll, function (r) { return r.matched_queries || []; }],
+    dQueries: ['Found by', datasetsAll, function (r) { return r.matched_queries || []; }],
+    pQueries: ['Found by', papersAll, function (r) { return r.matched_queries || []; }],
     venues: ['Venue', papersAll, function (r) { return [venueOf(r)]; }]
   };
   Object.keys(defs).forEach(function (k) {
@@ -664,40 +760,45 @@ function render() {
     else if (run.status === 'stopped') pill = ['paused', 'Stopped'];
   }
   $('pill').dataset.state = pill[0];
-  $('pill').textContent = pill[1];
+  setText('pill', pill[1]);
 
   setLocked(active);
-  $('status').hidden = !run;
   $('queueBody').hidden = !run;
   $('queueEmpty').hidden = !!run;
+
+  // Results so far: final (deduplicated) once the run is over.
+  const allRows = getExportRows();
+  const happyEnd = !!run && run.status === 'done' && allRows.length > 0;   // the finished note says it all
+  $('status').hidden = !run || happyEnd;
 
   if (run) {
     const total = run.jobs.length;
     const done = Math.min(run.next, total);
     const pct = run.status === 'done' ? 100 : Math.round(done / total * 100);
+    const ignored = run.ignored ? plural(run.ignored, 'dataset') + ' from other sites left out.' : '';
     $('barFill').style.width = pct + '%';
     $('bar').setAttribute('aria-valuenow', String(pct));
-    $('statusText').textContent = 'Step ' + done + ' of ' + total + ', ' + run.results.length + ' results' +
-      (run.ignored ? ' (' + run.ignored + ' datasets from other sites ignored)' : '');
-    $('statusEta').textContent = (run.status === 'running' && run.phase === 'waiting' && run.nextAt)
-      ? 'Next load in ' + secondsLeft(run) + ' s' : '';
+    setText('statusText', 'Step ' + done + ' of ' + total + ', ' + plural(run.results.length, 'result'));
+    // Always say something while running, so the line keeps its height between waits.
+    setText('statusEta', run.status !== 'running' ? '' :
+      (run.phase === 'waiting' && run.nextAt) ? 'Next page in ' + secondsLeft(run) + ' s' : 'Loading a page');
+    setText('statusNote', ignored);
+    $('statusNote').hidden = !ignored;
 
-    $('problem').hidden = !run.problem;
-    $('problem').textContent = run.problem
-      ? run.problem + '. Solve it in the open search tab, then press Resume.' : '';
+    const info = run.problem ? problemInfo(run.problem) : null;
+    $('problem').hidden = !info;
+    $('problemKind').hidden = !(info && info.check);
+    setText('problemTitle', info ? info.title : '');
+    setText('problemStep', info ? info.step : '');
+
+    $('finished').hidden = !happyEnd;
+    setText('finishedText', happyEnd ? plural(allRows.length, 'unique result') + ' ready to read, filter and export.' + (ignored ? ' ' + ignored : '') : '');
 
     renderQueue(run);
-
-    $('failedList').textContent = '';
-    run.failed.forEach(function (f) {
-      const li = document.createElement('li');
-      li.textContent = '"' + f.query + '" (' + (f.source === 'dataset' ? 'datasets' : 'page ' + f.page) + '): ' + f.reason;
-      $('failedList').appendChild(li);
-    });
+    renderFailed(run);
   }
 
   // Results: only rebuild the list when something actually changed.
-  const allRows = getExportRows();
   const papersAll = allRows.filter(isPaper);
   const datasetsAll = allRows.filter(isDataset);
   // Show the kind that has results if only one does.
@@ -709,35 +810,39 @@ function render() {
 
   $('views').hidden = !(papersAll.length && datasetsAll.length);
   ['papers', 'datasets'].forEach(function (v) {
-    $('view-' + v).setAttribute('aria-selected', String(v === view));
-    $('cnt-v-' + v).textContent = String((v === 'papers' ? papersAll : datasetsAll).length);
+    $('view-' + v).setAttribute('aria-pressed', String(v === view));
+    setText('cnt-v-' + v, String((v === 'papers' ? papersAll : datasetsAll).length));
   });
   $('paperFilters').hidden = view !== 'papers';
   $('dlRow').hidden = view !== 'papers';
   renderFilterUi(papersAll, datasetsAll);
   $('resultsBody').hidden = allRows.length === 0;
   $('resultsEmpty').hidden = allRows.length > 0;
+  const nothingFound = !!run && !active && allRows.length === 0;
+  setText('emptyTitle', nothingFound ? 'This run found nothing' : 'No results yet');
+  setText('emptyText', nothingFound ? 'Try fewer or simpler words in your searches, then start again.'
+    : 'Papers and datasets appear here as soon as the first page is collected.');
 
   const noun = view === 'datasets' ? 'dataset' : 'paper';
-  $('resultCount').textContent = shownAll.length + ' unique ' + noun + (shownAll.length === 1 ? '' : 's');
+  setText('resultCount', plural(shownAll.length, 'unique ' + noun));
   const filtering = hasActiveFilters();
-  $('filterSummary').textContent = filtering ? rows.length + ' of ' + shownAll.length + ' match your search and filters' : '';
+  setText('filterSummary', filtering ? rows.length + ' of ' + plural(shownAll.length, noun) + ' match' : '');
   $('resetFilters').hidden = !filtering;
   const nFilters = activeFilterCount();
-  $('filterBadge').textContent = nFilters ? String(nFilters) : '';
+  setText('filterBadge', nFilters ? String(nFilters) : '');
   $('toggleFilters').dataset.on = nFilters ? '1' : '';
   $('filterSummary').parentElement.hidden = !filtering;
 
   const pdfCount = rows.filter(function (p) { return isPaper(p) && safeUrl(p.pdf_link); }).length;
-  $('dlPdfsLabel').textContent = pdfCount ? 'Download ' + pdfCount + ' PDF' + (pdfCount === 1 ? '' : 's') : 'Download PDFs';
+  setText('dlPdfsLabel', pdfCount ? 'Download ' + plural(pdfCount, 'PDF') : 'No PDF links here');
   $('dlPdfs').disabled = pdfCount === 0;
   const fp = filteredAll.filter(isPaper).length, fd = filteredAll.length - fp;
-  const split = (papersAll.length && datasetsAll.length) ? ' (' + fp + ' papers, ' + fd + ' datasets)' : '';
-  $('exportLabel').textContent = (filteredAll.length === allRows.length ? 'Export all ' + allRows.length : 'Export ' + filteredAll.length + ' matching') + split;
+  const split = (papersAll.length && datasetsAll.length) ? ' (' + plural(fp, 'paper') + ', ' + plural(fd, 'dataset') + ')' : '';
+  setText('exportLabel', !filteredAll.length ? 'Nothing to export' : (filteredAll.length === allRows.length ? 'Export all ' + allRows.length : 'Export ' + filteredAll.length + ' matching') + split);
 
-  // Tab labels: small counts, and a red dot on Progress when the run needs you.
-  $('cnt-progress').textContent = run ? Math.min(run.next, run.jobs.length) + '/' + run.jobs.length : '';
-  $('cnt-results').textContent = allRows.length ? String(allRows.length) : '';
+  // Tab labels: small counts, and a red mark on Progress when the run needs you.
+  setText('cnt-progress', run ? Math.min(run.next, run.jobs.length) + '/' + run.jobs.length : '');
+  setText('cnt-results', allRows.length ? String(allRows.length) : '');
   if (run && run.problem) $('tab-progress').dataset.alert = '1'; else delete $('tab-progress').dataset.alert;
   if (run && run.problem && run.problem !== lastProblem) showTab('progress');   // bring the problem into view
   lastProblem = run ? run.problem : null;
@@ -763,8 +868,8 @@ function updateControls() {
   const fin = finishedWithResults();
   const label = s === 'running' ? 'Pause' : (s === 'paused' ? 'Resume' :
     fin ? (currentTab === 'results' ? 'New collection' : 'Go to Results') : 'Start collecting');
-  $('primaryLabel').textContent = label;
-  $('primaryIcon').setAttribute('href', '#i-' + (s === 'running' ? 'pause' : fin ? (currentTab === 'results' ? 'add' : 'arrow') : 'play'));
+  setText('primaryLabel', label);
+  $('primaryIcon').setAttribute('href', '#i-' + (s === 'running' ? 'pause' : fin ? (currentTab === 'results' ? 'add' : 'next') : 'play'));
   $('primary').disabled = !active && !fin && getQueries().length === 0;
   $('skip').hidden = !(s === 'paused' && currentRun.problem);
   $('stop').hidden = !active;
@@ -793,6 +898,7 @@ function goToPage(delta) {
   shownKey = '';
   render();
   $('results').scrollIntoView({ block: 'start' });
+  $('results').focus({ preventScroll: true });   // the button that was pressed may be disabled now
 }
 $('pagePrev').addEventListener('click', function () { goToPage(-1); });
 $('pageNext').addEventListener('click', function () { goToPage(1); });
@@ -834,7 +940,11 @@ document.addEventListener('click', function (e) {
   document.querySelectorAll('.ms[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') document.querySelectorAll('.ms[open]').forEach(function (d) { d.open = false; });
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.ms[open]').forEach(function (d) {
+    if (d.contains(document.activeElement)) d.querySelector('summary').focus();
+    d.open = false;
+  });
 });
 
 // The side panel's width is set by dragging its edge. For a roomy layout, open the same screen in a tab.
@@ -843,7 +953,33 @@ chrome.tabs.getCurrent(function (tab) {
   if (!tab) $('openTab').hidden = false;
 });
 $('openTab').addEventListener('click', function () { chrome.tabs.create({ url: chrome.runtime.getURL('sidepanel.html') }); });
-$('goSearch').addEventListener('click', function () { showTab('search', true); });
+$('goSearch').addEventListener('click', function () { showTab('search'); $('queries').focus(); });
+
+// ---------- about ----------
+
+$('version').textContent = chrome.runtime.getManifest().version;
+$('openAbout').addEventListener('click', function () { $('about').showModal(); });
+$('closeAbout').addEventListener('click', function () { $('about').close(); });
+// A click on the dimmed area around the dialog lands on the dialog element itself.
+$('about').addEventListener('click', function (e) {
+  const box = $('about').getBoundingClientRect();
+  const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+  if (e.target === $('about') && !inside) $('about').close();
+});
+
+// ---------- thank-you note, shown once after the first export ----------
+
+async function showFeedbackNote() {
+  const data = await chrome.storage.local.get('feedbackNote');
+  if (!data.feedbackNote) $('feedbackNote').hidden = false;
+}
+
+function closeFeedbackNote() {
+  chrome.storage.local.set({ feedbackNote: 'closed' });   // closed or used: never show it again
+  $('feedbackNote').hidden = true;
+}
+$('feedbackClose').addEventListener('click', function () { closeFeedbackNote(); $('exportXlsx').focus(); });
+document.querySelectorAll('#feedbackNote a').forEach(function (a) { a.addEventListener('click', closeFeedbackNote); });
 
 // ---------- PDF download (as ZIP files) ----------
 // PDFs are fetched in parallel, packed into a ZIP and saved as one file through the normal
@@ -855,7 +991,7 @@ const FILE_TIMEOUT_MS = 90000;       // give up on one file after 90 seconds
 const PARALLEL = 4;                  // files fetched at the same time
 const PART_LIMIT = 800 * 1024 * 1024; // start a new ZIP after about 800 MB (keeps memory use sane, avoids the 4 GB ZIP limit)
 const MAX_PER_ZIP = 2000;
-const MAX_PDFS_PER_RUN = 200;        // a deliberate limit: this is a study helper, not a mass downloader
+const MAX_PDFS_PER_RUN = 200;        // a deliberate limit: this is a study helper
 // Only the sites that the PDF links point to are requested, never "all sites".
 function originsFor(papers) {
   const set = new Set();
@@ -909,6 +1045,8 @@ function showDownloadUi() {
   $('dlFill').style.width = pct + '%';
   $('dlProgress').setAttribute('aria-valuenow', String(pct));
   if (running) {
+    // Only the end of the download is read out, not every file.
+    $('dlStatus').setAttribute('aria-live', 'off');
     $('dlStatus').textContent = dl.stage === 'zip' ? 'Packing the ZIP file...' :
       (dl.paused ? 'Paused. ' : '') + dl.done + ' of ' + dl.total + ' (' + pct + '%), ' + mb(dl.bytes) +
       (dl.failed ? ', ' + dl.failed + ' failed' : '');
@@ -956,7 +1094,7 @@ async function runDownloads(papers) {
   showDownloadUi();
   if (failures.length) {
     zip.add('_failed-downloads.txt', new TextEncoder().encode(
-      'These PDFs could not be downloaded automatically (often a login or paywall). Open the links in your browser.\r\n\r\n' + failures.join('\r\n\r\n') + '\r\n'));
+      'These PDFs could not be saved (often because the site asks for a login). Open the links in your browser.\r\n\r\n' + failures.join('\r\n\r\n') + '\r\n'));
   }
   let savedName = '';
   if (dl.saved > 0 || failures.length) savedName = saveZip(zip, part, true);
@@ -964,10 +1102,12 @@ async function runDownloads(papers) {
   dl.active = false;
   dl.stage = '';
   showDownloadUi();
+  $('dlStatus').setAttribute('aria-live', 'polite');
   $('dlStatus').textContent = (dl.stopped ? 'Stopped. ' : 'Finished. ') + dl.saved + ' PDF' + (dl.saved === 1 ? '' : 's') + ' zipped (' + mb(dl.bytes) + ')' +
     (dl.failed ? ', ' + dl.failed + ' failed (listed in _failed-downloads.txt)' : '') +
     (dl.stopped && notDone ? ', ' + notDone + ' not fetched' : '') +
     (savedName ? '. Saved to your Downloads folder.' : '.');
+  if (dl.saved > 0) showFeedbackNote();
   render();
 }
 
@@ -978,12 +1118,12 @@ $('dlPdfs').addEventListener('click', async function () {
   const capped = papers.length > MAX_PDFS_PER_RUN;
   if (capped) papers = papers.slice(0, MAX_PDFS_PER_RUN);
   if (!confirm('Save ' + papers.length + ' PDF' + (papers.length === 1 ? '' : 's') + (capped ? ' (the limit per download; narrow your filters or run again for the rest)' : '') +
-      ' as one ZIP file?\n\nOnly freely available files are saved (no login, no paywall bypass). Copyright stays with the authors and publishers, so use the files for your own study and follow their terms.')) return;
+      ' as one ZIP file?\n\nOnly files that open without a login are saved. Copyright stays with the authors and publishers, so use the files for your own study and follow their terms.')) return;
   // Must be asked straight from the click. Chrome shows its own permission prompt the first time.
   let granted = false;
   try { granted = await chrome.permissions.request({ origins: originsFor(papers) }); } catch (e) { granted = false; }
   if (!granted) {
-    $('dlStatus').textContent = 'Permission is needed to fetch PDFs from publisher sites. Nothing was downloaded.';
+    $('dlStatus').textContent = 'Libroo needs your permission to fetch PDFs from these sites. Nothing was downloaded.';
     return;
   }
   runDownloads(papers);
@@ -1000,13 +1140,18 @@ $('dlStop').addEventListener('click', function () {
 // Final (deduplicated) list if the run is over, otherwise dedupe what we have so far.
 function getFilteredRows() { return applyFilters(getExportRows()); }
 
+let rowsRun = null, rowsCache = [];   // the list for the run we last looked at (the countdown asks every second)
 function getExportRows() {
   if (!currentRun) return [];
-  return currentRun.final || dedupeResults(currentRun.results || []);
+  if (rowsRun !== currentRun) {
+    rowsRun = currentRun;
+    rowsCache = currentRun.final || dedupeResults(currentRun.results || []);
+  }
+  return rowsCache;
 }
 
 // Text that starts with = + - @ can run as a formula when opened in Excel.
-// Scraped text is not trusted, so we put an apostrophe in front of such cells.
+// Text from web pages is not trusted, so we put an apostrophe in front of such cells.
 function safeCell(v) {
   return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v)) ? "'" + v : v;
 }
@@ -1051,6 +1196,7 @@ $('exportJson').addEventListener('click', function () {
   else payload = groups.length ? groups[0].rows : [];
   const name = groups.length === 1 ? 'research-' + groups[0].name : 'research-results';
   download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), name + '-' + stamp() + '.json');
+  showFeedbackNote();
 });
 
 $('exportCsv').addEventListener('click', function () {
@@ -1064,6 +1210,7 @@ $('exportCsv').addEventListener('click', function () {
     const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     setTimeout(function () { download(blob, 'research-' + g.name + '-' + stamp() + '.csv'); }, i * 400);
   });
+  showFeedbackNote();
 });
 
 $('exportXlsx').addEventListener('click', function () {
@@ -1076,6 +1223,7 @@ $('exportXlsx').addEventListener('click', function () {
   const bytes = XLSX.write(book, { bookType: 'xlsx', type: 'array' });
   download(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
            'research-results-' + stamp() + '.xlsx');
+  showFeedbackNote();
 });
 
 // ---------- start up ----------
