@@ -243,7 +243,7 @@
       </ol>
     </div>
     <div class="floater">
-      <img src="docs/branding/libroo/libroo-float.svg" alt="Libroo, a lavender otter with round glasses, floating on his back and holding a page in both paws" width="392" height="180" fetchpriority="high">
+      <img src="docs/branding/libroo/libroo-float.svg" alt="Libroo, a lavender otter with round glasses, floating on his back and holding a page" width="430" height="184" fetchpriority="high">
     </div>
     <div class="tidy">
       <p class="label">One tidy list <b id="count">5 results</b></p>
@@ -470,13 +470,13 @@
     searches.forEach(function (s, i) { status(i, 'later', 'Waiting'); });
     reveal(0);
   }
-  // A small page floats from the search to Libroo's paws.
+  // A small page floats from the search to the page Libroo holds.
   function send(i) {
     var from = searches[i].getBoundingClientRect(), to = floater.getBoundingClientRect(), box = stage.getBoundingClientRect();
     drop = document.createElement('i');
     drop.className = 'drop';
     stage.appendChild(drop);
-    var x1 = from.right - box.left - 30, y1 = from.top - box.top, x2 = to.left - box.left + to.width * 0.55, y2 = to.top - box.top + to.height * 0.35;
+    var x1 = from.right - box.left - 30, y1 = from.top - box.top, x2 = to.left - box.left + to.width * 0.45, y2 = to.top - box.top + to.height * 0.48;
     var move = drop.animate([
       { transform: 'translate(' + x1 + 'px,' + y1 + 'px) rotate(-10deg)' },
       { transform: 'translate(' + (x1 + x2) / 2 + 'px,' + (Math.min(y1, y2) - 40) + 'px) rotate(8deg)' },
