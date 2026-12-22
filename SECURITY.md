@@ -8,7 +8,7 @@ This is a small personal project, so replies can take a few days.
 
 ## What the extension can and cannot do
 
-- It talks only to `https://scholar.google.com/*`. It makes no other network requests and has no server or account system.
+- It contacts Google Scholar and Google Dataset Search, and, only when you press Download PDFs and agree, the sites that host those PDFs. It has no server or account system.
 - Results, queries and settings stay in `chrome.storage.local` on your own machine until you clear them.
 - It holds no secrets or API keys, and the code loads no remote scripts.
 - Permissions: `storage`, `alarms`, `notifications` and `sidePanel`, plus host access to Google Scholar and Google Dataset Search, and optional access to PDF sites that is asked for only when you press Download PDFs.
