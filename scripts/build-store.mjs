@@ -75,7 +75,7 @@ const PICTURES = {
     text('left:590px;top:130px;width:610px', 'One page at a time, with a calm pause', 'Pause, resume or stop when you like. If Google shows a check, Libroo stops and asks you.') +
     otter('waiting', 'left:690px;bottom:24px;width:370px')],
   'docs/store/screenshot-4.png': [1280, 800, ground('body', 'left:0;top:0;bottom:0;width:640px') +
-    text('left:72px;top:210px;width:500px', 'Filter first, then save what you see', 'By year, venue, format, license and more.', chips(['XLSX', 'CSV', 'JSON'])) +
+    text('left:72px;top:210px;width:500px', 'Filter first, then save the matches', 'By year, venue, format, license and more.', chips(['XLSX', 'CSV', 'JSON'])) +
     panel('filters', 'right:98px;top:40px;width:400px')],
   'docs/store/screenshot-5.png': [1280, 800, floor + panel('dark', 'left:96px;top:40px;width:400px') + lockup(true, 'left:586px;top:92px;height:84px') +
     text('left:590px;top:230px;width:600px', 'Your searches stay in your browser', 'No account, no server, no analytics. And a dark mode for late reading.') +

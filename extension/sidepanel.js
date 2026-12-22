@@ -407,7 +407,10 @@ $('primary').addEventListener('click', function () {
   } else startRun();
 });
 $('skip').addEventListener('click', function () { send('SKIP'); });
-$('stop').addEventListener('click', function () { send('STOP'); });
+$('stop').addEventListener('click', async function () {
+  await send('STOP');
+  $('primary').focus();   // Stop is hidden now, so keep the keyboard in the footer
+});
 
 // Clearing needs two clicks so nobody wipes results by accident.
 let clearTimer = null;
@@ -425,6 +428,7 @@ $('clear').addEventListener('click', async function () {
   }
   disarmClear();
   await send('CLEAR');
+  $('tab-results').focus();
 });
 
 // ---------- drawing the screen ----------
@@ -819,9 +823,17 @@ function render() {
   $('resultsBody').hidden = allRows.length === 0;
   $('resultsEmpty').hidden = allRows.length > 0;
   const nothingFound = !!run && !active && allRows.length === 0;
-  setText('emptyTitle', nothingFound ? 'This run found nothing' : 'No results yet');
-  setText('emptyText', nothingFound ? 'Try fewer or simpler words in your searches, then start again.'
-    : 'Papers and datasets appear here as soon as the first page is collected.');
+  let emptyTitle = 'No results yet', emptyText = 'Papers and datasets appear here as soon as the first page is collected.';
+  if (nothingFound && run.next === 0) {
+    emptyTitle = 'Stopped before the first page';
+    emptyText = 'Nothing was searched yet. Start again when you are ready.';
+  } else if (nothingFound) {
+    emptyTitle = 'This run found nothing';
+    emptyText = run.ignored ? 'All datasets came from sites outside your list. Edit the list in Settings, or turn that setting off.'
+      : 'Try fewer or simpler words in your searches, then start again.';
+  }
+  setText('emptyTitle', emptyTitle);
+  setText('emptyText', emptyText);
 
   const noun = view === 'datasets' ? 'dataset' : 'paper';
   setText('resultCount', plural(shownAll.length, 'unique ' + noun));
@@ -971,11 +983,12 @@ $('about').addEventListener('click', function (e) {
 
 async function showFeedbackNote() {
   const data = await chrome.storage.local.get('feedbackNote');
-  if (!data.feedbackNote) $('feedbackNote').hidden = false;
+  if (data.feedbackNote) return;
+  $('feedbackNote').hidden = false;
+  chrome.storage.local.set({ feedbackNote: 'shown' });   // one time only, even if it is ignored
 }
 
 function closeFeedbackNote() {
-  chrome.storage.local.set({ feedbackNote: 'closed' });   // closed or used: never show it again
   $('feedbackNote').hidden = true;
 }
 $('feedbackClose').addEventListener('click', function () { closeFeedbackNote(); $('exportXlsx').focus(); });
@@ -1036,6 +1049,8 @@ async function fetchPdf(url) {
 
 function showDownloadUi() {
   const running = dl.active;
+  const before = document.activeElement || document.body;
+  if (before !== document.body) dl.focused = $('dlRow').contains(before);
   $('dlPdfs').hidden = running;
   $('dlPause').hidden = !running || dl.stage !== 'fetch';
   $('dlStop').hidden = !running || dl.stage !== 'fetch';
@@ -1051,6 +1066,10 @@ function showDownloadUi() {
       (dl.paused ? 'Paused. ' : '') + dl.done + ' of ' + dl.total + ' (' + pct + '%), ' + mb(dl.bytes) +
       (dl.failed ? ', ' + dl.failed + ' failed' : '');
   }
+  // The pressed button may be hidden now: move the keyboard to the one that took its place.
+  const at = document.activeElement || document.body;
+  const next = running ? $('dlPause') : $('dlPdfs');
+  if (dl.focused && !next.hidden && (at === document.body || at.hidden)) next.focus();
 }
 
 function saveZip(zip, part, last) {

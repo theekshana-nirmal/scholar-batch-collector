@@ -4,13 +4,13 @@
 Libroo Research Collector
 
 ## Short description (manifest, max 132 characters)
-Collect, filter and export your own Google Scholar and Dataset Search results. Not affiliated with Google.
+Run your list of searches on Google Scholar and Dataset Search, one at a time, then filter and export. Not affiliated with Google.
 
 ## Single purpose
 Collect and organize search results for study. Users run their own list of queries on Google Scholar and Dataset Search, then filter and export the results.
 
 ## Detailed description
-Libroo turns your list of searches into one tidy list of results. Type or import your queries, and Libroo runs them one at a time in a normal browser tab, with a pause between page loads, then gathers the first results into one list without duplicates. You can search within the list, filter by year, venue, format, license and more, and export what you see as XLSX, CSV or JSON. If a paper has a freely available PDF, you can save the PDFs that match your filters as one ZIP file.
+Libroo turns your list of searches into one tidy list of results. Type or import your queries, and Libroo runs them one at a time in a normal browser tab, with a pause between page loads, then gathers the first results into one list without duplicates. You can search within the list, filter by year, venue, format, license and more, and export the matches as XLSX, CSV or JSON. If a paper has a freely available PDF, you can save the PDFs that match your filters as one ZIP file.
 
 It is built for small, personal searches. It works slowly on purpose and stops and asks you if Google shows a check. Nothing is sent to any server: your queries and results stay in your browser.
 

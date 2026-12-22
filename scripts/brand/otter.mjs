@@ -86,7 +86,7 @@ export const props = {
     `<path d="M0 30V${end}" stroke="${C.ink}" stroke-width="17" stroke-linecap="round"/><path d="M0 40V${end}" stroke="${C.sun}" stroke-width="8" stroke-linecap="round"/>` +
     `<circle r="25" fill="${C.paper}" stroke="${C.ink}" stroke-width="${6 + 2 * W}"/><circle r="25" fill="none" stroke="${C.deep}" stroke-width="6"/>` +
     (eye || `<path d="M-12-4Q-10-12-3-13" fill="none" stroke="${C.body}" stroke-width="5" stroke-linecap="round"/>`)),
-  mug: (x, y) => g(x, y, 0, shape('M-24-18H24V8Q24 21 11 21H-11Q-24 21-24 8Z', C.sun) + line('M-7-28Q-11-33-7-38M7-28Q3-33 7-38')),
+  mug: (x, y) => g(x, y, 0, shape('M-38-18H38Q37 21 13 21H-13Q-37 21-38-18Z', C.sun) + line('M-7-28Q-11-33-7-38M7-28Q3-33 7-38')),
   question: (x, y, rot) => g(x, y, rot, [[C.ink, 16], [C.sun, 7.5]].map(([c, w]) => `<path d="M-11-14Q-10-26 1-26Q13-26 13-15Q13-7 5-3Q1 0 1 7M1 20V20.100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')),
   bang: (x, y, rot) => g(x, y, rot, [[C.ink, 18], [C.sun, 9]].map(([c, w]) => `<path d="M0-24V2M0 20V20.100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')),
   ticks: (x, y, rot) => g(x, y, rot, line('M-12 0L-16-8M0-4V-14M12 0L16-8'))
@@ -101,11 +101,11 @@ export const MOODS = {
   welcome: P({ tilt: -4, mouth: 'open', front: [[-1, [-60, 134], -1]], back: [[1, [99, 44], 1]], extra: props.ticks(122, 14, 40) }),
   searching: P({ halfWhiskers: true, eyes: ['open', 'squint'], mouth: 'flat', front: [[1, [60, 134], 1]], over: [[-1, [-72, 45], 1]],
     heldOver: props.glass(-33, -5, 38, `<g transform="rotate(-38)"><ellipse rx="10.500" ry="12.500" fill="${C.ink}"/><circle cx="4" cy="-5" r="3.600" fill="${C.white}"/></g>`, 64) }),
-  working: P({ gaze: [1, 4], held: props.page(3, 92, 12) + props.page(-1, 104, -5), front: [[-1, [-32, 130], -1], [1, [32, 131], 1]] }),
+  working: P({ gaze: [1, 4], held: g(0, 93, 9, shape('M-19-29H19Q23-29 23-25V29H-23V-25Q-23-29-19-29Z', C.white)) + props.page(-1, 104, -5), front: [[-1, [-32, 130], -1], [1, [32, 131], 1]] }),
   waiting: P({ eyes: ['rest', 'rest'], held: props.mug(0, 108), front: [[-1, [-31, 116], -1], [1, [31, 116], 1]] }),
   'needs-you': P({ gaze: [3, -1], brows: 'up', mouth: 'flat', front: [[-1, [-60, 134], -1]], back: [[1, [98, 46], 1]], extra: props.bang(110, -14, 8) }),
   success: P({ at: [0, -3], eyes: ['happy', 'happy'], mouth: 'open', back: [[-1, [-100, 56], -1], [1, [101, 60], 1]], heldBack: props.page(108, 25, 9, 'tick') }),
-  confused: P({ halfWhiskers: true, at: [4, 2], tilt: 9, brows: 'worried', mouth: 'wobble', gaze: [4, -2], front: [[1, [60, 134], 1]], over: [[-1, [-64, 16], 1]], extra: props.question(96, -50, 12) }),
+  confused: P({ halfWhiskers: true, at: [4, 2], tilt: 9, brows: 'worried', mouth: 'wobble', gaze: [4, -2], front: [[1, [60, 134], 1]], over: [[-1, [-70, 18], 1]], extra: props.question(96, -50, 12) }),
   sorry: P({ at: [0, 9], tilt: -3, brows: 'worried', mouth: 'frown', gaze: [0, 4], front: [[-1, [-15, 118], -1], [1, [15, 118], 1]] })
 };
 

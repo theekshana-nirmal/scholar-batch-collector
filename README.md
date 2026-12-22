@@ -35,7 +35,7 @@ A Chrome and Edge side panel extension that runs a list of searches for you, one
 - Can keep only datasets from a list of sites that you can edit, and can skip a failed page instead of pausing.
 - Keeps your results until you clear them with the Clear results button.
 
-It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
+It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). During a run, its progress shows at the top of every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
 
 ## Install
 
@@ -66,7 +66,7 @@ Only try a longer list or 20 results per search once this works.
 
 ## Importing a sheet of queries
 
-You do not need a file at all, because you can type searches straight into the text box. To import a list, the easiest route is the template. In the panel, click Excel template (or CSV template), fill in the `query` column, then drop the file onto the import box.
+You do not need a file at all, because you can type searches straight into the text box. To import a list, the easiest route is the template. In the panel, click Excel or CSV next to "Templates", fill in the `query` column, then drop the file onto the import box.
 
 - Excel files (.xlsx, .xls) use the sheet named Queries, or the first sheet if there is no such name.
 - CSV files use the column headed `query`. Without that header, the first column is used.
@@ -90,7 +90,7 @@ The "published since" year is added to every search for you, so you do not need 
 
 The panel switches to the Progress tab when you start, and again if Scholar asks for a check.
 
-The queue shows each search with its state: waiting, in progress (highlighted), finished with its paper and dataset counts, or "Needs you" when there is a problem. Pages that were skipped after a problem are listed under the queue. The status bar at the top stays visible on every tab, and the Progress tab shows a dot if the run needs you.
+The queue shows each search with its state: waiting, in progress (highlighted), finished with its paper and dataset counts, or "Needs you" when there is a problem. Pages that were skipped after a problem are listed under the queue. During a run, the progress bar at the top shows on every tab, and the Progress tab shows a red "!" if the run needs you.
 
 Progress is saved to the browser's local storage after every page. Closing the panel, a sleeping background worker or a crash does not lose results. The text you typed and your settings are saved too.
 
@@ -100,7 +100,7 @@ Open the Results tab to see the papers, export them, or clear them. Results stay
 
 ### CAPTCHA, empty pages and errors
 
-If Scholar shows a CAPTCHA, an "unusual traffic" page, or a page with no results, the run pauses straight away. You get a ! badge, a notification, and a note in the panel that says what to do next.
+If Scholar shows a CAPTCHA, an "unusual traffic" page, or a page with no results, the run pauses straight away. (If you chose "Skip it and carry on", an empty page is skipped, and the run pauses only when several pages in a row have a problem.) You get a ! badge, a notification, and a note in the panel that says what to do next.
 
 The extension never tries to solve or get around a check. Solve it yourself in the Scholar tab, then press Resume. It retries the same page. Press Skip page to give up on a page, for example when a search really has fewer than 10 results. Every problem is listed with its query, page and reason.
 
@@ -119,7 +119,7 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 The CSV starts with a UTF-8 byte order mark, so CSV files open correctly in Excel, including text in other languages. You can export during a run, and the file then holds what has been collected so far.
 
-The Datasets view works the same way. Here a file-format filter is on, so only the matching datasets are listed, and the export label shows what would be saved.
+The Datasets view works the same way. The label above the export buttons always shows what would be saved.
 
 ## Project layout
 
@@ -183,7 +183,7 @@ This project exists to show how a Manifest V3 extension, a side panel, alarms an
 
 See [PRIVACY.md](PRIVACY.md) for the full policy.
 
-Everything stays in your browser. The extension talks only to Google Scholar and Google Dataset Search (plus, if you press Download PDFs, the sites hosting those PDFs, after Chrome asks your permission), has no server and no analytics, and stores queries and results in the browser's local storage until you clear them. It asks for no account and no API key.
+Everything stays in your browser. The extension talks only to Google Scholar and Google Dataset Search (plus, if you press Download PDFs, the sites hosting those PDFs, after Chrome asks your permission), has no server and no analytics, and stores queries and results in the browser's local storage. Clear results deletes the results, and uninstalling removes everything. It asks for no account and no API key.
 
 ## Security
 
