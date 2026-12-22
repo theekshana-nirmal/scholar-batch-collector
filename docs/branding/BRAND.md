@@ -19,6 +19,8 @@ Every file in `docs/branding/libroo/`, `extension/images/`, `extension/icons/` a
 A chubby lavender otter with round navy glasses, small ears, whiskers and a curved tail. The full figure may hold a magnifying glass. The icon is the head only: glasses, never a magnifying glass.
 
 1. One construction for every mood: same body, same arm length, same face parts.
+   Arms grow from the sides of the body, narrow to the wrist and end in a paw with fingers.
+   A paw closes over whatever he holds: draw the arm, then the thing, then the paw.
 2. One navy outline, 4.5 units, round ends. Flat fills, no gradients or shadows.
 3. Eyes, brows and mouth show the feeling. At most one prop and one mark beside the body.
 4. Yellow is for the prop or the mark only.
@@ -27,6 +29,7 @@ A chubby lavender otter with round navy glasses, small ears, whiskers and a curv
 | File | Mood | Use |
 | --- | --- | --- |
 | `libroo-full` | Holding the glass and a page | Website, posts, banners |
+| `libroo-float` | On his back in the water, holding the list | Website hero |
 | `libroo-ready` | Calm | Neutral moments |
 | `libroo-welcome` | Waving | First use |
 | `libroo-searching` | Looking through the glass | No results yet, page not found |
