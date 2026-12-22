@@ -8,7 +8,8 @@ export const C = {
 const W = 4.5;              // the one outline weight
 const RIM = 9;              // pale rim, so the dark outline survives on dark backgrounds
 const BONE = 36;            // both halves of an arm keep this length
-const ARM = 25;             // arm thickness without its outline
+const SHOULDER = [40, 74];  // on the side of the body, so an arm grows out of its edge
+const THICK = 30, WRIST = 25;   // an arm narrows a little from the shoulder to its rounded end
 
 const HEAD = 'M-64 8C-64-34-38-62 0-62C38-62 64-34 64 8C64 37 36 51 0 51C-36 51-64 37-64 8Z';
 const BODY = 'M-38 38C-55 62-62 98-62 128C-62 158-44 170 0 170C44 170 62 158 62 128C62 98 55 62 38 38Z';
@@ -56,23 +57,58 @@ function head(p, id) {
 }
 
 // ---------- arms: two bones of fixed length, so no pose can stretch one ----------
-function armPath(side, hand, bend) {
-  const s = [side * 38, 78];
-  let dx = hand[0] - s[0], dy = hand[1] - s[1], d = Math.hypot(dx, dy);
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const pt = v => v.map(r1).join(' ');
+const poly = list => 'M' + list.map(pt).join('L');
+
+// Points along the middle of one arm: a smooth curve from shoulder to wrist, bowed at the elbow.
+function bones(s, hand, bend) {
+  const dx = hand[0] - s[0], dy = hand[1] - s[1], d = Math.hypot(dx, dy);
   if (d > BONE * 2 + 0.01) throw new Error(`Hand out of reach: ${hand} (${r1(d)})`);
-  const h = Math.sqrt(Math.max(0, BONE * BONE - d * d / 4));
-  const e = [(s[0] + hand[0]) / 2 + bend * h * dy / d, (s[1] + hand[1]) / 2 - bend * h * dx / d];
-  const at = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const p = at(s, e, 0.15), q = at(e, hand, 0.85), f = v => v.map(r1).join(' ');
-  const l = Math.hypot(e[0] - s[0], e[1] - s[1]), n = [(s[1] - e[1]) / l, (e[0] - s[0]) / l], o = (ARM + W) / 2;
-  return { d: `M${f(s)}L${f(p)}Q${f(e)} ${f(q)}L${f(hand)}`, ends: [1, -1].map(k => [s[0] + k * o * n[0], s[1] + k * o * n[1]].map(r1)) };
+  // How far the elbow bows out. The second limit keeps the curve wider than the arm,
+  // so the inner outline can never fold back on itself.
+  const bow = Math.min(0.7 * Math.sqrt(Math.max(0, BONE * BONE - d * d / 4)), d * d / 150);
+  const c = [(s[0] + hand[0]) / 2 + bend * 2 * bow * dy / d, (s[1] + hand[1]) / 2 - bend * 2 * bow * dx / d];
+  return Array.from({ length: 25 }, (_, i) => lerp(lerp(s, c, i / 24), lerp(c, hand, i / 24), i / 24));
 }
-const arm = a => {
-  const { d, ends } = armPath(...a), [x, y] = a[1];
-  return `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="${ARM + 2 * W}" stroke-linejoin="round"/><path d="M${x} ${y}h.1" stroke="${C.ink}" stroke-width="${ARM + 2 * W}" stroke-linecap="round"/>` +
-    ends.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${W / 2}" fill="${C.ink}"/>`).join('') +
-    `<path d="${d}" fill="none" stroke="${C.body}" stroke-width="${ARM}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// Half the body's width at height y, read off the right side of BODY.
+const edgeX = y => {
+  const bez = (t, a, b, c, d) => (1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t ** 3 * d;
+  let t = 0;
+  while (t < 1 && bez(t, 38, 62, 98, 128) < y) t += 0.01;
+  return bez(t, 38, 55, 62, 62);
 };
+
+// One arm is one smooth shape with a rounded end: no paw, no fingers.
+// side: -1 left, 1 right. hand: the middle of the rounded end. bend: which way the elbow points.
+// o.open: how far along the arm the inner outline begins, so the arm blends into the body.
+function arm([side, hand, bend, o = {}]) {
+  let from = [side * SHOULDER[0], SHOULDER[1]], mid = bones(from, hand, bend);
+  // o.tip draws only the end of the arm, to wrap it over something held in front of an arm that comes from behind.
+  // A front arm starts exactly on the body's edge, so its outer line carries straight on from the body line.
+  for (let i = 0; o.open && i < 4; i++) {
+    const [a, b] = mid, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l;   // then step out to the arm's outer edge
+    const ex = a[0] + side * Math.abs(ty) * THICK / 2, ey = a[1] - side * Math.sign(ty || 1) * tx * THICK / 2;
+    from = [from[0] + side * edgeX(ey) - ex, from[1]];
+    mid = bones(from, hand, bend);
+  }
+  const start = Math.round((o.tip || 0) * (mid.length - 1)), whole = mid.length - 1;
+  mid = mid.slice(start);
+  const n = mid.length - 1;
+  const edge = k => mid.map((c, i) => {
+    const a = mid[Math.max(0, i - 1)], b = mid[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const w = (THICK + (WRIST - THICK) * (i + start) / whole) / 2;
+    return [c[0] - k * w * (b[1] - a[1]) / l, c[1] + k * w * (b[0] - a[0]) / l];
+  });
+  const one = edge(1), two = edge(-1);
+  const oneIsInner = Math.abs(one[4][0]) < Math.abs(two[4][0]);
+  const skip = Math.round((o.open || 0) * n), less = 0;
+  const tip = `A${WRIST / 2} ${WRIST / 2} 0 0 0 ${pt(two[n])}`;
+  const outline = poly(one.slice(oneIsInner ? skip : less)) + tip + 'L' + two.slice(oneIsInner ? less : skip, n).reverse().map(pt).join('L');
+  return `<path d="${poly(one)}${tip}L${two.slice().reverse().map(pt).join('L')}Z" fill="${C.body}"/>` + line(outline);
+}
 
 // ---------- props ----------
 const g = (x, y, rot, s) => `<g transform="translate(${x} ${y}) rotate(${rot})">${s}</g>`;
@@ -86,27 +122,37 @@ export const props = {
     `<path d="M0 30V${end}" stroke="${C.ink}" stroke-width="17" stroke-linecap="round"/><path d="M0 40V${end}" stroke="${C.sun}" stroke-width="8" stroke-linecap="round"/>` +
     `<circle r="25" fill="${C.paper}" stroke="${C.ink}" stroke-width="${6 + 2 * W}"/><circle r="25" fill="none" stroke="${C.deep}" stroke-width="6"/>` +
     (eye || `<path d="M-12-4Q-10-12-3-13" fill="none" stroke="${C.body}" stroke-width="5" stroke-linecap="round"/>`)),
-  mug: (x, y) => g(x, y, 0, shape('M-38-18H38Q37 21 13 21H-13Q-37 21-38-18Z', C.sun) + line('M-7-28Q-11-33-7-38M7-28Q3-33 7-38')),
+  mug: (x, y) => g(x, y, 0, shape('M-29-19H29V12Q29 22 19 22H-19Q-29 22-29 12Z', C.sun) + line('M-7-28Q-11-33-7-38M7-28Q3-33 7-38')),
   question: (x, y, rot) => g(x, y, rot, [[C.ink, 16], [C.sun, 7.5]].map(([c, w]) => `<path d="M-11-14Q-10-26 1-26Q13-26 13-15Q13-7 5-3Q1 0 1 7M1 20V20.100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')),
   bang: (x, y, rot) => g(x, y, rot, [[C.ink, 18], [C.sun, 9]].map(([c, w]) => `<path d="M0-24V2M0 20V20.100" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')),
   ticks: (x, y, rot) => g(x, y, rot, line('M-12 0L-16-8M0-4V-14M12 0L16-8'))
 };
 
 // ---------- moods ----------
-// arms: [side, hand, bend]. back = behind the body, front = over the body, over = over the head too.
+// back = behind the body, front = over the body, over = over the head too.
+// Each layer is drawn as what it holds, then the arms, so nothing floats.
 const P = (o) => Object.assign({ at: [0, 0], tilt: 0, back: [], front: [], over: [], held: '', heldBack: '', heldOver: '', extra: '' }, o);
+// Arms hang from the side of the body: the outer line carries on from the body line, the inner one starts lower.
+const HANG = side => [side, [side * 58, 130], 0, { open: 0.3 }];
+// Raised arms come from behind the body, long and only slightly bowed, elbow low.
+const RAISE = (side, hand) => [side, hand, -side * 0.35];
+// Holding: the arm comes forward from the side, elbow out.
+const HOLD = (side, hand) => [side, hand, side * 0.5, { open: 0.38 }];
 export const MOODS = {
-  full: P({ back: [[-1, [-93, 98], -1]], heldBack: props.glass(-117, 41, -23), front: [[1, [25, 126], 1]], held: props.page(-1, 105, 8) }),
-  ready: P({ front: [[-1, [-60, 134], -1], [1, [60, 134], 1]] }),
-  welcome: P({ tilt: -4, mouth: 'open', front: [[-1, [-60, 134], -1]], back: [[1, [99, 44], 1]], extra: props.ticks(122, 14, 40) }),
-  searching: P({ halfWhiskers: true, eyes: ['open', 'squint'], mouth: 'flat', front: [[1, [60, 134], 1]], over: [[-1, [-72, 45], 1]],
-    heldOver: props.glass(-33, -5, 38, `<g transform="rotate(-38)"><ellipse rx="10.500" ry="12.500" fill="${C.ink}"/><circle cx="4" cy="-5" r="3.600" fill="${C.white}"/></g>`, 64) }),
-  working: P({ gaze: [1, 4], held: g(0, 93, 9, shape('M-19-29H19Q23-29 23-25V29H-23V-25Q-23-29-19-29Z', C.white)) + props.page(-1, 104, -5), front: [[-1, [-32, 130], -1], [1, [32, 131], 1]] }),
-  waiting: P({ eyes: ['rest', 'rest'], held: props.mug(0, 108), front: [[-1, [-31, 116], -1], [1, [31, 116], 1]] }),
-  'needs-you': P({ gaze: [3, -1], brows: 'up', mouth: 'flat', front: [[-1, [-60, 134], -1]], back: [[1, [98, 46], 1]], extra: props.bang(110, -14, 8) }),
-  success: P({ at: [0, -3], eyes: ['happy', 'happy'], mouth: 'open', back: [[-1, [-100, 56], -1], [1, [101, 60], 1]], heldBack: props.page(108, 25, 9, 'tick') }),
-  confused: P({ halfWhiskers: true, at: [4, 2], tilt: 9, brows: 'worried', mouth: 'wobble', gaze: [4, -2], front: [[1, [60, 134], 1]], over: [[-1, [-70, 18], 1]], extra: props.question(96, -50, 12) }),
-  sorry: P({ at: [0, 9], tilt: -3, brows: 'worried', mouth: 'frown', gaze: [0, 4], front: [[-1, [-15, 118], -1], [1, [15, 118], 1]] })
+  full: P({ back: [[-1, [-90, 98], -0.4]], heldBack: props.glass(-119, 49, -24),
+    front: [HOLD(1, [24, 116])], held: props.page(-8, 106, 7) }),
+  ready: P({ front: [HANG(-1), HANG(1)] }),
+  welcome: P({ tilt: -4, mouth: 'open', front: [HANG(-1)], back: [RAISE(1, [94, 42])], extra: props.ticks(124, 8, 40) }),
+  searching: P({ halfWhiskers: true, eyes: ['open', 'squint'], mouth: 'flat', front: [HANG(1)], back: [[-1, [-80, 60], 0.6]], over: [[-1, [-80, 60], 0.6, { tip: 0.6 }]],
+    heldOver: props.glass(-33, -5, 38, `<g transform="rotate(-38)"><ellipse rx="10.500" ry="12.500" fill="${C.ink}"/><circle cx="4" cy="-5" r="3.600" fill="${C.white}"/></g>`, 80) }),
+  working: P({ gaze: [1, 4], held: props.page(0, 110, -5),
+    front: [HOLD(-1, [-29, 119]), HOLD(1, [28, 121])] }),
+  waiting: P({ eyes: ['rest', 'rest'], held: props.mug(0, 107), front: [HOLD(-1, [-39, 118]), HOLD(1, [39, 118])] }),
+  'needs-you': P({ gaze: [3, -1], brows: 'up', mouth: 'flat', front: [HANG(-1)], back: [RAISE(1, [94, 42])], extra: props.bang(118, -14, 8) }),
+  success: P({ at: [0, -3], eyes: ['happy', 'happy'], mouth: 'open', back: [RAISE(-1, [-94, 42]), RAISE(1, [94, 42])], heldBack: props.page(116, 14, 9, 'tick') }),
+  confused: P({ at: [4, 2], tilt: 9, brows: 'worried', mouth: 'wobble', gaze: [4, -2], front: [HANG(-1), HANG(1)], extra: props.question(96, -50, 12) }),
+  sorry: P({ at: [0, 9], tilt: -3, brows: 'worried', mouth: 'frown', gaze: [0, 4],
+    front: [HOLD(-1, [-12, 116]), HOLD(1, [12, 116])] })
 };
 
 const plainStroke = s => s.replace(/<clipPath.*?<\/clipPath>/g, '').replace(/ clip-path="[^"]*"/g, '');
@@ -118,19 +164,22 @@ function rim(s) {
     .replace(/<ellipse cy="36"[^>]*>/g, '') + '</g>';
 }
 
+// What he holds is drawn first, then the arms, so the rounded ends lie over its edge.
+const layer = (arms, held) => held + arms.map(arm).join('');
+
+const torso = () => `<path d="${BODY}" fill="${C.body}"/><ellipse cy="121" rx="32" ry="41" fill="${C.soft}"/>` + line(BODY);
+const feet = [-36, 36].map(x => `<ellipse cx="${x}" cy="170" rx="24" ry="10.500" fill="${C.body}" stroke="${C.ink}" stroke-width="${W}"/>`).join('');
 export function figure(name) {
   const p = MOODS[name];
-  return shape(TAIL, C.body) + p.heldBack + p.back.map(arm).join('') +
-    `<path d="${BODY}" fill="${C.body}"/><ellipse cy="116" rx="39" ry="47" fill="${C.soft}"/>` + line(BODY) +
-    [-36, 36].map(x => `<ellipse cx="${x}" cy="170" rx="24" ry="10.500" fill="${C.body}" stroke="${C.ink}" stroke-width="${W}"/>`).join('') +
-    p.held + p.front.map(arm).join('') + head(p, 'h-' + name) + p.heldOver + p.over.map(arm).join('') + p.extra;
+  const base = shape(TAIL, C.body) + layer(p.back, p.heldBack) + torso() + feet;
+  return base + layer(p.front, p.held) + head(p, 'h-' + name) + layer(p.over, p.heldOver) + p.extra;
 }
 
 const doc = (vb, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${title}">${body.replace(/(\.\d)0+(?=\D)/g, '$1')}</svg>\n`;
 
 export function moodSvg(name) {
-  const f = figure(name);
-  return doc('-160 -92 320 284', 'Libroo the otter: ' + name.replace('-', ' '), rim(f) + f);
+  const f = figure(name), art = rim(f) + f, label = 'Libroo the otter: ' + name.replace('-', ' ');
+  return doc('-160 -92 320 284', label, art);
 }
 const face = (p = {}) => head(P(p), 'h');
 export function headSvg() { const f = face(); return doc('-86 -72 172 134', 'Libroo', rim(f) + f); }
