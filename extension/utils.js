@@ -1,5 +1,5 @@
 // utils.js
-// Small helper functions shared by the content script, background worker and popup.
+// Small helper functions shared by the content script, background worker and panel.
 // They are plain functions with no Chrome APIs, so they are easy to test.
 
 // Tidy a piece of text: remove invisible characters, fix odd spaces, collapse whitespace.

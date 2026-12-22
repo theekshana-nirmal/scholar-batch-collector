@@ -1,30 +1,33 @@
 <p align="center">
-  <img src="docs/branding/logo-banner.webp" alt="Research Discovery Collector" width="640">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/branding/libroo/libroo-lockup-dark.svg">
+    <img src="docs/branding/libroo/libroo-lockup.svg" alt="Libroo by theenix" width="380">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1a73e8"></a>
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-188038">
-  <img alt="Chrome and Edge" src="https://img.shields.io/badge/Chrome%20%7C%20Edge-side%20panel-5f6368">
-  <img alt="Educational use" src="https://img.shields.io/badge/use-educational%20only-f9ab00">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-AB9CFF?labelColor=1E293B"></a>
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-AB9CFF?labelColor=1E293B">
+  <img alt="Chrome and Edge" src="https://img.shields.io/badge/Chrome%20%7C%20Edge-side%20panel-AB9CFF?labelColor=1E293B">
 </p>
 
-# Research Discovery Collector
+# Libroo Research Collector
+
+A free, open source side panel by [theenix](https://theenix.com) that turns your list of searches into one tidy list of results. It was called Research Discovery Collector before version 2.
 
 > **For education and personal study only.** This is a learning project, not a product. It is not affiliated with Google, and it is not meant for commercial use or bulk data collection. See [Intended use and disclaimer](#intended-use-and-disclaimer) before you run it.
 
 A Chrome and Edge side panel extension that runs a list of searches for you, one at a time, on Google Scholar (papers), Google Dataset Search (datasets) or both, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-![Research Discovery Collector](docs/screenshots/cover_large.webp)
+![The Libroo side panel with a list of collected papers](docs/store/promo-large.png)
 
 ## What it does
 
 - Lets you pick what to search: **Research Papers (Google Scholar)**, **Datasets (Google Dataset Search)** or **Both**. In Both mode each query runs on Scholar first, then on Dataset Search.
 - For datasets it reads the title, provider, date, file formats (CSV, JSON, ZIP and so on), license, a description snippet, the dataset URL, the matching query and the rank. Dataset Search gives up to 20 results per query.
 - Exports papers and datasets together: XLSX has a Papers sheet and a Datasets sheet, CSV downloads one file per kind (they have different columns), and JSON holds `{papers, datasets}` when both are present.
-
 - Takes searches you type or paste, one per line, or imports them from a CSV, Excel or TXT file. Typing alone is fine; the import is optional.
-- Opens one search tab and loads each page (Scholar or Dataset Search) with a random 20 to 40 second gap, like someone searching by hand.
+- Opens one search tab and loads each page (Scholar or Dataset Search) with a random 20 to 40 second gap, so the run stays slow.
 - Reads the title, link, PDF link, authors, venue, year, snippet and "Cited by" count of every result.
 - Removes duplicates across searches and records which queries found each paper.
 - Shows what it has collected in a reading list, and exports JSON, CSV and XLSX. CSV files open correctly in Excel, including text in other languages.
@@ -32,7 +35,8 @@ A Chrome and Edge side panel extension that runs a list of searches for you, one
 - Can keep only datasets from a list of sites that you can edit, and can skip a failed page instead of pausing.
 - Keeps your results until you clear them with the Clear results button.
 
-It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). The status bar at the top is visible on every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
+It lives in the browser side panel, so it stays open while you switch between browser tabs. Three tabs keep it tidy: Searches (queries and settings), Progress (the queue) and Results (the reading list and exports). During a run, its progress shows at the top of every tab. The panel's width is set by dragging its edge; the button at the top right opens the same screen in a full browser tab when you want more room.
+
 ## Install
 
 The easiest way is the [Chrome Web Store listing](https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg). It works in Chrome and Microsoft Edge. To run the source instead, load the folder yourself:
@@ -62,7 +66,7 @@ Only try a longer list or 20 results per search once this works.
 
 ## Importing a sheet of queries
 
-You do not need a file at all, because you can type searches straight into the text box. To import a list, the easiest route is the template. In the panel, click Excel template (or CSV template), fill in the `query` column, then drop the file onto the import box.
+You do not need a file at all, because you can type searches straight into the text box. To import a list, the easiest route is the template. In the panel, click Excel or CSV next to "Templates", fill in the `query` column, then drop the file onto the import box.
 
 - Excel files (.xlsx, .xls) use the sheet named Queries, or the first sheet if there is no such name.
 - CSV files use the column headed `query`. Without that header, the first column is used.
@@ -86,7 +90,7 @@ The "published since" year is added to every search for you, so you do not need 
 
 The panel switches to the Progress tab when you start, and again if Scholar asks for a check.
 
-The queue shows each search with its state: grey text is waiting, a blue highlight is the one in progress, green is finished with its paper and dataset counts, and red needs you. Pages that were skipped after a problem are listed under the queue. The status bar at the top stays visible on every tab, and the Progress tab shows a red dot if the run needs you.
+The queue shows each search with its state: waiting, in progress (highlighted), finished with its paper and dataset counts, or "Needs you" when there is a problem. Pages that were skipped after a problem are listed under the queue. During a run, the progress bar at the top shows on every tab, and the Progress tab shows a red "!" if the run needs you.
 
 Progress is saved to the browser's local storage after every page. Closing the panel, a sleeping background worker or a crash does not lose results. The text you typed and your settings are saved too.
 
@@ -96,7 +100,7 @@ Open the Results tab to see the papers, export them, or clear them. Results stay
 
 ### CAPTCHA, empty pages and errors
 
-If Scholar shows a CAPTCHA, an "unusual traffic" page, or a page with no results, the run pauses straight away. You get a red ! badge and a notification that says "Please solve the check in the tab, then press Resume".
+If Scholar shows a CAPTCHA, an "unusual traffic" page, or a page with no results, the run pauses straight away. (If you chose "Skip it and carry on", an empty page is skipped, and the run pauses only when several pages in a row have a problem.) You get a ! badge, a notification, and a note in the panel that says what to do next.
 
 The extension never tries to solve or get around a check. Solve it yourself in the Scholar tab, then press Resume. It retries the same page. Press Skip page to give up on a page, for example when a search really has fewer than 10 results. Every problem is listed with its query, page and reason.
 
@@ -115,7 +119,7 @@ When the run finishes, or when you press Stop, papers are de-duplicated by norma
 
 The CSV starts with a UTF-8 byte order mark, so CSV files open correctly in Excel, including text in other languages. You can export during a run, and the file then holds what has been collected so far.
 
-The Datasets view works the same way. Here a file-format filter is on, so only the matching datasets are listed, and the export label shows what would be saved.
+The Datasets view works the same way. The label above the export buttons always shows what would be saved.
 
 ## Project layout
 
@@ -131,11 +135,14 @@ extension/              The Chrome extension (load this folder unpacked)
   dataset-parse.js        Reads dataset entries
   zip.js                  Builds the PDF ZIP
   sidepanel.html/.css/.js The side panel UI
+  tokens.css              Colours, type and spacing (generated)
+  fonts/, images/         Bundled fonts and the Libroo drawings
   lib/xlsx.full.min.js    SheetJS 0.20.3, bundled locally (no CDN)
-  icons/                  Toolbar icons (16, 48 and 128 px)
+  icons/                  Toolbar icons (16, 32, 48 and 128 px)
   THIRD_PARTY_NOTICES.md  Licence notice for the bundled library
 samples/                Example query lists and the blank import template
-docs/                   Screenshots, logos, site stylesheet, store listing text
+docs/                   Screenshots, brand kit, store images and text, site stylesheet
+scripts/                Builds the brand files and store images (not needed to run the extension)
 index.html, privacy.html, 404.html   The project page (GitHub Pages)
 LICENSE, SECURITY.md, CONTRIBUTING.md, PRIVACY.md
 ~~~
@@ -164,7 +171,7 @@ Nothing leaves your browser. It talks to Google Scholar and Dataset Search, and,
 
 ## Intended use and disclaimer
 
-This project exists to show how a Manifest V3 extension, a side panel, alarms and local storage fit together, and to help with small, personal literature searches for study. That is the only use it is built and shared for.
+This project exists to show how a Manifest V3 extension, a side panel, alarms and local storage fit together, and to help with small, personal literature searches for study. That is the use it is built for. The points below are requests about responsible use; they do not change the MIT license.
 
 - It is for education and personal study. Please do not use it commercially, resell its output, or collect data in bulk.
 - Google Scholar's terms of service do not allow automated access. Whether and how you use this tool is your decision and your responsibility. Read [Google's terms](https://policies.google.com/terms) first.
@@ -176,7 +183,7 @@ This project exists to show how a Manifest V3 extension, a side panel, alarms an
 
 See [PRIVACY.md](PRIVACY.md) for the full policy.
 
-Everything stays in your browser. The extension talks only to Google Scholar and Google Dataset Search (plus, if you press Download PDFs, the sites hosting those PDFs, after Chrome asks your permission), has no server and no analytics, and stores queries and results in the browser's local storage until you clear them. It asks for no account and no API key.
+Everything stays in your browser. The extension talks only to Google Scholar and Google Dataset Search (plus, if you press Download PDFs, the sites hosting those PDFs, after Chrome asks your permission), has no server and no analytics, and stores queries and results in the browser's local storage. Clear results deletes the results, and uninstalling removes everything. It asks for no account and no API key.
 
 ## Security
 
@@ -186,10 +193,16 @@ The code loads no remote scripts, keeps its permissions small, and treats collec
 
 Issues and pull requests are welcome if they fit the educational goal. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
+## Feedback and support
+
+- Like it? [Star it on GitHub](https://github.com/theekshana-nirmal/scholar-batch-collector) or [leave a rating or review](https://chromewebstore.google.com/detail/lihlihhdcfkjmjoinjglajfahkfheleg/reviews).
+- Have an idea? [Request a feature](https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md).
+- Something wrong? [Report a problem](https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md).
+
 ## License
 
-The code is released under the [MIT License](LICENSE). The logo files in `docs/branding/` and `extension/icons/` belong to the author and are not covered by that license, so please replace them if you publish your own fork.
+The code is released under the [MIT License](LICENSE). The Libroo name, character and logo files in `docs/branding/`, `docs/store/`, `docs/icons/`, `extension/images/` and `extension/icons/` belong to the author and are not covered by that license, so please replace them if you publish your own fork.
 
 ## Credits
 
-Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0. See [THIRD_PARTY_NOTICES.md](extension/THIRD_PARTY_NOTICES.md).
+Excel and XLSX support comes from [SheetJS Community Edition](https://sheetjs.com), licensed under Apache 2.0. The fonts are Nunito and Plus Jakarta Sans, under the SIL Open Font License. See [THIRD_PARTY_NOTICES.md](extension/THIRD_PARTY_NOTICES.md).

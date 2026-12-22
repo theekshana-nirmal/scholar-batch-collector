@@ -1,11 +1,12 @@
-# Privacy Policy: Research Discovery Collector
+# Privacy Policy: Libroo Research Collector
 
-Last updated: 2026-12-12
+Last updated: 2026-12-22
 
 **Short version: the extension has no server, collects nothing about you and sends nothing to the author.**
 
 ## What the extension does with data
-- **Your search queries, settings and collected results** are kept in your browser's local storage (`chrome.storage.local`) so a run survives closing the panel. They never leave your device. "Clear results" deletes them, and uninstalling the extension removes them.
+- **Your search queries, settings and collected results** are kept in your browser's local storage (`chrome.storage.local`) so a run survives closing the panel. They never leave your device. "Clear results" deletes the collected results, and uninstalling the extension removes everything.
+- **One small flag** remembers that the feedback note was shown, so it does not come back. It also stays on your device.
 - **Pages it contacts:** Google Scholar and Google Dataset Search (to run your searches, one page at a time), and, only when you press "Download PDFs", the publisher or repository sites that the PDF links in your results point to. Those sites see your IP address and request like any website you visit, and Chrome asks you for permission to contact them first.
 - **Exports** (XLSX, CSV, JSON, ZIP) are created on your device and saved through the browser's normal download. Nothing is uploaded.
 

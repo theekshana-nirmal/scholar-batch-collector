@@ -62,16 +62,22 @@ function randomWaitMs(options) {
   return (min + Math.random() * (max - min)) * 1000;
 }
 
+// Badge colours, the same values as in tokens.css (a worker cannot read CSS). Navy text reads well on both.
+const BADGE_PROBLEM = '#FF6B6B';   // --coral
+const BADGE_DONE = '#AB9CFF';      // --action
+const BADGE_TEXT = '#1E293B';      // --on-action
+
 async function setBadge(text, color) {
   await chrome.action.setBadgeText({ text: text });
   if (color) await chrome.action.setBadgeBackgroundColor({ color: color });
+  if (color && chrome.action.setBadgeTextColor) await chrome.action.setBadgeTextColor({ color: BADGE_TEXT });
 }
 
 function notify(message) {
   chrome.notifications.create({
     type: 'basic',
     iconUrl: 'icons/icon128.png',
-    title: 'Research Discovery Collector',
+    title: 'Libroo Research Collector',
     message: message
   });
 }
@@ -266,8 +272,10 @@ async function pauseForProblem(run, reason) {
   });
   await clearAlarms();
   await saveRun(run);
-  await setBadge('!', '#d93025');
-  notify('Please solve the check in the tab, then press Resume');
+  await setBadge('!', BADGE_PROBLEM);
+  notify(isCaptcha
+    ? 'Google may be asking for a check. Look at the search tab, complete it if there is one, then press Resume in the side panel.'
+    : reason + '. Look at the search tab, then press Resume or Skip page in the side panel.');
   try { await chrome.tabs.update(run.tabId, { active: true }); } catch (e) {}
 }
 
@@ -278,9 +286,9 @@ async function finishRun(run, status) {
   run.final = dedupeResults(run.results);    // remove duplicates, add flags
   await clearAlarms();
   await saveRun(run);
-  await setBadge(status === 'done' ? 'OK' : '', '#188038');
+  await setBadge(status === 'done' ? 'OK' : '', BADGE_DONE);
   if (status === 'done') {
-    notify('Finished: ' + run.final.length + ' unique results. Open the popup to export.');
+    notify('Finished: ' + run.final.length + ' unique result' + (run.final.length === 1 ? '' : 's') + '. Open the side panel to filter and export.');
   }
 }
 
@@ -359,8 +367,8 @@ async function handleMessage(msg) {
 
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (!msg || !msg.type || msg.type === 'EXTRACT') return; // EXTRACT is for content.js
-  // Only accept commands from our own side panel, never from a web page's content script.
-  if (sender.id !== chrome.runtime.id || sender.tab) return;
+  // Only accept commands from our own page (in the side panel or open in a full tab), never from a web page's content script.
+  if (sender.id !== chrome.runtime.id || (sender.url || '').indexOf(chrome.runtime.getURL('')) !== 0) return;
   serialize(function () { return handleMessage(msg); })
     .then(sendResponse)
     .catch(function (e) { sendResponse({ ok: false, error: String(e) }); });
@@ -397,7 +405,7 @@ chrome.tabs.onRemoved.addListener(function (tabId) {
       run.tabId = null;
       await clearAlarms();
       await saveRun(run);
-      await setBadge('!', '#d93025');
+      await setBadge('!', BADGE_PROBLEM);
     }
   });
 });

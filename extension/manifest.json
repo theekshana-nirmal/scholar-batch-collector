@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Research Discovery Collector",
-  "version": "1.2.0",
+  "name": "Libroo Research Collector",
+  "version": "2.0.0",
   "homepage_url": "https://github.com/theekshana-nirmal/scholar-batch-collector",
-  "description": "Collect, filter and export your own Google Scholar and Dataset Search results. Not affiliated with Google.",
+  "description": "Run your list of searches on Google Scholar and Dataset Search, one at a time, then filter and export. Not affiliated with Google.",
   "permissions": ["storage", "alarms", "notifications", "sidePanel"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
   "host_permissions": ["https://scholar.google.com/*", "https://datasetsearch.research.google.com/*"],
@@ -26,10 +26,15 @@
     "default_path": "sidepanel.html"
   },
   "action": {
-    "default_title": "Open Research Discovery Collector"
+    "default_title": "Open Libroo",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "icons": {
     "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   }

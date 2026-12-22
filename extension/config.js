@@ -59,7 +59,7 @@ const CONFIG = {
   // Which sources a run covers.
   MODES: ['papers', 'datasets', 'both'],
 
-  // Defaults shown in the popup.
+  // Defaults shown in the panel.
   DEFAULTS: {
     mode: 'papers',
     onlyResearchSites: true,   // datasets: ignore results from other kinds of sites

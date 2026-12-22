@@ -1,0 +1,60 @@
+/* Libroo design tokens. Written by scripts/build-brand.mjs: change them there. */
+@font-face { font-family: "Nunito"; src: url("../extension/fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../extension/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --page: #FAF8FF;
+  --surface: #FFFFFF;
+  --soft: #EEEAFF;
+  --body: #C9BFFF;
+  --action: #AB9CFF;
+  --action-edge: #7E6BDB;
+  --on-action: #1E293B;
+  --ink: #1E293B;
+  --ink-2: #45496B;
+  --muted: #5E6285;
+  --violet: #5443B8;
+  --line: #DCD5F7;
+  --control: #8A7FC4;
+  --sun: #FFD166;
+  --sun-soft: #FFF4D6;
+  --sun-ink: #6B4A00;
+  --coral: #FF6B6B;
+  --coral-soft: #FFECEC;
+  --coral-ink: #A82828;
+  --display: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, Menlo, monospace;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r-ctl: 10px;    /* buttons and inputs */
+  --r-card: 16px;   /* cards and panels */
+  --r-pill: 999px;  /* chips and badges */
+  --edge: 3px;      /* solid bottom edge of the main button */
+  --focus: 3px solid var(--violet);
+  --shadow: 0 1px 2px rgb(30 41 59 / .06), 0 8px 24px rgb(30 41 59 / .08);
+  --quick: .15s; --calm: .35s;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191A2E;
+    --surface: #23243D;
+    --soft: #30304F;
+    --body: #C9BFFF;
+    --action: #AB9CFF;
+    --action-edge: #7563CC;
+    --on-action: #1E293B;
+    --ink: #F5F2FF;
+    --ink-2: #D5D0EC;
+    --muted: #B0ABD0;
+    --violet: #C9BFFF;
+    --line: #41416A;
+    --control: #8984BD;
+    --sun: #FFD166;
+    --sun-soft: #443A20;
+    --sun-ink: #FFDD94;
+    --coral: #FF8A8A;
+    --coral-soft: #4A2833;
+    --coral-ink: #FFB0B0;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
+  }
+}
