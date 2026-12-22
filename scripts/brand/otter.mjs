@@ -47,7 +47,7 @@ function head(p, id) {
     [-1, 1].map(s => `<circle cx="${s * 53}" cy="-39" r="15" fill="${C.body}" stroke="${C.ink}" stroke-width="${W}"/><circle cx="${s * 52}" cy="-38" r="7.500" fill="${C.deep}"/>`).join('') +
     `<clipPath id="${id}"><path d="${HEAD}"/></clipPath><path d="${HEAD}" fill="${C.body}"/>` +
     `<ellipse cy="36" rx="64" ry="30" fill="${C.soft}" clip-path="url(#${id})"/>` +
-    line(HEAD) + line(p.float ? 'M-47 15L-74 11M-46 23L-71 28M47 15L63 13M46 23L61 26' : p.halfWhiskers ? WHISK_R : WHISKERS) +
+    line(HEAD) + line(p.halfWhiskers ? WHISK_R : WHISKERS) +
     [-31, 31].map(x => `<circle cx="${x}" cy="-6" r="20" fill="${C.paper}" stroke="${C.ink}" stroke-width="${W}"/>`).join('') +
     line('M-11-9Q0-16 11-9M-51-9L-62-11M51-9L62-11') +
     EYES[eyes[0]](-31, g) + EYES[eyes[1]](31, g) +
@@ -82,12 +82,12 @@ const edgeX = y => {
 
 // One arm is one smooth shape with a rounded end: no paw, no fingers.
 // side: -1 left, 1 right. hand: the middle of the rounded end. bend: which way the elbow points.
-// o.from: another shoulder. o.open: how far along the arm the inner outline begins, so the arm blends into the body.
+// o.open: how far along the arm the inner outline begins, so the arm blends into the body.
 function arm([side, hand, bend, o = {}]) {
-  let from = o.from || [side * SHOULDER[0], SHOULDER[1]], mid = bones(from, hand, bend);
+  let from = [side * SHOULDER[0], SHOULDER[1]], mid = bones(from, hand, bend);
   // o.tip draws only the end of the arm, to wrap it over something held in front of an arm that comes from behind.
   // A front arm starts exactly on the body's edge, so its outer line carries straight on from the body line.
-  for (let i = 0; o.open && !o.from && i < 4; i++) {
+  for (let i = 0; o.open && i < 4; i++) {
     const [a, b] = mid, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l;   // then step out to the arm's outer edge
     const ex = a[0] + side * Math.abs(ty) * THICK / 2, ey = a[1] - side * Math.sign(ty || 1) * tx * THICK / 2;
@@ -152,10 +152,7 @@ export const MOODS = {
   success: P({ at: [0, -3], eyes: ['happy', 'happy'], mouth: 'open', back: [RAISE(-1, [-94, 42]), RAISE(1, [94, 42])], heldBack: props.page(116, 14, 9, 'tick') }),
   confused: P({ at: [4, 2], tilt: 9, brows: 'worried', mouth: 'wobble', gaze: [4, -2], front: [HANG(-1), HANG(1)], extra: props.question(96, -50, 12) }),
   sorry: P({ at: [0, 9], tilt: -3, brows: 'worried', mouth: 'frown', gaze: [0, 4],
-    front: [HOLD(-1, [-12, 116]), HOLD(1, [12, 116])] }),
-  // On his back in the water, the list on his belly.
-  float: P({ float: true, at: [-30, 4], tilt: -10, gaze: [3, 0], held: props.page(84, 14, -8),
-    front: [[-1, [62, 34], -0.6, { from: [30, 62], open: 0.2 }], [1, [108, 28], 0.6, { from: [142, 60], open: 0.2 }]] })
+    front: [HOLD(-1, [-12, 116]), HOLD(1, [12, 116])] })
 };
 
 const plainStroke = s => s.replace(/<clipPath.*?<\/clipPath>/g, '').replace(/ clip-path="[^"]*"/g, '');
@@ -172,39 +169,17 @@ const layer = (arms, held) => held + arms.map(arm).join('');
 
 const torso = () => `<path d="${BODY}" fill="${C.body}"/><ellipse cy="121" rx="32" ry="41" fill="${C.soft}"/>` + line(BODY);
 const feet = [-36, 36].map(x => `<ellipse cx="${x}" cy="170" rx="24" ry="10.500" fill="${C.body}" stroke="${C.ink}" stroke-width="${W}"/>`).join('');
-// Floating: one long body lying on the water, belly up. Whatever dips below the water is clipped away.
-const FLOAT_BODY = 'M-20 20C20-4 120-6 172 14C214 30 224 72 196 104H-24C-52 76-50 40-20 20Z';
-const FLOAT_BELLY = '<ellipse cx="78" cy="18" rx="90" ry="30" fill="' + C.soft + '"/>';
-const FLOAT_TAIL = 'M188 50C222 58 240 54 250 38C258 24 278 30 274 48C266 82 232 96 188 92Z';
-// The hind feet are the standing feet turned upright: one behind the body, one in front.
-const foot = (x, y, rot) => `<ellipse cx="${x}" cy="${y}" rx="24" ry="13" transform="rotate(${rot} ${x} ${y})" fill="${C.body}" stroke="${C.ink}" stroke-width="${W}"/>`;
-
 export function figure(name) {
   const p = MOODS[name];
-  if (p.float) {
-    return shape(FLOAT_TAIL, C.body) + foot(172, 6, -78) + 
-      `<clipPath id="belly"><path d="${FLOAT_BODY}"/></clipPath><path d="${FLOAT_BODY}" fill="${C.body}"/><g clip-path="url(#belly)">${FLOAT_BELLY}</g>` + line(FLOAT_BODY) +
-      foot(204, 30, -56) + layer(p.front, p.held) + head(p, 'h-' + name);
-  }
   const base = shape(TAIL, C.body) + layer(p.back, p.heldBack) + torso() + feet;
   return base + layer(p.front, p.held) + head(p, 'h-' + name) + layer(p.over, p.heldOver) + p.extra;
 }
 
 const doc = (vb, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${title}">${body.replace(/(\.\d)0+(?=\D)/g, '$1')}</svg>\n`;
 
-// The floating pose is cut off at the water, with two ripples along the line.
-const WATER = 'M-110 76Q-90 70-70 76T-30 76T10 76T50 76T90 76T130 76T170 76T210 76T250 76T290 76T330 76';
-const fade = '<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="-110" x2="320">' +
-  [[0, 0], [0.14, 1], [0.86, 1], [1, 0]].map(([at, o]) => `<stop offset="${at}" stop-color="${C.deep}" stop-opacity="${o}"/>`).join('') + '</linearGradient>';
-const ripple = (d, o) => `<path d="${d}" fill="none" stroke="url(#fade)" stroke-width="${W}" stroke-linecap="round" opacity="${o}"/>`;
-function afloat(art) {
-  return fade + `<clipPath id="water"><path d="${WATER}V-100H-110Z"/></clipPath><g clip-path="url(#water)">${art}</g>` +
-    ripple(WATER, 1) + ripple('M-60 94Q-46 90-32 94T-4 94M170 98Q184 94 198 98T226 98', 0.7);
-}
-
 export function moodSvg(name) {
   const f = figure(name), art = rim(f) + f, label = 'Libroo the otter: ' + name.replace('-', ' ');
-  return MOODS[name].float ? doc('-110 -74 430 184', label, afloat(art)) : doc('-160 -92 320 284', label, art);
+  return doc('-160 -92 320 284', label, art);
 }
 const face = (p = {}) => head(P(p), 'h');
 export function headSvg() { const f = face(); return doc('-86 -72 172 134', 'Libroo', rim(f) + f); }

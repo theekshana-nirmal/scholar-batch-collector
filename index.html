@@ -229,11 +229,8 @@
     </div>
   </div>
 
-  <div class="stage wrap" id="stage">
-    <div class="water-note">
-      <p>Sample data, sped up. By default the real wait between pages is 20 to 40 seconds.</p>
-      <button type="button" class="play" id="play" hidden><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Replay</span></button>
-    </div>
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q60 4 120 20T240 20T360 20T480 20T600 20T720 20T840 20T960 20T1080 20T1200 20T1320 20T1440 20V40H0Z"/></svg>
+  <div class="water"><div class="stage wrap" id="stage">
     <div class="queue">
       <p class="label">Your searches</p>
       <ol>
@@ -242,8 +239,9 @@
         <li data-search="3"><span>urban heat health</span><small>Done</small></li>
       </ol>
     </div>
-    <div class="floater">
-      <img src="docs/branding/libroo/libroo-float.svg" alt="Libroo, a lavender otter with round glasses, floating on his back and holding a page" width="430" height="184" fetchpriority="high">
+    <div class="water-note">
+      <p>Sample data, sped up. By default the real wait between pages is 20 to 40 seconds.</p>
+      <button type="button" class="play" id="play" hidden><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Replay</span></button>
     </div>
     <div class="tidy">
       <p class="label">One tidy list <b id="count">5 results</b></p>
@@ -255,7 +253,7 @@
         <li data-after="3">Hourly city temperature readings<small>Dataset</small></li>
       </ul>
     </div>
-  </div>
+  </div></div>
 
 </div>
 
@@ -440,7 +438,7 @@
   if (!stage.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var searches = stage.querySelectorAll('.queue li');
   var rows = stage.querySelectorAll('.tidy li');
-  var floater = stage.querySelector('.floater');
+  var list = stage.querySelector('.tidy');
   var twice = document.getElementById('twice').querySelector('small');
   var count = document.getElementById('count');
   var step = 0, left = 0, timer = null, drop = null;
@@ -470,13 +468,13 @@
     searches.forEach(function (s, i) { status(i, 'later', 'Waiting'); });
     reveal(0);
   }
-  // A small page floats from the search to the page Libroo holds.
+  // A small page floats from the search into the list.
   function send(i) {
-    var from = searches[i].getBoundingClientRect(), to = floater.getBoundingClientRect(), box = stage.getBoundingClientRect();
+    var from = searches[i].getBoundingClientRect(), to = list.getBoundingClientRect(), box = stage.getBoundingClientRect();
     drop = document.createElement('i');
     drop.className = 'drop';
     stage.appendChild(drop);
-    var x1 = from.right - box.left - 30, y1 = from.top - box.top, x2 = to.left - box.left + to.width * 0.45, y2 = to.top - box.top + to.height * 0.48;
+    var x1 = from.right - box.left - 30, y1 = from.top - box.top, x2 = to.left - box.left + to.width * 0.4, y2 = to.top - box.top + 56;
     var move = drop.animate([
       { transform: 'translate(' + x1 + 'px,' + y1 + 'px) rotate(-10deg)' },
       { transform: 'translate(' + (x1 + x2) / 2 + 'px,' + (Math.min(y1, y2) - 40) + 'px) rotate(8deg)' },

@@ -29,7 +29,6 @@ A chubby lavender otter with round navy glasses, small ears, whiskers and a curv
 | File | Mood | Use |
 | --- | --- | --- |
 | `libroo-full` | Holding the glass and a page | Website, posts, banners |
-| `libroo-float` | Leaning back in the water, feet up, holding a page | Website hero |
 | `libroo-ready` | Calm | Neutral moments |
 | `libroo-welcome` | Waving | First use |
 | `libroo-searching` | Looking through the glass | No results yet, page not found |
