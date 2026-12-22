@@ -1,6 +1,6 @@
 # Libroo Research Collector
 
-> Last updated 2026-12-22. A free browser extension for Chrome and Edge (Manifest V3, side panel) that runs a user's own list of Google Scholar and Google Dataset Search queries slowly, one page at a time, collects the top results into a single deduplicated list, and exports it as XLSX, CSV or JSON. Made by theenix (https://theenix.com). Formerly called Research Discovery Collector and Scholar Batch Collector. Independent project, not affiliated with Google.
+> Last updated 2026-12-23. A free browser extension for Chrome and Edge (Manifest V3, side panel) that runs a user's own list of Google Scholar and Google Dataset Search queries slowly, one page at a time, collects the top results into a single deduplicated list, and exports it as XLSX, CSV or JSON. Made by theenix (https://theenix.com). Formerly called Research Discovery Collector and Scholar Batch Collector. Independent project, not affiliated with Google.
 
 Key facts:
 - Install: https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg
@@ -12,8 +12,8 @@ Key facts:
 - Import queries from typed lines, CSV, Excel or TXT.
 
 ## Pages
-- [Project page](https://theekshana-nirmal.github.io/scholar-batch-collector/): overview, how it works, permissions, FAQ
-- [Privacy policy](https://theekshana-nirmal.github.io/scholar-batch-collector/privacy.html): what is stored and which sites are contacted
+- [Project page](https://libroo.theenix.com/): overview, how it works, permissions, FAQ
+- [Privacy policy](https://libroo.theenix.com/privacy.html): what is stored and which sites are contacted
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg): install and reviews
 
 ## Source and docs
