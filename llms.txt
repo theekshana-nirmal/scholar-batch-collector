@@ -1,6 +1,6 @@
 # Libroo Research Collector
 
-> Last updated 2026-12-26. A free browser extension for Chrome and Edge (Manifest V3, side panel) that runs a user's own list of Google Scholar and Google Dataset Search queries slowly, one page at a time, collects the top results into a single deduplicated list, and exports it as XLSX, CSV or JSON. Made by theenix (https://theenix.com). Formerly called Research Discovery Collector and Scholar Batch Collector. Independent project, not affiliated with Google.
+> Last updated 2026-12-26. A free browser extension for Chrome and Edge (Manifest V3, side panel) that runs a user's own list of Google Scholar and Google Dataset Search queries slowly, one page at a time, collects the top results into a single deduplicated list, and exports it as XLSX, CSV or JSON. Made by theenix (https://theenix.com). Formerly called Research Discovery Collector, and Scholar Batch Collector before that. Independent project, not affiliated with Google.
 
 Key facts:
 - Install: https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg
@@ -10,6 +10,7 @@ Key facts:
 - Behavior: waits 20 to 40 seconds between page loads, stops and asks the user if Google shows a CAPTCHA, never tries to get past it. Intended for small personal searches. Google Scholar's terms do not allow automated access, so use is the user's responsibility.
 - Features: papers, datasets or both; duplicate merging across queries; filters by year, venue, format, license and provider; pause, resume and stop; export of exactly what is filtered; open-access PDFs saved as one ZIP; works with text in any language.
 - Import queries from typed lines, CSV, Excel or TXT.
+- Paper fields: title, authors, venue, year, citation count, link, PDF link, snippet, matching queries, rank, review article flag. Dataset fields: title, provider, date, formats, license, description, URL, matching queries, rank.
 
 ## Pages
 - [Project page](https://libroo.theenix.com/): overview, how it works, permissions, FAQ

@@ -68,9 +68,7 @@
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Research tool",
    "author": {
-    "@type": "Person",
-    "name": "theekshana-nirmal",
-    "url": "https://github.com/theekshana-nirmal"
+    "@id": "https://libroo.theenix.com/#theenix"
    },
    "publisher": {
     "@id": "https://libroo.theenix.com/#theenix"
@@ -86,7 +84,6 @@
     "No account, no server, no analytics"
    ],
    "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome and Edge)",
-   "softwareVersion": "2.1.0",
    "license": "https://opensource.org/licenses/MIT",
    "isAccessibleForFree": true,
    "offers": {
@@ -94,7 +91,12 @@
     "price": "0",
     "priceCurrency": "USD"
    },
-   "screenshot": "https://libroo.theenix.com/docs/og-image.png",
+   "screenshot": [
+    "https://libroo.theenix.com/docs/screenshots/panel-searches.webp",
+    "https://libroo.theenix.com/docs/screenshots/panel-progress.webp",
+    "https://libroo.theenix.com/docs/screenshots/panel-results.webp",
+    "https://libroo.theenix.com/docs/screenshots/panel-datasets.webp"
+   ],
    "installUrl": "https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg",
    "downloadUrl": "https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg",
    "codeRepository": "https://github.com/theekshana-nirmal/Libroo",
@@ -116,7 +118,7 @@
      "name": "Is this the same extension as Research Discovery Collector?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look."
+      "text": "Yes. It was called Research Discovery Collector, and Scholar Batch Collector before that. Libroo Research Collector is the same open source project with a new name and a new look."
      }
     },
     {
@@ -185,6 +187,30 @@
     },
     {
      "@type": "Question",
+     "name": "Can it collect datasets as well as papers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can search Google Scholar for papers, Google Dataset Search for datasets, or both. For each dataset it records the title, provider, date, file formats, license, description and link, with the query that found it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which columns are in the exported file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Papers have title, authors, venue, year, citation count, link, PDF link, snippet, the queries that found them, rank and a review article flag. Datasets have title, provider, date, formats, license, description, URL, matching queries and rank. An Excel file keeps papers and datasets on separate sheets, and CSV saves one file for each."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does it handle duplicate results?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A paper that two searches find with the same title or link appears once, with both queries noted. Datasets are merged the same way when they share a title and provider, or a link."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How does the PDF download work?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -233,7 +259,7 @@
     </div>
     <p class="fine">Free and open source. Works in Chrome and Edge.</p>
   </div>
-  <img class="hero-shot" src="docs/screenshots/panel-results.png" alt="The Libroo side panel showing a list of papers with filters and export buttons" width="1000" height="1800">
+  <img class="hero-shot" fetchpriority="high" src="docs/screenshots/panel-results.webp" alt="The Libroo side panel showing a list of papers with filters and export buttons" width="1000" height="1800">
 </div>
 
 <section id="how" class="band"><div class="wrap">
@@ -274,19 +300,19 @@
   <p class="sub">It opens beside your page and stays there as you change tabs. These screens use sample data. Select one to see the whole panel.</p>
   <div class="screens">
     <figure>
-      <button type="button" class="shot" data-label="Searches"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab, with a choice of papers, datasets or both and a list of queries" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Searches"><img src="docs/screenshots/panel-searches.webp" alt="The Searches tab, with a choice of papers, datasets or both and a list of queries" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Searches</strong>Choose papers, datasets or both, and add your queries.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" data-label="Progress"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab, with a queue of queries and a progress bar" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Progress"><img src="docs/screenshots/panel-progress.webp" alt="The Progress tab, with a queue of queries and a progress bar" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Progress</strong>Watch the queue, and pause or stop when you like.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" data-label="Results"><img src="docs/screenshots/panel-results.png" alt="The Results tab, with a list of papers, filters and export buttons" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Results"><img src="docs/screenshots/panel-results.webp" alt="The Results tab, with a list of papers, filters and export buttons" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Results</strong>Search and filter the papers, then export them.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" data-label="Datasets"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab, with a list of datasets and their formats and licenses" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Datasets"><img src="docs/screenshots/panel-datasets.webp" alt="The Results tab, with a list of datasets and their formats and licenses" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Datasets</strong>See the format and license of each dataset.</figcaption>
     </figure>
   </div>
@@ -327,7 +353,7 @@
     <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
     <div>
       <h3>Please use it responsibly</h3>
-      <p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p>
+      <p>Google Scholar's <a href="https://policies.google.com/terms">terms</a> do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p>
     </div>
   </div>
 </div></section>
@@ -336,7 +362,7 @@
   <h2>Questions</h2>
   <div class="faq">
     <details><summary>Is it really free?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. There are no ads, no account and no paid tier. The code is open source under the MIT license, so you can read it before you install it.</p></details>
-    <details><summary>Is this the same extension as Research Discovery Collector?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. Research Discovery Collector is its earlier name. Libroo Research Collector is the same open source project with a new name and a new look.</p></details>
+    <details><summary>Is this the same extension as Research Discovery Collector?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. It was called Research Discovery Collector, and Scholar Batch Collector before that. Libroo Research Collector is the same open source project with a new name and a new look.</p></details>
     <details><summary>Can I export Google Scholar results to Excel or CSV?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. Libroo saves the results of your searches as an Excel (XLSX), CSV or JSON file, with title, authors, venue, year, citation count and links for each paper. It collects the first 10 or 20 results of each search, and merges duplicates.</p></details>
     <details><summary>Does it send my searches or results anywhere?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>No. The extension has no server and no analytics. Your queries and results sit in your browser's local storage. Clear results deletes the results, and uninstalling removes everything. It contacts only Google Scholar and Google Dataset Search, plus the sites that host PDFs if you press Download PDFs and agree. The <a href="privacy.html">privacy policy</a> covers the details.</p></details>
     <details><summary>Why does it ask for those permissions?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Each one has a single job, and the list is on this page under <a href="#permissions">What each permission is for</a>. Access to PDF sites is optional, and your browser asks you first.</p></details>
@@ -345,6 +371,9 @@
     <details><summary>Can I close the side panel while it runs?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. The run continues without it, and the panel shows where things stand when you open it again.</p></details>
     <details><summary>Which browsers does it work in?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Google Chrome™ and Microsoft Edge on Windows, macOS, Linux and ChromeOS. Edge can add extensions from the Chrome Web Store.</p></details>
     <details><summary>Which file formats can I import and export?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Import queries from CSV, Excel or text files, or type them one per line. Export the filtered list as XLSX, CSV or JSON. CSV files open correctly in Excel, including text in other languages.</p></details>
+    <details><summary>Can it collect datasets as well as papers?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. You can search Google Scholar for papers, Google Dataset Search for datasets, or both. For each dataset it records the title, provider, date, file formats, license, description and link, with the query that found it.</p></details>
+    <details><summary>Which columns are in the exported file?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Papers have title, authors, venue, year, citation count, link, PDF link, snippet, the queries that found them, rank and a review article flag. Datasets have title, provider, date, formats, license, description, URL, matching queries and rank. An Excel file keeps papers and datasets on separate sheets, and CSV saves one file for each.</p></details>
+    <details><summary>How does it handle duplicate results?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>A paper that two searches find with the same title or link appears once, with both queries noted. Datasets are merged the same way when they share a title and provider, or a link.</p></details>
     <details><summary>How does the PDF download work?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, your browser asks permission for the sites hosting them, and the PDFs that match your filters are saved together as one ZIP.</p></details>
     <details><summary>Something broke or a result looks wrong. Where do I report it?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md">Report it on GitHub</a>. Google changes its result pages from time to time, and a short description of the query and the page makes the problem much easier to find.</p></details>
   </div>
@@ -395,7 +424,7 @@
     <button type="button" id="viewerNext" aria-label="Next screen"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
     <button type="button" id="viewerClose" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-  <div class="viewer-scroll" tabindex="0" role="group" aria-label="Screen, scrolls"><img id="viewerImage" src="docs/screenshots/panel-searches.png" alt="" loading="lazy" width="1000" height="1800"></div>
+  <div class="viewer-scroll" tabindex="0" role="group" aria-label="Screen, scrolls"><img id="viewerImage" src="docs/screenshots/panel-searches.webp" alt="" loading="lazy" width="1000" height="1800"></div>
 </dialog>
 <script>
 (function () {

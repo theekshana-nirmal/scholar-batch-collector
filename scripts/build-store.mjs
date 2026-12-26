@@ -1,5 +1,6 @@
 // Takes real screenshots of the panel with made-up data, then lays out the store and share images.
 // Run: node scripts/build-store.mjs   (needs Playwright with Chromium). No web page is opened.
+// Then: python scripts/webp.py   (the website shows WebP copies of the panel screenshots).
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
