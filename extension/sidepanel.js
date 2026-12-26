@@ -361,7 +361,6 @@ function setLocked(locked) {
   $('drop').classList.toggle('disabled', locked);
   $('drop').tabIndex = locked ? -1 : 0;
   $('drop').setAttribute('aria-disabled', String(locked));
-  $('modeNote').hidden = locked;
   $('lockNote').hidden = !locked;
 }
 
@@ -885,6 +884,7 @@ function updateControls() {
   $('primary').disabled = !active && !fin && getQueries().length === 0;
   $('skip').hidden = !(s === 'paused' && currentRun.problem);
   $('stop').hidden = !active;
+  $('modeNote').hidden = active || currentTab !== 'search';   // the size of the run, next to the button that starts it
 
   const has = getFilteredRows().length > 0;
   ['exportJson', 'exportCsv', 'exportXlsx'].forEach(function (id) { $(id).disabled = !has; });

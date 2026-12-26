@@ -13,8 +13,7 @@
 <link rel="apple-touch-icon" href="docs/icons/favicon-192.png">
 <link rel="canonical" href="https://libroo.theenix.com/privacy.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF8FF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191A2E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="author" content="theenix">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Libroo Research Collector">
@@ -39,10 +38,12 @@
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L19 6V11.5C19 16 16 19.2 12 20.7C8 19.2 5 16 5 11.5V6Z"/><path d="M9 12L11.3 14.3L15.3 10"/></g></symbol>
 </svg>
-<header><div class="wrap bar">
-  <a class="brand" href="./"><img src="docs/branding/libroo/libroo-head.svg" alt="" width="48" height="37"><span><b>Libroo</b> Research Collector</span></a>
-  <nav aria-label="Site"><a href="./#how">How it works</a><a href="./#about">Features</a><a href="privacy.html" aria-current="page">Privacy</a><a href="./#faq">Questions</a></nav>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><img src="docs/branding/libroo/libroo-head.svg" alt="" width="44" height="34"><span><b>Libroo</b> <span class="long">Research Collector</span></span></a>
+  <nav class="menu" aria-label="Site"><a href="./#how">How it works</a><a href="./#about">Features</a><a href="./#faq">FAQ</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+  <a class="btn small" data-install href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a>
 </div></header>
+<nav class="menu below wrap" aria-label="Site"><a href="./#how">How it works</a><a href="./#about">Features</a><a href="./#faq">FAQ</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
 <main id="main" class="narrow doc">
 <h1>Privacy policy</h1>
 <p class="stamp">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
@@ -70,30 +71,28 @@
 </ul>
 
 <h2>Contact</h2>
-<p>Questions about privacy? <a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues">Open an issue on GitHub</a>.</p>
+<p>Questions about privacy? <a href="https://github.com/theekshana-nirmal/Libroo/issues">Open an issue on GitHub</a>.</p>
 </main>
-<svg class="wave deep" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q60 4 120 20T240 20T360 20T480 20T600 20T720 20T840 20T960 20T1080 20T1200 20T1320 20T1440 20V40H0Z"/></svg>
 <footer><div class="wrap">
   <div class="foot">
     <div>
-      <img src="docs/branding/libroo/libroo-lockup-dark.svg" alt="Libroo by theenix" width="246" height="70">
+      <img src="docs/branding/libroo/libroo-lockup.svg" alt="Libroo by theenix" width="197" height="56">
       <p>Libroo is made by <a href="https://theenix.com">theenix</a>.</p>
     </div>
     <div>
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Star on GitHub</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo">GitHub</a></li>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/blob/main/LICENSE">MIT license</a></li>
       </ul>
     </div>
     <div>
       <h2>Feedback</h2>
       <ul>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md">Request a feature</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md">Report a problem</a></li>
-        <li><a href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg/reviews">Rate or review</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=feature_request.md">Request a feature</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md">Report a problem</a></li>
+        <li><a href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg/reviews">Rate or review</a></li>
       </ul>
     </div>
   </div>
@@ -101,5 +100,9 @@
     <p>Libroo Research Collector is independent and not affiliated with, endorsed by or sponsored by Google. Google, Google Chrome, Chrome Web Store and Google Scholar are trademarks of Google LLC. Use of these trademarks is subject to <a href="https://about.google/brand-resource-center/guidance/">Google Permissions</a>.</p>
   </div>
 </div></footer>
+<script>
+// Edge installs from the same store, so the button only changes its name.
+if (/ Edg\//.test(navigator.userAgent)) document.querySelectorAll('[data-install]').forEach(function (a) { a.textContent = 'Add to Edge'; });
+</script>
 </body>
 </html>

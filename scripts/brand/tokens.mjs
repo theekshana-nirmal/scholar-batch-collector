@@ -4,11 +4,6 @@ export const light = {
   ink: '#1E293B', 'ink-2': '#45496B', muted: '#5E6285', violet: '#5443B8', line: '#DCD5F7', control: '#8A7FC4',
   sun: '#FFD166', 'sun-soft': '#FFF4D6', 'sun-ink': '#6B4A00', coral: '#FF6B6B', 'coral-soft': '#FFECEC', 'coral-ink': '#A82828'
 };
-export const dark = {
-  page: '#191A2E', surface: '#23243D', soft: '#30304F', body: '#C9BFFF', action: '#AB9CFF', 'action-edge': '#7563CC', 'on-action': '#1E293B',
-  ink: '#F5F2FF', 'ink-2': '#D5D0EC', muted: '#B0ABD0', violet: '#C9BFFF', line: '#41416A', control: '#8984BD',
-  sun: '#FFD166', 'sun-soft': '#443A20', 'sun-ink': '#FFDD94', coral: '#FF8A8A', 'coral-soft': '#4A2833', 'coral-ink': '#FFB0B0'
-};
 export const pairs = [
   ...['page', 'surface', 'soft'].flatMap(b => ['ink', 'ink-2', 'muted', 'violet'].map(f => [f, b, 4.5])),
   ['on-action', 'action', 4.5], ['on-action', 'body', 4.5], ['sun-ink', 'sun-soft', 4.5], ['coral-ink', 'coral-soft', 4.5], ['coral-ink', 'surface', 4.5], ['coral-ink', 'page', 4.5],
@@ -22,7 +17,7 @@ export const css = (fonts) => `/* Libroo design tokens. Written by scripts/build
 @font-face { font-family: "Nunito"; src: url("${fonts}/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "Plus Jakarta Sans"; src: url("${fonts}/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 ${vars(light, '  ')}
   --display: "Nunito", "Segoe UI", system-ui, sans-serif;
   --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
@@ -35,11 +30,5 @@ ${vars(light, '  ')}
   --focus: 3px solid var(--violet);
   --shadow: 0 1px 2px rgb(30 41 59 / .06), 0 8px 24px rgb(30 41 59 / .08);
   --quick: .15s; --calm: .35s;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-${vars(dark, '    ')}
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
-  }
 }
 `;
