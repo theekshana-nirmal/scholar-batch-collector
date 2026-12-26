@@ -1,9 +1,9 @@
 # Chrome Web Store listing (copy into the dashboard)
 
-Item ID: lihlihhdcfkjmjoinjglajfahkfheleg. Published now: 1.2.0 (Research Discovery Collector). Upload: 2.0.0.
+Item ID: lihlihhdcfkjmjoinjglajfahkfheleg. Published now: 2.0.0 (Libroo Research Collector, 23 December 2026). Upload: 2.1.0.
 
 ## Package tab
-Upload new package: `dist/libroo-research-collector-2.0.0.zip`. The name, version, summary and icon come from this file, so the name changes to Libroo Research Collector on upload.
+Upload new package: `dist/libroo-research-collector-2.1.0.zip`. The name, version, summary and icon come from this file, so the name changes to Libroo Research Collector on upload.
 
 ## Store listing tab
 
@@ -27,7 +27,6 @@ WHAT YOU CAN DO
 • Export exactly what matches your filters: title, authors, venue, year, citation count and links
 • Save the openly available PDFs that match your filters as one ZIP file (up to 200 per run)
 • Pause, resume or stop at any time. The run continues if you close the side panel
-• Read it in light or dark mode
 
 PRIVATE BY DESIGN
 No account, no server, no analytics. Your queries and results stay in your browser.
@@ -35,8 +34,8 @@ No account, no server, no analytics. Your queries and results stay in your brows
 PLEASE USE IT RESPONSIBLY
 Libroo is built for small, personal searches. It works slowly on purpose (20 to 40 seconds between pages by default) and stops and asks you if Google shows a check. It never tries to get past it. Google Scholar's terms do not allow automated access, so how you use it is your decision and your responsibility.
 
-NEW IN 2.0
-A new name, a new look and a new helper: Libroo the otter. The panel is redesigned, with a dark mode, clearer messages when a run needs you, and an About page. Your searches, results and permissions stay the same. Libroo was called Research Discovery Collector before.
+NEW IN 2.1
+A refreshed light design, with a tidier layout for settings and filters. Dark mode has been removed in this version. Your searches, results and permissions stay the same.
 
 Free and open source, made by theenix.
 Website: https://libroo.theenix.com/
@@ -56,7 +55,7 @@ Not affiliated with Google. Google and Google Scholar are trademarks of Google L
 ### Additional fields
 - Official URL: choose the website once it is verified in Google Search Console with your developer account. Leave as is if it is not listed.
 - Homepage URL: https://libroo.theenix.com/
-- Support URL: https://github.com/theekshana-nirmal/scholar-batch-collector/issues
+- Support URL: https://github.com/theekshana-nirmal/Libroo/issues
 - Mature content: off
 - Google Analytics: leave empty
 

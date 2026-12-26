@@ -6,16 +6,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as otter from './brand/otter.mjs';
 import { sprite } from './brand/icons.mjs';
-import { css, light, dark, pairs, contrast } from './brand/tokens.mjs';
+import { css, light, pairs, contrast } from './brand/tokens.mjs';
 import { WORD, CREDIT } from './brand/wordmark.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const save = (path, data) => { const f = join(root, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, data); };
 
 let bad = 0;
-for (const [name, theme] of [['light', light], ['dark', dark]]) for (const [f, b, min] of pairs) {
-  const c = contrast(theme[f], theme[b]);
-  if (c < min) { bad++; console.error(`${name}: ${f} on ${b} is ${c.toFixed(2)}, needs ${min}`); }
+for (const [f, b, min] of pairs) {
+  const c = contrast(light[f], light[b]);
+  if (c < min) { bad++; console.error(`${f} on ${b} is ${c.toFixed(2)}, needs ${min}`); }
 }
 if (bad) process.exit(1);
 

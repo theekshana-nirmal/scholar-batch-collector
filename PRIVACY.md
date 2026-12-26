@@ -22,4 +22,4 @@ No accounts, analytics, advertising, tracking, remote code, or sale or transfer 
 - Optional host access: requested at run time, only for the sites your PDF links point to.
 
 ## Contact
-Open an issue at https://github.com/theekshana-nirmal/scholar-batch-collector/issues.
+Open an issue at https://github.com/theekshana-nirmal/Libroo/issues.

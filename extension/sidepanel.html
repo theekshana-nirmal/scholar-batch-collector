@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Libroo Research Collector</title>
   <link rel="icon" href="icons/icon32.png">
@@ -182,7 +182,6 @@
             </div>
           </div>
         </details>
-        <p id="modeNote" class="hint"></p>
         <p class="terms"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Google Scholar's terms do not allow automated access. This tool is for small personal searches. You are responsible for how you use it, and it stops at the first CAPTCHA.</span></p>
       </section>
     </div>
@@ -240,6 +239,7 @@
           </div>
 
           <div class="filters" id="filterPanel" hidden>
+            <h3>Filter</h3>
             <div id="msHost" class="ms-host"></div>
             <div id="paperFilters" class="paper-filters">
               <label class="inline"><span>Type</span>
@@ -255,6 +255,8 @@
               </div>
               <label class="inline check"><input type="checkbox" id="fPdf"> <span>Has a PDF link</span></label>
             </div>
+            <h3 class="sep">Search and sort</h3>
+            <div class="sort-fields">
             <label class="inline"><span>Terms</span>
               <select id="matchMode" aria-label="How search terms combine">
                 <option value="all">Match all</option>
@@ -264,6 +266,7 @@
             <label class="inline"><span>Sort</span>
               <select id="sortBy"></select>
             </label>
+            </div>
             <p class="hint">To look for more than one term, press Enter after each.</p>
           </div>
 
@@ -295,8 +298,8 @@
         <div id="feedbackNote" class="thanks" hidden>
           <p><strong>Thank you for using Libroo.</strong> If you have a minute, your thoughts help make it better.</p>
           <p class="thanks-links">
-            <a class="link" href="https://chromewebstore.google.com/detail/lihlihhdcfkjmjoinjglajfahkfheleg/reviews" target="_blank" rel="noopener">Rate or review</a>
-            <a class="link" href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues" target="_blank" rel="noopener">Send feedback</a>
+            <a class="link" href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg/reviews" target="_blank" rel="noopener">Rate or review</a>
+            <a class="link" href="https://github.com/theekshana-nirmal/Libroo/issues" target="_blank" rel="noopener">Send feedback</a>
           </p>
           <button type="button" id="feedbackClose" class="icon-btn" aria-label="Close this note"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
@@ -318,6 +321,7 @@
   </main>
 
   <footer>
+    <p id="modeNote" class="hint"></p>
     <div class="controls">
       <button type="button" id="primary" class="primary"><svg class="ic" aria-hidden="true"><use id="primaryIcon" href="#i-play"/></svg><span id="primaryLabel">Start collecting</span></button>
       <button type="button" id="skip" title="Give up on the page with the problem and carry on"><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg>Skip page</button>
@@ -332,11 +336,11 @@
     <p class="muted">Version <span id="version"></span></p>
     <p>Free and open source, made by theenix</p>
     <ul class="about-links">
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span>Source code</span></a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-idea"/></svg><span>Request a feature</span></a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Report a problem</span></a></li>
-        <li><a href="https://chromewebstore.google.com/detail/lihlihhdcfkjmjoinjglajfahkfheleg/reviews" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-feedback"/></svg><span>Rate or review</span></a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span>Source code</span></a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=feature_request.md" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-idea"/></svg><span>Request a feature</span></a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Report a problem</span></a></li>
+        <li><a href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg/reviews" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-feedback"/></svg><span>Rate or review</span></a></li>
         <li><a href="https://libroo.theenix.com/privacy.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Privacy policy</span></a></li>
     </ul>
     <p class="hint">Independent project, not affiliated with Google.</p>

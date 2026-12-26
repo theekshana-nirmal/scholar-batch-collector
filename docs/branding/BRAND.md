@@ -45,7 +45,7 @@ Show Libroo only for a real state or in a main banner. The text beside it must s
 
 | File | Use |
 | --- | --- |
-| `libroo-lockup`, `libroo-lockup-dark` | Wide places, on light and dark |
+| `libroo-lockup`, `libroo-lockup-dark` | Wide places. The dark one is only for dark places outside the product, such as GitHub |
 | `libroo-icon` | 96 px and up (store, app icon) |
 | `libroo-icon-small` | 32 to 95 px, no whiskers |
 | `libroo-icon-16` | 16 px, drawn for that size |
@@ -53,17 +53,19 @@ Show Libroo only for a real state or in a main banner. The text beside it must s
 
 ## Colour
 
-| Token | Light | Dark | Job |
-| --- | --- | --- | --- |
-| `--page` | `#FAF8FF` | `#191A2E` | Page |
-| `--surface` | `#FFFFFF` | `#23243D` | Cards |
-| `--soft` | `#EEEAFF` | `#30304F` | Quiet panels, hovers |
-| `--body` | `#C9BFFF` | `#C9BFFF` | Libroo, soft fills |
-| `--action` | `#AB9CFF` | `#AB9CFF` | The main button, with navy text |
-| `--ink` | `#1E293B` | `#F5F2FF` | Text |
-| `--violet` | `#5443B8` | `#C9BFFF` | Links, focus, active marks |
-| `--sun` | `#FFD166` | `#FFD166` | Small highlights only |
-| `--coral` | `#FF6B6B` | `#FF8A8A` | Errors |
+Light theme only: there is no dark mode on the website or in the panel.
+
+| Token | Value | Job |
+| --- | --- | --- |
+| `--page` | `#FAF8FF` | Page |
+| `--surface` | `#FFFFFF` | Cards |
+| `--soft` | `#EEEAFF` | Quiet panels, hovers |
+| `--body` | `#C9BFFF` | Libroo, soft fills |
+| `--action` | `#AB9CFF` | The main button, with navy text |
+| `--ink` | `#1E293B` | Text |
+| `--violet` | `#5443B8` | Links, focus, active marks |
+| `--sun` | `#FFD166` | Small highlights only |
+| `--coral` | `#FF6B6B` | Errors |
 
 - Never put white text on lavender.
 - One main button per screen. It has a solid darker bottom edge that moves down when pressed.

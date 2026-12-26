@@ -19,7 +19,7 @@ A free, open source side panel by [theenix](https://theenix.com) that turns your
 
 A Chrome and Edge side panel extension that runs a list of searches for you, one at a time, on Google Scholar (papers), Google Dataset Search (datasets) or both, and saves the first 10 or 20 results of each into a file. I built it for my own study work, so it is slow on purpose and it stops the moment Google asks for a human check.
 
-![The Libroo side panel with a list of collected papers](docs/store/promo-large.png)
+![Your searches flowing into the Libroo side panel and its list of collected papers](docs/store/screenshot-1.png)
 
 ## What it does
 
@@ -39,7 +39,7 @@ It lives in the browser side panel, so it stays open while you switch between br
 
 ## Install
 
-The easiest way is the [Chrome Web Store listing](https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg). It works in Chrome and Microsoft Edge. To run the source instead, load the folder yourself:
+The easiest way is the [Chrome Web Store listing](https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg). It works in Chrome and Microsoft Edge. To run the source instead, load the folder yourself:
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
@@ -195,9 +195,9 @@ Issues and pull requests are welcome if they fit the educational goal. Read [CON
 
 ## Feedback and support
 
-- Like it? [Star it on GitHub](https://github.com/theekshana-nirmal/scholar-batch-collector) or [leave a rating or review](https://chromewebstore.google.com/detail/lihlihhdcfkjmjoinjglajfahkfheleg/reviews).
-- Have an idea? [Request a feature](https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md).
-- Something wrong? [Report a problem](https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md).
+- Like it? [Star it on GitHub](https://github.com/theekshana-nirmal/Libroo) or [leave a rating or review](https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg/reviews).
+- Have an idea? [Request a feature](https://github.com/theekshana-nirmal/Libroo/issues/new?template=feature_request.md).
+- Something wrong? [Report a problem](https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md).
 
 ## License
 

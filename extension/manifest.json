@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Libroo Research Collector",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "homepage_url": "https://libroo.theenix.com/",
   "description": "Search a list on Google Scholar and Dataset Search, then export papers and datasets to Excel or CSV. Not affiliated with Google.",
   "permissions": ["storage", "alarms", "notifications", "sidePanel"],

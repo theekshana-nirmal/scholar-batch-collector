@@ -14,8 +14,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain text summary">
 <link rel="canonical" href="https://libroo.theenix.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF8FF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191A2E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="author" content="theenix">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Libroo Research Collector">
@@ -87,7 +86,7 @@
     "No account, no server, no analytics"
    ],
    "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome and Edge)",
-   "softwareVersion": "2.0.0",
+   "softwareVersion": "2.1.0",
    "license": "https://opensource.org/licenses/MIT",
    "isAccessibleForFree": true,
    "offers": {
@@ -96,9 +95,9 @@
     "priceCurrency": "USD"
    },
    "screenshot": "https://libroo.theenix.com/docs/og-image.png",
-   "installUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
-   "downloadUrl": "https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg",
-   "codeRepository": "https://github.com/theekshana-nirmal/scholar-batch-collector",
+   "installUrl": "https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg",
+   "downloadUrl": "https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg",
+   "codeRepository": "https://github.com/theekshana-nirmal/Libroo",
    "image": "https://libroo.theenix.com/docs/branding/libroo/libroo-icon-512.png"
   },
   {
@@ -216,136 +215,97 @@
   <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V15.5M7.5 11L12 15.5L16.5 11M4.5 15.5V18.5A2 2 0 0 0 6.5 20.5H17.5A2 2 0 0 0 19.5 18.5V15.5"/></g></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4H20V10.5M20 4L12 12M9 5H6A2 2 0 0 0 4 7V18A2 2 0 0 0 6 20H17A2 2 0 0 0 19 18V15"/></g></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19M13 6L19 12L13 18"/></g></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5L18 12L8 18.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5V18.5M15.5 5.5V18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 </svg>
-<header><div class="wrap bar">
-  <a class="brand" href="./"><img src="docs/branding/libroo/libroo-head.svg" alt="" width="48" height="37"><span><b>Libroo</b> Research Collector</span></a>
-  <nav aria-label="Site"><a href="#how">How it works</a><a href="#about">Features</a><a href="#permissions">Privacy</a><a href="#faq">Questions</a></nav>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><img src="docs/branding/libroo/libroo-head.svg" alt="" width="44" height="34"><span><b>Libroo</b> <span class="long">Research Collector</span></span></a>
+  <nav class="menu" aria-label="Site"><a href="#how">How it works</a><a href="#about">Features</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
+  <a class="btn small" data-install href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a>
 </div></header>
+<nav class="menu below wrap" aria-label="Site"><a href="#how">How it works</a><a href="#about">Features</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
 <main id="main">
-<div class="hero">
-  <div class="wrap hero-head">
+<div class="hero wrap">
+  <div class="hero-text">
     <h1>All your searches, <span>in one tidy list</span></h1>
-    <div class="hero-side">
-      <p class="sub">Libroo runs your Google Scholar and Dataset Search queries one at a time, then helps you filter and export the results.</p>
-      <div class="actions">
-        <a class="btn" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a>
-        <a href="https://github.com/theekshana-nirmal/scholar-batch-collector">View the code on GitHub</a>
-      </div>
-      <p class="fine">Free and open source. Works in Chrome and Edge.</p>
+    <p class="sub">Libroo runs your Google Scholar and Dataset Search queries one at a time, collects the first 10 or 20 results of each, then helps you filter and export them.</p>
+    <div class="actions">
+      <a class="btn" data-install href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a>
+      <a href="https://github.com/theekshana-nirmal/Libroo">View the code on GitHub</a>
     </div>
+    <p class="fine">Free and open source. Works in Chrome and Edge.</p>
   </div>
-
-  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q60 4 120 20T240 20T360 20T480 20T600 20T720 20T840 20T960 20T1080 20T1200 20T1320 20T1440 20V40H0Z"/></svg>
-  <div class="water"><div class="stage wrap" id="stage">
-    <div class="queue">
-      <p class="label">Your searches</p>
-      <ol>
-        <li data-search="1"><span>coastal adaptation</span><small>Done</small></li>
-        <li data-search="2"><span>sleep and memory</span><small>Done</small></li>
-        <li data-search="3"><span>urban heat health</span><small>Done</small></li>
-      </ol>
-    </div>
-    <div class="water-note">
-      <p>Sample data, sped up. By default the real wait between pages is 20 to 40 seconds.</p>
-      <button type="button" class="play" id="play" hidden><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Replay</span></button>
-    </div>
-    <div class="tidy">
-      <p class="label">One tidy list <b id="count">5 results</b></p>
-      <ul>
-        <li data-after="1" id="twice">Coastal adaptation: a review<small>Found by 2 searches</small></li>
-        <li data-after="1">Planning a managed retreat<small>Paper</small></li>
-        <li data-after="2">Sleep and recall in students<small>Paper</small></li>
-        <li data-after="3">Heat stress in dense neighbourhoods<small>Paper</small></li>
-        <li data-after="3">Hourly city temperature readings<small>Dataset</small></li>
-      </ul>
-    </div>
-  </div></div>
-
+  <img class="hero-shot" src="docs/screenshots/panel-results.png" alt="The Libroo side panel showing a list of papers with filters and export buttons" width="1000" height="1800">
 </div>
 
-<section class="river" id="how"><div class="wrap">
+<section id="how" class="band"><div class="wrap">
   <h2>How it works</h2>
-  <ol class="stops">
+  <ol class="steps">
     <li>
+      <h3>1. Add your searches</h3>
+      <p>Type one query per line, or import a CSV, Excel or text file.</p>
       <div class="demo" aria-hidden="true">
         <span class="typed">coastal adaptation</span>
         <span class="typed">sleep and memory</span>
-        <span class="typed">urban heat health<span class="caret"></span></span>
+        <span class="typed">urban heat health</span>
       </div>
-      <div class="stop-text"><h3>1. Add your searches</h3><p>Type one query per line, or import a CSV, Excel or text file.</p></div>
     </li>
     <li>
+      <h3>2. Let it run</h3>
+      <p>It opens one page at a time and waits 20 to 40 seconds in between. If Google shows a check, it stops and asks you.</p>
       <div class="demo" aria-hidden="true">
-        <span class="demo-line">coastal adaptation<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="demo-line">coastal adaptation<svg class="ico"><use href="#i-check"/></svg></span>
         <span class="demo-line now">sleep and memory<small>Next page in 24 s</small></span>
         <span class="demo-line later">urban heat health<small>Waiting</small></span>
       </div>
-      <div class="stop-text"><h3>2. Let it run</h3><p>It opens one page at a time and waits 20 to 40 seconds in between. If Google shows a check, it stops and asks you.</p></div>
-      <img class="stop-libroo" src="docs/branding/libroo/libroo-waiting.svg" alt="Libroo resting with a warm drink during the pause between pages" width="320" height="284" loading="lazy">
     </li>
     <li>
+      <h3>3. Filter and export</h3>
+      <p>Search and filter the combined list, then save the matches.</p>
       <div class="demo" aria-hidden="true">
         <span class="chips"><span class="chip">Since 2023</span><span class="chip">Has PDF</span></span>
         <span class="demo-line"><b>18 papers match</b><small>Sample data</small></span>
-        <span class="chips"><span class="chip file"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>XLSX</span><span class="chip file">CSV</span><span class="chip file">JSON</span></span>
+        <span class="chips"><span class="chip file"><svg class="ico"><use href="#i-download"/></svg>XLSX</span><span class="chip file">CSV</span><span class="chip file">JSON</span></span>
       </div>
-      <div class="stop-text"><h3>3. Filter and export</h3><p>Search and filter the combined list, then save the matches.</p></div>
-      <img class="stop-libroo" src="docs/branding/libroo/libroo-success.svg" alt="Libroo smiling and holding a page with a tick" width="320" height="284" loading="lazy">
     </li>
   </ol>
 </div></section>
-<svg class="wave down" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q60 4 120 20T240 20T360 20T480 20T600 20T720 20T840 20T960 20T1080 20T1200 20T1320 20T1440 20V40H0Z"/></svg>
 
 <section id="gallery"><div class="wrap">
   <h2>A look at the panel</h2>
-  <p class="sub">It opens beside your page and stays there as you change tabs. These screens use sample data. Select one to see it larger.</p>
+  <p class="sub">It opens beside your page and stays there as you change tabs. These screens use sample data. Select one to see the whole panel.</p>
   <div class="screens">
     <figure>
-      <button type="button" class="shot" aria-label="Enlarge the Searches screen"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab, with a choice of papers, datasets or both and a list of queries" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Searches"><img src="docs/screenshots/panel-searches.png" alt="The Searches tab, with a choice of papers, datasets or both and a list of queries" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Searches</strong>Choose papers, datasets or both, and add your queries.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" aria-label="Enlarge the Progress screen"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab, with a queue of queries and a progress bar" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Progress"><img src="docs/screenshots/panel-progress.png" alt="The Progress tab, with a queue of queries and a progress bar" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Progress</strong>Watch the queue, and pause or stop when you like.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" aria-label="Enlarge the Results screen"><img src="docs/screenshots/panel-results.png" alt="The Results tab, with a list of papers, filters and export buttons" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Results"><img src="docs/screenshots/panel-results.png" alt="The Results tab, with a list of papers, filters and export buttons" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Results</strong>Search and filter the papers, then export them.</figcaption>
     </figure>
     <figure>
-      <button type="button" class="shot" aria-label="Enlarge the Datasets screen"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab, with a list of datasets and their formats and licenses" loading="lazy" width="1000" height="1800"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+      <button type="button" class="shot" data-label="Datasets"><img src="docs/screenshots/panel-datasets.png" alt="The Results tab, with a list of datasets and their formats and licenses" loading="lazy" width="1000" height="1800"><span class="sr">Enlarge</span><span class="zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span></button>
       <figcaption><strong>Datasets</strong>See the format and license of each dataset.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section id="about"><div class="wrap">
-  <div class="about-head">
-    <h2>Made for small, personal searches</h2>
-    <p class="sub">Libroo Research Collector is a free browser extension for students and researchers with many sources to check.</p>
-  </div>
-  <figure class="merge">
-    <ul class="found">
-      <li>Coastal adaptation: a review<small>Search 1</small></li>
-      <li>Coastal adaptation: a review<small>Search 2</small></li>
-    </ul>
-    <svg class="streams" viewBox="0 0 120 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36C60 36 50 80 120 80M0 124C60 124 50 80 120 80"/></svg>
-    <ul><li class="one">Coastal adaptation: a review<small>Found by 2 searches</small></li></ul>
-    <figcaption>When two searches find the same paper, you see it once, with both searches noted.</figcaption>
-  </figure>
+<section id="about" class="band"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">A free browser extension for students and researchers with many sources to check.</p>
   <dl class="features">
     <div><dt>Papers, datasets or both</dt><dd>Use Google Scholar for papers, Google Dataset Search for datasets, or run each query on both.</dd></div>
+    <div><dt>Each paper once</dt><dd>When two searches find the same paper, you see it once, with both searches noted.</dd></div>
     <div><dt>Filters that match your export</dt><dd>Narrow the list by year, venue, format, license, provider or query. The file you save holds every paper and dataset that matches.</dd></div>
     <div><dt>Pause, resume or stop</dt><dd>You can close the panel while it runs. Progress is saved after every page.</dd></div>
     <div><dt>Open PDFs in one ZIP</dt><dd>Save the openly available PDFs that match your filters as a single file.</dd></div>
-    <div><dt>Bring your own list</dt><dd>Type one query per line, or import a CSV, Excel or text file.</dd></div>
     <div><dt>Any language</dt><dd>Queries and results in any script export correctly, including to Excel.</dd></div>
   </dl>
 </div></section>
 
-<section id="permissions"><div class="wrap den">
+<section id="permissions"><div class="wrap">
   <h2>Your searches stay in your browser</h2>
   <p class="sub">Queries, settings and results are kept on your device, and uninstalling removes them. The <a href="privacy.html">privacy policy</a> has the full details.</p>
   <ul class="never">
@@ -360,20 +320,19 @@
     <div><dt>Alarms</dt><dd>Times the wait between pages, so a run continues if the background worker sleeps.</dd></div>
     <div><dt>Notifications</dt><dd>Tells you when a run finishes or needs you, for example when Google shows a check.</dd></div>
     <div><dt>Side panel</dt><dd>Shows the main screen in the browser side panel.</dd></div>
-    <div><dt>Google Scholar and Dataset Search</dt><dd>Reads the results on scholar.google.com and datasetsearch.research.google.com. These are the only sites it can read by default.</dd></div>
+    <div><dt>Google Scholar and Dataset Search</dt><dd>Reads the results on scholar.google.com and datasetsearch.<wbr>research.<wbr>google.com. These are the only sites it can read by default.</dd></div>
     <div><dt>PDF sites (optional)</dt><dd>Requested only when you press Download PDFs and agree, and only for the sites your PDF links point to.</dd></div>
   </dl>
-</div></section>
-
-<section id="responsible"><div class="wrap">
-  <div class="caution">
-    <svg class="buoy" viewBox="0 0 80 96" aria-hidden="true"><path class="b-top" d="M40 6V22"/><circle class="b-lamp" cx="40" cy="12" r="8"/><path class="b-body" d="M28 24H52L64 74H16Z"/><path class="b-band" d="M23 46H57L60 58H20Z"/><path class="b-water" d="M2 80Q12 72 22 80T42 80T62 80T78 80"/></svg>
-    <h2>Please use it responsibly</h2>
-    <p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p>
+  <div class="caution" id="responsible">
+    <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div>
+      <h3>Please use it responsibly</h3>
+      <p>Google Scholar's terms do not allow automated access, so this tool is slow on purpose, keeps lists short and never tries to get past a CAPTCHA. It is for small personal searches, and how you use it is your decision and your responsibility.</p>
+    </div>
   </div>
 </div></section>
 
-<section id="faq"><div class="narrow">
+<section id="faq" class="band"><div class="wrap">
   <h2>Questions</h2>
   <div class="faq">
     <details><summary>Is it really free?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Yes. There are no ads, no account and no paid tier. The code is open source under the MIT license, so you can read it before you install it.</p></details>
@@ -387,41 +346,41 @@
     <details><summary>Which browsers does it work in?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Google Chrome™ and Microsoft Edge on Windows, macOS, Linux and ChromeOS. Edge can add extensions from the Chrome Web Store.</p></details>
     <details><summary>Which file formats can I import and export?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Import queries from CSV, Excel or text files, or type them one per line. Export the filtered list as XLSX, CSV or JSON. CSV files open correctly in Excel, including text in other languages.</p></details>
     <details><summary>How does the PDF download work?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>The extension looks only at links Google Scholar marks as PDFs. When you press Download PDFs, your browser asks permission for the sites hosting them, and the PDFs that match your filters are saved together as one ZIP.</p></details>
-    <details><summary>Something broke or a result looks wrong. Where do I report it?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md">Report it on GitHub</a>. Google changes its result pages from time to time, and a short description of the query and the page makes the problem much easier to find.</p></details>
+    <details><summary>Something broke or a result looks wrong. Where do I report it?<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md">Report it on GitHub</a>. Google changes its result pages from time to time, and a short description of the query and the page makes the problem much easier to find.</p></details>
   </div>
 </div></section>
 
-<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q60 4 120 20T240 20T360 20T480 20T600 20T720 20T840 20T960 20T1080 20T1200 20T1320 20T1440 20V40H0Z"/></svg>
-<section class="final" id="install"><div class="wrap">
-  <div class="final-text">
-    <h2>Start with two or three searches</h2>
-    <p class="sub">Add Libroo, pin it from the puzzle-piece menu, then click its icon to open the side panel.</p>
-    <div class="actions"><a class="btn" href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a></div>
+<section id="install"><div class="wrap">
+  <div class="final">
+    <div>
+      <h2>Start with two or three searches</h2>
+      <p class="sub">Add Libroo, pin it from the puzzle-piece menu, then click its icon to open the side panel.</p>
+      <div class="actions"><a class="btn" data-install href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg">Add to Chrome</a></div>
+    </div>
+    <img src="docs/branding/libroo/libroo-welcome.svg" alt="Libroo waving hello" loading="lazy" width="320" height="284">
   </div>
-  <div class="bank"><img src="docs/branding/libroo/libroo-welcome.svg" alt="Libroo waving hello" loading="lazy" width="320" height="284"></div>
 </div></section>
 </main>
 <footer><div class="wrap">
   <div class="foot">
     <div>
-      <img src="docs/branding/libroo/libroo-lockup-dark.svg" alt="Libroo by theenix" width="246" height="70">
+      <img src="docs/branding/libroo/libroo-lockup.svg" alt="Libroo by theenix" width="197" height="56">
       <p>Libroo is made by <a href="https://theenix.com">theenix</a>.</p>
     </div>
     <div>
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">GitHub</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector">Star on GitHub</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo">GitHub</a></li>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/blob/main/LICENSE">MIT license</a></li>
       </ul>
     </div>
     <div>
       <h2>Feedback</h2>
       <ul>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=feature_request.md">Request a feature</a></li>
-        <li><a href="https://github.com/theekshana-nirmal/scholar-batch-collector/issues/new?template=bug_report.md">Report a problem</a></li>
-        <li><a href="https://chromewebstore.google.com/detail/research-discovery-collec/lihlihhdcfkjmjoinjglajfahkfheleg/reviews">Rate or review</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=feature_request.md">Request a feature</a></li>
+        <li><a href="https://github.com/theekshana-nirmal/Libroo/issues/new?template=bug_report.md">Report a problem</a></li>
+        <li><a href="https://chromewebstore.google.com/detail/libroo-research-collector/lihlihhdcfkjmjoinjglajfahkfheleg/reviews">Rate or review</a></li>
       </ul>
     </div>
   </div>
@@ -436,104 +395,8 @@
     <button type="button" id="viewerNext" aria-label="Next screen"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
     <button type="button" id="viewerClose" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-  <img id="viewerImage" src="docs/screenshots/panel-searches.png" alt="" loading="lazy" width="1000" height="1800">
+  <div class="viewer-scroll" tabindex="0" role="group" aria-label="Screen, scrolls"><img id="viewerImage" src="docs/screenshots/panel-searches.png" alt="" loading="lazy" width="1000" height="1800"></div>
 </dialog>
-<script>
-// Plays the hero story once: each search goes to Libroo in turn, then its results join the list.
-// The page already shows the finished scene, so it reads fine without this script.
-(function () {
-  var stage = document.getElementById('stage');
-  var button = document.getElementById('play');
-  if (!stage.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var searches = stage.querySelectorAll('.queue li');
-  var rows = stage.querySelectorAll('.tidy li');
-  var list = stage.querySelector('.tidy');
-  var twice = document.getElementById('twice').querySelector('small');
-  var count = document.getElementById('count');
-  var step = 0, left = 0, timer = null, drop = null;
-
-  function label(icon, text) {
-    button.querySelector('use').setAttribute('href', '#i-' + icon);
-    button.querySelector('span').textContent = text;
-  }
-  function status(i, state, text) {
-    searches[i].className = state;
-    searches[i].querySelector('small').textContent = text;
-  }
-  // Show the rows found by the first n searches.
-  function reveal(n) {
-    var shown = 0;
-    rows.forEach(function (row) {
-      var here = Number(row.dataset.after) <= n;
-      row.classList.toggle('hidden', !here);
-      if (here) shown++;
-    });
-    twice.textContent = n >= 2 ? 'Found by 2 searches' : 'Paper';
-    document.getElementById('twice').classList.toggle('merged', n >= 2);
-    count.textContent = shown + (shown === 1 ? ' result' : ' results');
-  }
-  function reset() {
-    step = 0; left = 0;
-    searches.forEach(function (s, i) { status(i, 'later', 'Waiting'); });
-    reveal(0);
-  }
-  // A small page floats from the search into the list.
-  function send(i) {
-    var from = searches[i].getBoundingClientRect(), to = list.getBoundingClientRect(), box = stage.getBoundingClientRect();
-    drop = document.createElement('i');
-    drop.className = 'drop';
-    stage.appendChild(drop);
-    var x1 = from.right - box.left - 30, y1 = from.top - box.top, x2 = to.left - box.left + to.width * 0.4, y2 = to.top - box.top + 56;
-    var move = drop.animate([
-      { transform: 'translate(' + x1 + 'px,' + y1 + 'px) rotate(-10deg)' },
-      { transform: 'translate(' + (x1 + x2) / 2 + 'px,' + (Math.min(y1, y2) - 40) + 'px) rotate(8deg)' },
-      { transform: 'translate(' + x2 + 'px,' + y2 + 'px) rotate(-4deg) scale(.5)' }
-    ], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-    move.onfinish = function () { drop.remove(); drop = null; };
-  }
-  // One tick is a quarter of a second.
-  function tick() {
-    if (left > 0) {
-      left--;
-      if (left % 4 === 0 && step < 3 && left > 0) status(step, 'now', 'Next page in ' + (left / 4 * 12) + ' s');
-      return;
-    }
-    if (step >= 3) { stop(); label('play', 'Replay'); step = 4; return; }
-    var state = searches[step].className;
-    if (state === 'later') { status(step, 'now', 'Searching'); send(step); left = 4; searches[step].className = 'now sent'; return; }
-    if (state === 'now sent') {
-      status(step, 'done', 'Done'); reveal(step + 1); step++;
-      if (step < 3) { status(step, 'now', 'Next page in 24 s'); left = 8; searches[step].className = 'now pause'; }
-      return;
-    }
-    status(step, 'later', 'Waiting'); // the pause is over, start this search
-  }
-  function play() {
-    stage.classList.add('playing');
-    timer = setInterval(tick, 250);
-    label('pause', 'Pause');
-  }
-  function stop() {
-    clearInterval(timer); timer = null;
-    stage.classList.remove('playing');
-  }
-  button.addEventListener('click', function () {
-    if (timer) { stop(); label('play', 'Play'); return; }
-    if (step >= 4) reset();
-    play();
-  });
-  button.hidden = false;
-  reset();
-  // Start when the story is on screen, so phone visitors don't miss it.
-  var watcher = new IntersectionObserver(function (seen) {
-    if (!seen[0].isIntersecting) return;
-    watcher.disconnect();
-    if (!timer && step === 0) play();
-  }, { threshold: 0.3 });
-  label('play', 'Play');
-  watcher.observe(stage.querySelector('.queue'));
-})();
-</script>
 <script>
 (function () {
   var shots = Array.from(document.querySelectorAll('.shot'));
@@ -546,7 +409,8 @@
     var source = shots[current].querySelector('img');
     image.src = source.src;
     image.alt = source.alt;
-    text.textContent = shots[current].parentNode.querySelector('strong').textContent + ', ' + (current + 1) + ' of ' + shots.length;
+    image.parentNode.scrollTop = 0;
+    text.textContent = shots[current].dataset.label + ', ' + (current + 1) + ' of ' + shots.length;
   }
   shots.forEach(function (shot, i) {
     shot.addEventListener('click', function () { show(i); viewer.showModal(); });
@@ -560,6 +424,10 @@
     if (e.key === 'ArrowRight') show(current + 1);
   });
 })();
+</script>
+<script>
+// Edge installs from the same store, so the button only changes its name.
+if (/ Edg\//.test(navigator.userAgent)) document.querySelectorAll('[data-install]').forEach(function (a) { a.textContent = 'Add to Edge'; });
 </script>
 </body>
 </html>
